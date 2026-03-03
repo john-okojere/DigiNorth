@@ -15,7 +15,7 @@
     <header class="site-header {% block header_class %}{% endblock %}">
         <nav class="navbar">
             <a class="logo" href="{% url 'pages:home' %}" aria-label="DigiNorth Home">
-                <span class="logo-mark" aria-hidden="true">&#10033;</span>
+                <img class="logo-mark" src="{% static 'images/digi.png' %}" alt="" aria-hidden="true">
                 <span>Digi<span>North</span></span>
             </a>
             <div class="nav-links" aria-label="Primary">
@@ -38,7 +38,7 @@
             <div class="footer-top">
                 <div class="footer-brand">
                     <a class="logo footer-logo" href="{% url 'pages:home' %}" aria-label="DigiNorth Home">
-                        <span class="logo-mark" aria-hidden="true">&#10033;</span>
+                        <img class="logo-mark" src="{% static 'images/digi.png' %}" alt="" aria-hidden="true">
                         <span>Digi<span>North</span></span>
                     </a>
                     <p>
