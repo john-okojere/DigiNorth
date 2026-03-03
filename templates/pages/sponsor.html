@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Sponsor - DigiNorth{% endblock %}
+{% block header_class %}header-overlay{% endblock %}
+
+{% block content %}
+<main id="top">
+    <section class="sponsor-hero">
+        <div class="sponsor-hero-mask"></div>
+        <div class="sponsor-hero-inner">
+            <h1>
+                Lead the Spotlight
+                <span>Shape the Next Wave</span>
+            </h1>
+            <p>
+                Sponsor DigiNorth to connect directly with developers, founders, and tech leaders,
+                gaining meaningful visibility, talent access, and real engagement across Africa's
+                fast-growing innovation community.
+            </p>
+        </div>
+    </section>
+
+    <section class="sponsor-showcase">
+        <div class="sponsor-showcase-inner">
+            <h2>Meet Our Last Year's Sponsor</h2>
+
+            <div class="sponsor-grid">
+                <article class="sponsor-tile" role="img" aria-label="Sponsor conference event photo"></article>
+                <article class="sponsor-tile" role="img" aria-label="Sponsor conference event photo"></article>
+                <article class="sponsor-tile" role="img" aria-label="Sponsor conference event photo"></article>
+                <article class="sponsor-tile" role="img" aria-label="Sponsor conference event photo"></article>
+            </div>
+
+            <a href="{% url 'pages:join' %}" class="sponsor-inquire-btn">Inquire Sponsorship info</a>
+        </div>
+    </section>
+
+        <section class="events-final-cta">
+        <div class="events-final-inner">
+            <h2>Connect with Other Techies in the<br> North?</h2>
+            <a href="{% url 'pages:join' %}" class="events-final-btn">Join Our Community</a>
+        </div>
+    </section>
+</main>
+{% endblock %}

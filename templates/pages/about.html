@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About - DigiNorth{% endblock %}
+{% block header_class %}header-overlay{% endblock %}
+
+{% block content %}
+<main id="top">
+    <section class="about-hero">
+        <div class="about-hero-mask"></div>
+        <div class="about-hero-inner">
+            <h1>
+                Here, You Don't Just Learn
+                <span>You Grow</span>
+            </h1>
+            <p>
+                DigiNorth is building a space where talents find direction and ideas find support.
+                Our bootcamps are only the beginning, we are building confidence, community and
+                innovation that uplift the northern region.
+            </p>
+            <a href="{% url 'pages:join' %}" class="about-hero-btn">
+                <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+                Join Our Growing Community
+            </a>
+        </div>
+    </section>
+
+    <section class="about-nutshell">
+        <div class="about-nutshell-inner">
+            <h2>DigiNorth in a Nutshell.</h2>
+
+            <div class="nutshell-grid">
+                <div class="nutshell-image" role="img" aria-label="DigiNorth community crowd"></div>
+
+                <div class="nutshell-copy">
+                    <div class="nutshell-stars" aria-hidden="true">
+                        <img class="star-icon" src="{% static 'images/path1.svg' %}" alt="">
+                        <img class="star-icon" src="{% static 'images/path2.svg' %}" alt="">
+                        <img class="star-icon" src="{% static 'images/path1.svg' %}" alt="">
+                        <img class="star-icon" src="{% static 'images/path3.svg' %}" alt="">
+                        <img class="star-icon" src="{% static 'images/path1.svg' %}" alt="">
+                    </div>
+                    <p>
+                        DigiNorth is a community-driven tech movement bringing developers, designers,
+                        creators, and curious minds together across the Northern Nigeria. It exist to create
+                        access to learning, meaningful conversations and real opportunities within the tech space.
+                    </p>
+                    <p>
+                        More than just an event gathering, DigiNorth is a platform for innovation,
+                        collaboration, and growth where ideas are shared, skills are built, and connections
+                        are formed. Built by the North for the North.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-principles">
+        <div class="principles-inner">
+            <div class="principles-line" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <article class="principle-card principle-mission">
+                <div class="principle-head">
+                    <span class="index">01</span>
+                    <img class="principle-spark" src="{% static 'images/path1.svg' %}" alt="" aria-hidden="true">
+                </div>
+                <h3>Our Mission</h3>
+                <p>
+                    To grow a strong, connected tech community across Northern Nigeria by creating spaces
+                    where people learn, build, share knowledge, and support one another through technology.
+                </p>
+                <p>
+                    We exist to make tech education accessible, practical, and community-driven so anyone
+                    with curiosity and commitment can grow, regardless of background.
+                </p>
+            </article>
+
+            <article class="principle-card principle-vision">
+                <div class="principle-head">
+                    <img class="principle-spark" src="{% static 'images/path1.svg' %}" alt="" aria-hidden="true">
+                    <span class="index">02</span>
+                </div>
+                <h3>Our Vision</h3>
+                <p>
+                    We envision a Northern Nigeria where technology talent is visible, confident, and
+                    globally relevant where local communities are not just consumers of technology, but
+                    active contributors to it.
+                </p>
+                <p>
+                    A region known for collaboration, learning, and builders who solve real problems together.
+                </p>
+            </article>
+
+            <article class="principle-card principle-work">
+                <div class="principle-head">
+                    <span class="index">03</span>
+                    <img class="principle-spark" src="{% static 'images/path1.svg' %}" alt="" aria-hidden="true">
+                </div>
+                <h3>How We Work Together</h3>
+                <p>
+                    DigiNorth is built on participation, not hierarchy. We learn through meetups, workshops,
+                    study groups, and hands-on projects.
+                </p>
+                <p>
+                    We grow by sharing knowledge openly and supporting each other's progress. Organizers
+                    facilitate, members contribute, and everyone is encouraged to take initiative.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="about-superhuman">
+        <div class="superhuman-inner">
+            <h2>Superhuman Behind the Scenes</h2>
+            <p>
+                We combine expertise, passion, and leadership to build, support and guide next wave of digital talent.
+            </p>
+
+            <div class="superhuman-grid">
+                <article class="superhuman-lead">
+                    <div class="superhuman-lead-image" role="img" aria-label="Co-Founder portrait"></div>
+                    <div class="superhuman-meta">
+                        <span>Co-Founder</span>
+                        <h3>John Doey</h3>
+                    </div>
+                </article>
+
+                <div class="superhuman-track">
+                    <article class="superhuman-card sh-1" role="img" aria-label="Team member portrait"></article>
+                    <article class="superhuman-card sh-2" role="img" aria-label="Team member portrait"></article>
+                    <article class="superhuman-card sh-3" role="img" aria-label="Team member portrait"></article>
+                    <article class="superhuman-card sh-4" role="img" aria-label="Team member portrait"></article>
+                    <article class="superhuman-card sh-5" role="img" aria-label="Team member portrait"></article>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

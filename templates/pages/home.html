@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}DigiNorth - The Northern Tech Movement{% endblock %}
+{% block header_class %}header-overlay{% endblock %}
+
+{% block content %}
+<main id="top">
+    <section class="hero">
+        <div class="hero-mask"></div>
+        <div class="hero-content">
+            <h1>
+                The <span class="word-wrap">Northern</span> Tech Movement
+              <br>  <span>Starts <strong>Here</strong></span>
+            </h1>
+            <p>
+                Join developers, designers and innovators across the North for a full day of learning,
+                collaboration and the energy that pushes technology forward.
+            </p>
+            <div class="hero-btns">
+                <a href="{% url 'pages:join' %}" class="btn btn-primary">
+                    <span class="btn-icon material-symbols-outlined" aria-hidden="true">groups</span>
+                    Join Our Growing Community
+                </a>
+                <a href="#schedule" class="btn btn-secondary">
+                    <span class="btn-icon material-symbols-outlined" aria-hidden="true">rocket_launch</span>
+                    See Upcoming Event
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-inner">
+            <div class="about-copy">
+                <h2>
+                    Created for <span>Developer</span><br>
+                    Grow through <span>Collaboration</span>
+                </h2>
+                <p>
+                    Join DigiNorth in the most exciting experience yet. We are a gathering filled with
+                    creativity, discovery and the kind of tech aura that brings people together.
+                </p>
+            </div>
+
+            <div class="collage" id="gallery">
+                <div class="tile tile-a" role="img" aria-label=""></div>
+                <div class="tile tile-b" role="img" aria-label="Group collaboration"></div>
+                <div class="tile tile-c" role="img" aria-label="Developers working together"></div>
+                <span class="shape shape-green"></span>
+                <span class="shape shape-gold"></span>
+                <span class="shape shape-red"></span>
+            </div>
+
+            <p class="about-footnote">
+                Every edition will unite a bold and diverse community for developers, designers, product
+                thinkers, entrepreneurs, creators and tech enthusiasts across Northern Nigeria and beyond.
+                From interested novices to seasoned experts, DigiNorth is where people come to learn,
+                network and collaborate, and from a brighter digital future for the area and continent 
+DigiNorth is a growing force rather than merely an event. This is where the followin wave begins for the north.
+            </p>
+        </div>
+    </section>
+
+    <section class="impact" id="schedule">
+        <div class="impact-inner">
+            <div class="impact-mosaic">
+                <article class="impact-card impact-growth">
+                    <img class="spark-icon" src="{% static 'images/path2.svg' %}" alt="" aria-hidden="true">
+                    <h3>Growth</h3>
+                </article>
+                <article class="impact-card impact-collab">
+                    <img class="spark-icon" src="{% static 'images/path1.svg' %}" alt="" aria-hidden="true">
+                    <h3>Collaboration</h3>
+                </article>
+                <article class="impact-card impact-community">
+                    <img class="spark-icon" src="{% static 'images/path3.svg' %}" alt="" aria-hidden="true">
+                    <h3>Community</h3>
+                </article>
+                <article class="impact-card impact-mentorship">
+                    <img class="spark-icon" src="{% static 'images/path1.svg' %}" alt="" aria-hidden="true">
+                    <h3>Mentorship</h3>
+                </article>
+            </div>
+
+            <div class="impact-copy">
+                <h2>Growing People, <span class="ideas-mark">Ideas</span>, and Impact</h2>
+                <p>
+                    We are a technology-driven community dedicated to empowering young people in
+                    Northern Nigeria and accelerating the region's digital growth.
+                </p>
+                <p>
+                    We focus not just on teaching skills, but on developing creators, innovators and
+                    problem-solvers who can build meaningful solutions.
+                </p>
+                <p>DigiNorth is where talent grows and the future of the Northern tech ecosystem begins.</p>
+                <a href="{% url 'pages:join' %}" class="impact-btn">Learn More</a>
+
+                <div class="impact-stats">
+                    <article class="stat-item">
+                        <strong>12+</strong>
+                        <span>Speakers</span>
+                    </article>
+                    <article class="stat-item">
+                        <strong>32+</strong>
+                        <span>Sessions</span>
+                    </article>
+                    <article class="stat-item">
+                        <strong>1300+</strong>
+                        <span>Participants</span>
+                    </article>
+                    <article class="stat-item">
+                        <strong>4+</strong>
+                        <span>Workshop</span>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team" id="sponsor">
+        <div class="team-inner">
+            <div class="team-head">
+                <div>
+                    <h2>Meet The DiNorthFest 2026 Team</h2>
+                    <p>
+                        The people working behind the scenes to bring DigiNorthFest 2026 to life.
+                        Community builders, organizers, and volunteers.
+                    </p>
+                </div>
+                <a href="{% url 'pages:join' %}" class="team-btn">Meet the Entire 2026 Team</a>
+            </div>
+
+            <div class="team-grid">
+                <article class="lead-card">
+                    <div class="lead-image" role="img" aria-label="Co-Founder John Doey portrait"></div>
+                    <div class="lead-meta">
+                        <span>Co-Founder</span>
+                        <h3>John Doey</h3>
+                    </div>
+                </article>
+
+                <div class="member-track">
+                    <article class="member-card member-1" aria-label="Team member portrait 1">
+                        <div class="member-meta">
+                            <span>Innovation Specialist</span>
+                            <h4>Amina Bello</h4>
+                        </div>
+                    </article>
+                    <article class="member-card member-2" aria-label="Team member portrait 2">
+                        <div class="member-meta">
+                            <span>Community Manager</span>
+                            <h4>Daniel Yusuf</h4>
+                        </div>
+                    </article>
+                    <article class="member-card member-3" aria-label="Team member portrait 3">
+                        <div class="member-meta">
+                            <span>Product Designer</span>
+                            <h4>Zainab Ibrahim</h4>
+                        </div>
+                    </article>
+                    <article class="member-card member-4" aria-label="Team member portrait 4">
+                        <div class="member-meta">
+                            <span>Program Coordinator</span>
+                            <h4>Samuel Okafor</h4>
+                        </div>
+                    </article>
+                    <article class="member-card member-5" aria-label="Team member portrait 5">
+                        <div class="member-meta">
+                            <span>Engineering Mentor</span>
+                            <h4>Fatima Garba</h4>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="events-highlight" id="events">
+        <div class="events-inner">
+            <h2>Highlight of Our Recent Events</h2>
+            <a class="events-feature" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Open DigiNorth events on YouTube">
+                <span class="yt-badge" aria-hidden="true">
+                    <span class="yt-play"></span>
+                </span>
+                <span class="yt-text">YouTube</span>
+            </a>
+            <a class="events-link" href="#gallery">View all our events</a>
+        </div>
+    </section>
+
+    <section class="join-cta" id="join">
+        <div class="join-inner">
+            <h2>Want to be a part of DigiNorth?</h2>
+            <p>
+                Whether you're learning, building, teaching, or supporting, there's a place for you
+                in the DigiNorth community.
+            </p>
+
+            <div class="join-grid">
+                <article class="join-card">
+                    <h3>Partner With Us</h3>
+                    <p>
+                        Partner with DigiNorth to grow talent, support learning, and build a stronger
+                        tech community in Northern Nigeria.
+                    </p>
+                    <a href="#sponsor">Partner With Us <span aria-hidden="true">&#8599;</span></a>
+                </article>
+
+                <article class="join-card">
+                    <h3>Membership</h3>
+                    <p>
+                        Attend events, join learning tracks, contribute to projects, and connect with
+                        people who care about technology and community as much as you do.
+                    </p>
+                    <a href="{% url 'pages:join' %}">Join Us <span aria-hidden="true">&#8599;</span></a>
+                </article>
+
+                <article class="join-card">
+                    <h3>Support Us</h3>
+                    <p>
+                        Help strengthen the tech ecosystem across Northern Nigeria. We work openly,
+                        collaboratively, and with purpose and our partners grow alongside the community.
+                    </p>
+                    <a href="#sponsor">Support Us <span aria-hidden="true">&#8599;</span></a>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

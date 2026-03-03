@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Join Us - DigiNorth{% endblock %}
+
+{% block content %}
+<main id="top">
+    <section class="join-page">
+        <div class="join-page-inner">
+            <div class="join-visual" aria-hidden="true"></div>
+
+            <div class="join-form-wrap">
+                <h1>Become A DiTechie</h1>
+                <p>Join us to get started</p>
+                {% if messages %}
+                    <div class="join-messages">
+                        {% for message in messages %}
+                            <p class="join-message {{ message.tags }}">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form class="join-form" method="post">
+                    {% csrf_token %}
+                    <label for="full_name">Full Name</label>
+                    <input id="full_name" name="full_name" type="text" placeholder="Enter Name" required>
+
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="Example@email.com" required>
+
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" placeholder="Enter username" required>
+
+                    <label class="join-consent" for="terms">
+                        <input id="terms" name="terms" type="checkbox" required>
+                        <span>I agree to the community <a href="{% url 'pages:about' %}">terms and conditions</a></span>
+                    </label>
+
+                    <button type="submit">Join Community</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

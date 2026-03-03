@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Events - DigiNorth{% endblock %}
+{% block header_class %}header-overlay{% endblock %}
+
+{% block content %}
+<main id="top">
+    <section class="events-page-hero">
+        <div class="events-decor" aria-hidden="true">
+            <span class="events-left events-left-top"></span>
+            <span class="events-left events-left-mid"></span>
+            <span class="events-wave events-wave-top"></span>
+            <span class="events-wave events-wave-right"></span>
+            <span class="events-wave events-wave-bottom"></span>
+        </div>
+        <div class="events-page-mask"></div>
+        <div class="events-page-inner">
+            <h1>
+                Don't Just Watch Innovation
+                <span>Be Part of It</span>
+            </h1>
+        </div>
+    </section>
+
+    <section class="events-listing">
+        <div class="events-listing-inner">
+            <div class="events-grid">
+                {% for item in event_items %}
+                    <article class="event-card">
+                        <div
+                            class="event-thumb"
+                            role="img"
+                            aria-label="{{ item.title }}"
+                            {% if item.cover_image %}
+                                style="background-image:url('{{ item.cover_image.url }}');"
+                            {% elif item.cover_image_url %}
+                                style="background-image:url('{{ item.cover_image_url }}');"
+                            {% endif %}
+                        ></div>
+                        <div class="event-body">
+                            <h3>{{ item.title }}</h3>
+                            <h4>Time</h4>
+                            <p>{{ item.start_date|date:"M j, Y" }} - {{ item.end_date|date:"M j, Y" }}</p>
+                            <p>{{ item.location }}</p>
+                            <a href="{% if item.registration_url %}{{ item.registration_url }}{% else %}{% url 'pages:join' %}{% endif %}">
+                                Register <span aria-hidden="true">&#8599;</span>
+                            </a>
+                        </div>
+                    </article>
+                {% empty %}
+                    <article class="event-card">
+                        <div class="event-thumb" role="img" aria-label="No event yet"></div>
+                        <div class="event-body">
+                            <h3>No events yet</h3>
+                            <p>Create events in Dashboard to show them here.</p>
+                            <a href="{% url 'pages:dashboard_login' %}">Open Dashboard <span aria-hidden="true">&#8599;</span></a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="events-highlight" id="events">
+        <div class="events-inner">
+            <h2>Highlight of Our Recent Events</h2>
+            <a class="events-feature" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Open DigiNorth events on YouTube">
+                <span class="yt-badge" aria-hidden="true">
+                    <span class="yt-play"></span>
+                </span>
+                <span class="yt-text">YouTube</span>
+            </a>
+            <a class="events-link" href="#gallery">View all our events</a>
+        </div>
+    </section>
+
+    <section class="events-final-cta">
+        <div class="events-final-inner">
+            <h2>Connect with Other Techies in the<br> North?</h2>
+            <a href="{% url 'pages:join' %}" class="events-final-btn">Join Our Community</a>
+        </div>
+    </section>
+</main>
+{% endblock %}
