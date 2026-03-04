@@ -19,6 +19,11 @@ media/
 .mypy_cache/
 .ruff_cache/
 
+# Environment
+.env
+.env.*
+!.env.example
+
 # OS
 .DS_Store
 Thumbs.db
