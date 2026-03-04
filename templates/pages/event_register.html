@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Register Event - DigiNorth{% endblock %}
+
+{% block content %}
+<main id="top">
+    <section class="join-page">
+        <div class="join-page-inner">
+            <div
+                class="join-visual"
+                aria-hidden="true"
+                {% if event.cover_image %}
+                    style="background-image: linear-gradient(rgba(123, 159, 227, 0.18), rgba(8, 52, 146, 0.28)), url('{{ event.cover_image.url }}');"
+                {% elif event.cover_image_url %}
+                    style="background-image: linear-gradient(rgba(123, 159, 227, 0.18), rgba(8, 52, 146, 0.28)), url('{{ event.cover_image_url }}');"
+                {% endif %}
+            ></div>
+
+            <div class="join-form-wrap">
+                <h1>Register for {{ event.title }}</h1>
+                <p>{{ event.start_date|date:"M j, Y" }} - {{ event.end_date|date:"M j, Y" }} | {{ event.location }}</p>
+                {% if messages %}
+                    <div class="join-messages">
+                        {% for message in messages %}
+                            <p class="join-message {{ message.tags }}">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form class="join-form" method="post">
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="join-form-errors">
+                            {% for error in form.non_field_errors %}
+                                <p class="join-message error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <label for="full_name">Full Name</label>
+                    <input id="full_name" name="full_name" type="text" placeholder="Enter Name" value="{{ form.full_name.value|default:'' }}" required>
+
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="Example@email.com" value="{{ form.email.value|default:'' }}" required>
+
+                    <label for="phone">Phone (Optional)</label>
+                    <input id="phone" name="phone" type="text" placeholder="+234..." value="{{ form.phone.value|default:'' }}">
+
+                    <label for="note">Anything we should know? (Optional)</label>
+                    <textarea id="note" name="note" placeholder="Questions or special notes">{{ form.note.value|default:'' }}</textarea>
+
+                    <button type="submit">Submit Registration</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

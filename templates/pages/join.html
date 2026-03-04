@@ -21,21 +21,39 @@
 
                 <form class="join-form" method="post">
                     {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="join-form-errors">
+                            {% for error in form.non_field_errors %}
+                                <p class="join-message error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
                     <label for="full_name">Full Name</label>
-                    <input id="full_name" name="full_name" type="text" placeholder="Enter Name" required>
+                    <input id="full_name" name="full_name" type="text" placeholder="Enter Name" value="{{ form.full_name.value|default:'' }}" required>
 
                     <label for="email">Email</label>
-                    <input id="email" name="email" type="email" placeholder="Example@email.com" required>
+                    <input id="email" name="email" type="email" placeholder="Example@email.com" value="{{ form.email.value|default:'' }}" required>
 
-                    <label for="username">Username</label>
-                    <input id="username" name="username" type="text" placeholder="Enter username" required>
+                    <label for="tech_skill">Your Tech Skill</label>
+                    <input id="tech_skill" name="tech_skill" type="text" placeholder="E.g. Frontend, UI/UX, Data, Backend" value="{{ form.tech_skill.value|default:'' }}" required>
+
+                    <label for="is_new_to_tech">Are you new to tech?</label>
+                    <select id="is_new_to_tech" name="is_new_to_tech" required>
+                        <option value="">Select one</option>
+                        <option value="yes" {% if form.is_new_to_tech.value == "yes" %}selected{% endif %}>Yes</option>
+                        <option value="no" {% if form.is_new_to_tech.value == "no" %}selected{% endif %}>No</option>
+                    </select>
+
+                    <label for="learning_goal">What would you like to learn?</label>
+                    <textarea id="learning_goal" name="learning_goal" placeholder="Tell us what you'd like to learn in this community." required>{{ form.learning_goal.value|default:'' }}</textarea>
 
                     <label class="join-consent" for="terms">
-                        <input id="terms" name="terms" type="checkbox" required>
+                        <input id="terms" name="consent" type="checkbox" value="true" {% if form.consent.value %}checked{% endif %} required>
                         <span>I agree to the community <a href="{% url 'pages:about' %}">terms and conditions</a></span>
                     </label>
 
-                    <button type="submit">Join Community</button>
+                    <button type="submit">Join</button>
                 </form>
             </div>
         </div>

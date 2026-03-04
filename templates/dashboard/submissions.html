@@ -8,7 +8,9 @@
             <tr>
                 <th>Full Name</th>
                 <th>Email</th>
-                <th>Username</th>
+                <th>Tech Skill</th>
+                <th>New to Tech</th>
+                <th>Learning Goal</th>
                 <th>Consent</th>
                 <th>Submitted</th>
             </tr>
@@ -18,12 +20,44 @@
                 <tr>
                     <td>{{ item.full_name }}</td>
                     <td>{{ item.email }}</td>
-                    <td>{{ item.username }}</td>
+                    <td>{{ item.tech_skill }}</td>
+                    <td>{{ item.get_is_new_to_tech_display }}</td>
+                    <td>{{ item.learning_goal }}</td>
                     <td>{% if item.consent %}Yes{% else %}No{% endif %}</td>
                     <td>{{ item.created_at|date:"M j, Y H:i" }}</td>
                 </tr>
             {% empty %}
-                <tr><td colspan="5">No submissions yet.</td></tr>
+                <tr><td colspan="7">No submissions yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2>Event Registrations</h2>
+<div class="dashboard-table-wrap">
+    <table class="dashboard-table">
+        <thead>
+            <tr>
+                <th>Event</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Note</th>
+                <th>Submitted</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in event_registrations %}
+                <tr>
+                    <td>{{ item.event.title }}</td>
+                    <td>{{ item.full_name }}</td>
+                    <td>{{ item.email }}</td>
+                    <td>{{ item.phone|default:"-" }}</td>
+                    <td>{{ item.note|default:"-" }}</td>
+                    <td>{{ item.created_at|date:"M j, Y H:i" }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6">No event registrations yet.</td></tr>
             {% endfor %}
         </tbody>
     </table>

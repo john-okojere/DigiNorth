@@ -5,8 +5,14 @@ from django.contrib.auth.views import LoginView
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 
-from .forms import BlogPostForm, EventForm, GalleryImageForm, JoinSubmissionForm
-from .models import BlogPost, Event, GalleryImage, JoinSubmission
+from .forms import (
+    BlogPostForm,
+    EventForm,
+    EventRegistrationForm,
+    GalleryImageForm,
+    JoinSubmissionForm,
+)
+from .models import BlogPost, Event, EventRegistration, GalleryImage, JoinSubmission
 
 
 def _base_context(page_name: str):
@@ -53,7 +59,7 @@ def sponsor(request):
 
 
 def events(request):
-    event_items = Event.objects.filter(is_published=True).order_by("start_date")
+    event_items = Event.objects.filter(is_published=True).order_by("-start_date")
     return render(
         request,
         "pages/events.html",
@@ -66,21 +72,48 @@ def events(request):
 
 def join(request):
     if request.method == "POST":
-        form = JoinSubmissionForm(
-            {
-                "full_name": request.POST.get("full_name", "").strip(),
-                "email": request.POST.get("email", "").strip(),
-                "username": request.POST.get("username", "").strip(),
-                "consent": bool(request.POST.get("terms")),
-            }
-        )
+        form = JoinSubmissionForm(request.POST)
         if form.is_valid():
             form.save()
             messages.success(request, "Thanks. Your submission has been received.")
             return redirect("pages:join")
         messages.error(request, "Please complete all required fields and agree to the terms.")
+    else:
+        form = JoinSubmissionForm()
 
-    return render(request, "pages/join.html", _base_context("join"))
+    return render(
+        request,
+        "pages/join.html",
+        {
+            **_base_context("join"),
+            "form": form,
+        },
+    )
+
+
+def event_register(request, pk):
+    event = get_object_or_404(Event, pk=pk, is_published=True)
+    if request.method == "POST":
+        form = EventRegistrationForm(request.POST)
+        if form.is_valid():
+            registration = form.save(commit=False)
+            registration.event = event
+            registration.save()
+            messages.success(request, f"Registration received for {event.title}.")
+            return redirect("pages:events")
+        messages.error(request, "Please complete the required event registration fields.")
+    else:
+        form = EventRegistrationForm()
+
+    return render(
+        request,
+        "pages/event_register.html",
+        {
+            **_base_context("events"),
+            "event": event,
+            "form": form,
+        },
+    )
 
 
 class DashboardLoginView(LoginView):
@@ -301,5 +334,6 @@ def dashboard_submissions(request):
             **_base_context("dashboard"),
             "section": "submissions",
             "items": JoinSubmission.objects.all(),
+            "event_registrations": EventRegistration.objects.select_related("event"),
         },
     )

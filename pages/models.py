@@ -38,7 +38,7 @@ class GalleryImage(models.Model):
 
     title = models.CharField(max_length=140)
     image = models.FileField(upload_to="gallery/", blank=True)
-    image_url = models.URLField()
+    image_url = models.URLField(blank=True)
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default="all")
     event = models.ForeignKey(Event, on_delete=models.SET_NULL, null=True, blank=True)
     is_published = models.BooleanField(default=True)
@@ -53,9 +53,16 @@ class GalleryImage(models.Model):
 
 
 class JoinSubmission(models.Model):
+    NEW_TO_TECH_CHOICES = (
+        ("yes", "Yes"),
+        ("no", "No"),
+    )
+
     full_name = models.CharField(max_length=150)
     email = models.EmailField()
-    username = models.CharField(max_length=100)
+    tech_skill = models.CharField(max_length=150, default="Not specified")
+    is_new_to_tech = models.CharField(max_length=3, choices=NEW_TO_TECH_CHOICES, default="no")
+    learning_goal = models.TextField(default="Not specified")
     consent = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -64,6 +71,21 @@ class JoinSubmission(models.Model):
 
     def __str__(self) -> str:
         return f"{self.full_name} ({self.email})"
+
+
+class EventRegistration(models.Model):
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name="registrations")
+    full_name = models.CharField(max_length=150)
+    email = models.EmailField()
+    phone = models.CharField(max_length=40, blank=True)
+    note = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.full_name} - {self.event.title}"
 
 
 class BlogPost(models.Model):

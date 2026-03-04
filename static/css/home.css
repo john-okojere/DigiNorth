@@ -9,6 +9,100 @@
     --text-muted: #2d3a31;
 }
 
+.error404-page {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: #081c52;
+    padding: 1rem;
+    font-family: "Poppins", sans-serif;
+}
+
+.error404-inner {
+    position: relative;
+    z-index: 2;
+    width: min(1120px, 100%);
+    text-align: center;
+    color: #f5f8ff;
+}
+
+.error404-inner h1 {
+    margin: 0;
+    font-size: clamp(1.45rem, 3.6vw, 4rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+.error404-code {
+    margin: 0.5rem 0 0;
+    font-size: clamp(7.5rem, 26vw, 19rem);
+    line-height: 0.9;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #1f55db;
+    text-shadow:
+        0 -7px 22px rgba(255, 255, 255, 0.7),
+        0 14px 34px rgba(5, 10, 24, 0.58),
+        0 0 22px rgba(42, 102, 255, 0.55);
+}
+
+.error404-copy {
+    margin: 1.2rem auto 0;
+    width: min(640px, 100%);
+    color: rgba(220, 228, 248, 0.56);
+    font-size: clamp(0.88rem, 1.05vw, 1.22rem);
+}
+
+.error404-btn {
+    margin-top: 1.3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.65rem;
+    min-width: 150px;
+    padding: 0.6rem 1.2rem;
+    background: linear-gradient(155deg, #1f5df2, #174bc7);
+    color: #eff5ff;
+    font-weight: 600;
+    font-size: 0.93rem;
+}
+
+.error404-line {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    border: 12px solid rgba(220, 228, 246, 0.34);
+    border-color: rgba(220, 228, 246, 0.34) transparent transparent transparent;
+    border-radius: 60% 45% 0 0;
+}
+
+.error404-line.line-a {
+    left: -240px;
+    top: 20px;
+    width: 980px;
+    height: 280px;
+    transform: rotate(-8deg);
+}
+
+.error404-line.line-b {
+    right: -310px;
+    top: -40px;
+    width: 1150px;
+    height: 340px;
+    transform: rotate(14deg);
+}
+
+.error404-line.line-c {
+    left: -190px;
+    bottom: -120px;
+    width: 980px;
+    height: 320px;
+    transform: rotate(6deg);
+}
+
 .gallery-admin-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -574,7 +668,9 @@ a {
 
 .join-form input[type="text"],
 .join-form input[type="email"],
-.join-form input[type="password"] {
+.join-form input[type="password"],
+.join-form select,
+.join-form textarea {
     width: 100%;
     border: 2px solid rgba(147, 159, 151, 0.45);
     border-radius: 0.72rem;
@@ -588,6 +684,11 @@ a {
 
 .join-form input::placeholder {
     color: #a4aea8;
+}
+
+.join-form textarea {
+    min-height: 110px;
+    resize: vertical;
 }
 
 .join-consent {
@@ -1657,7 +1758,7 @@ a {
 .superhuman-lead-image {
     position: absolute;
     inset: 0;
-    background-image: url("https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80");
+    background-image: url("../images/Mr\ John\ 4.jpg.jpeg");
     background-size: cover;
     background-position: center;
 }
@@ -2281,7 +2382,7 @@ a {
 .lead-image {
     position: absolute;
     inset: 0;
-    background-image: url("../images/Rectangle\ 26.png");
+    background-image: url("../images/Mr\ John\ 4.jpg.jpeg");
     background-size: cover;
     background-position: center;
 }
@@ -2358,23 +2459,23 @@ a {
 }
 
 .member-1 {
-    background-image: url("../images/Rectangle\ 26\ \(9\).png");
+    background-image: url("../images/b1.jpg");
 }
 
 .member-2 {
-    background-image: url("../images/Rectangle\ 26\ \(11\).png");
+    background-image: url("../images/kosi.png");
 }
 
 .member-3 {
-    background-image: url("../images/Rectangle\ 26\ \(12\).png");
+    background-image: url("../images/ab.png");
 }
 
 .member-4 {
-    background-image: url("../images/Rectangle\ 26\ \(7\).png");
+    background-image: url("../images/chori.png");
 }
 
 .member-5 {
-    background-image: url("../images/Rectangle\ 26\ \(8\).png");
+    background-image: url("../images/ella.png");
 }
 
 .events-highlight {
@@ -2659,6 +2760,25 @@ a {
 }
 
 @media (max-width: 1040px) {
+    .error404-line {
+        border-width: 10px;
+    }
+
+    .error404-line.line-a {
+        left: -320px;
+        width: 860px;
+    }
+
+    .error404-line.line-b {
+        right: -380px;
+        width: 980px;
+    }
+
+    .error404-line.line-c {
+        left: -300px;
+        width: 860px;
+    }
+
     .navbar {
         flex-wrap: wrap;
         justify-content: center;
@@ -2826,6 +2946,46 @@ a {
 }
 
 @media (max-width: 760px) {
+    .error404-page {
+        padding: 0.9rem;
+    }
+
+    .error404-inner h1 {
+        font-size: clamp(1.5rem, 7.2vw, 2.4rem);
+    }
+
+    .error404-code {
+        font-size: clamp(5.8rem, 35vw, 9rem);
+    }
+
+    .error404-copy {
+        margin-top: 0.9rem;
+        color: rgba(220, 228, 248, 0.7);
+    }
+
+    .error404-line {
+        border-width: 8px;
+        opacity: 0.65;
+    }
+
+    .error404-line.line-a {
+        left: -380px;
+        top: 80px;
+        width: 900px;
+    }
+
+    .error404-line.line-b {
+        right: -490px;
+        top: -20px;
+        width: 1020px;
+    }
+
+    .error404-line.line-c {
+        left: -390px;
+        bottom: -80px;
+        width: 920px;
+    }
+
     .hero {
         min-height: 88vh;
         padding: 5.3rem 0.5rem 0.8rem;

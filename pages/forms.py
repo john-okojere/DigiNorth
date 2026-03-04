@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import BlogPost, Event, GalleryImage, JoinSubmission
+from .models import BlogPost, Event, EventRegistration, GalleryImage, JoinSubmission
 
 
 class EventForm(forms.ModelForm):
@@ -38,6 +38,16 @@ class GalleryImageForm(forms.ModelForm):
             "sort_order",
         ]
 
+    def clean(self):
+        cleaned_data = super().clean()
+        image = cleaned_data.get("image")
+        image_url = cleaned_data.get("image_url")
+
+        if not image and not image_url:
+            raise forms.ValidationError("Provide either an image upload or an image URL.")
+
+        return cleaned_data
+
 
 class BlogPostForm(forms.ModelForm):
     class Meta:
@@ -61,4 +71,16 @@ class BlogPostForm(forms.ModelForm):
 class JoinSubmissionForm(forms.ModelForm):
     class Meta:
         model = JoinSubmission
-        fields = ["full_name", "email", "username", "consent"]
+        fields = ["full_name", "email", "tech_skill", "is_new_to_tech", "learning_goal", "consent"]
+        widgets = {
+            "learning_goal": forms.Textarea(attrs={"rows": 4}),
+        }
+
+
+class EventRegistrationForm(forms.ModelForm):
+    class Meta:
+        model = EventRegistration
+        fields = ["full_name", "email", "phone", "note"]
+        widgets = {
+            "note": forms.Textarea(attrs={"rows": 3}),
+        }

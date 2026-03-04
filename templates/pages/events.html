@@ -42,7 +42,7 @@
                             <h4>Time</h4>
                             <p>{{ item.start_date|date:"M j, Y" }} - {{ item.end_date|date:"M j, Y" }}</p>
                             <p>{{ item.location }}</p>
-                            <a href="{% if item.registration_url %}{{ item.registration_url }}{% else %}{% url 'pages:join' %}{% endif %}">
+                            <a href="{% url 'pages:event_register' item.pk %}">
                                 Register <span aria-hidden="true">&#8599;</span>
                             </a>
                         </div>

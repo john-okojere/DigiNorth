@@ -138,16 +138,18 @@ def run():
         BlogPost.objects.create(**post)
 
     submissions = [
-        ("Aisha Musa", "aisha@example.com", "aishamusa", True),
-        ("Ibrahim Sani", "ibrahim@example.com", "ibrahimsani", True),
-        ("Zainab Yusuf", "zainab@example.com", "zainaby", True),
-        ("Chinedu Okoli", "chinedu@example.com", "chineduo", True),
+        ("Aisha Musa", "aisha@example.com", "Frontend Development", "yes", "I want to learn React and UI systems", True),
+        ("Ibrahim Sani", "ibrahim@example.com", "Backend Development", "no", "I want to improve API architecture", True),
+        ("Zainab Yusuf", "zainab@example.com", "Data Analysis", "yes", "I want to learn ML basics and dashboards", True),
+        ("Chinedu Okoli", "chinedu@example.com", "Product Design", "no", "I want to grow in product thinking and UX research", True),
     ]
-    for full_name, email, username, consent in submissions:
+    for full_name, email, tech_skill, is_new_to_tech, learning_goal, consent in submissions:
         JoinSubmission.objects.create(
             full_name=full_name,
             email=email,
-            username=username,
+            tech_skill=tech_skill,
+            is_new_to_tech=is_new_to_tech,
+            learning_goal=learning_goal,
             consent=consent,
         )
 

@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import BlogPost, Event, GalleryImage, JoinSubmission
+from .models import BlogPost, Event, EventRegistration, GalleryImage, JoinSubmission
 
 
 @admin.register(Event)
@@ -27,9 +27,16 @@ class GalleryImageAdmin(admin.ModelAdmin):
 
 @admin.register(JoinSubmission)
 class JoinSubmissionAdmin(admin.ModelAdmin):
-    list_display = ("full_name", "email", "username", "consent", "created_at")
-    list_filter = ("consent", "created_at")
-    search_fields = ("full_name", "email", "username")
+    list_display = ("full_name", "email", "tech_skill", "is_new_to_tech", "consent", "created_at")
+    list_filter = ("is_new_to_tech", "consent", "created_at")
+    search_fields = ("full_name", "email", "tech_skill", "learning_goal")
+
+
+@admin.register(EventRegistration)
+class EventRegistrationAdmin(admin.ModelAdmin):
+    list_display = ("event", "full_name", "email", "phone", "created_at")
+    list_filter = ("event", "created_at")
+    search_fields = ("event__title", "full_name", "email", "phone")
 
 
 @admin.register(BlogPost)
