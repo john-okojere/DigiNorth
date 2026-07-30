@@ -40,6 +40,10 @@
                     <label for="full_name">Full Name</label>
                     <input id="full_name" name="full_name" type="text" placeholder="Enter Name" value="{{ form.full_name.value|default:'' }}" required>
 
+                    <label for="phone">Phone Number</label>
+                    <input id="phone" name="phone" type="tel" placeholder="+234 00 000-0000" value="{{ form.phone.value|default:'' }}" required>
+
+
                     <label for="email">Email</label>
                     <input id="email" name="email" type="email" placeholder="Example@email.com" value="{{ form.email.value|default:'' }}" required>
 

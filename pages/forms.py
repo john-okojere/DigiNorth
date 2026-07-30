@@ -1,6 +1,7 @@
 from django import forms
 
 from .models import BlogPost, Event, EventRegistration, GalleryImage, JoinSubmission
+from .nigeria_locations import NIGERIA_LOCATIONS
 
 
 class EventForm(forms.ModelForm):
@@ -71,10 +72,40 @@ class BlogPostForm(forms.ModelForm):
 class JoinSubmissionForm(forms.ModelForm):
     class Meta:
         model = JoinSubmission
-        fields = ["full_name", "email", "tech_skill", "is_new_to_tech", "learning_goal", "consent"]
+        fields = [
+            "full_name",
+            "phone",
+            "email",
+            "state",
+            "city",
+            "tech_skill",
+            "is_new_to_tech",
+            "learning_goal",
+            "consent",
+        ]
         widgets = {
             "learning_goal": forms.Textarea(attrs={"rows": 4}),
         }
+
+    def clean_phone(self):
+        phone = self.cleaned_data["phone"].strip().replace(" ", "").replace("-", "")
+        if phone.startswith("0"):
+            phone = f"+234{phone[1:]}"
+        elif phone.startswith("234"):
+            phone = f"+{phone}"
+        if not phone.startswith("+234") or not phone[1:].isdigit() or len(phone) != 14:
+            raise forms.ValidationError("Enter a valid Nigerian phone number.")
+        return phone
+
+    def clean(self):
+        cleaned_data = super().clean()
+        state = cleaned_data.get("state")
+        city = cleaned_data.get("city")
+        if state not in NIGERIA_LOCATIONS:
+            self.add_error("state", "Select a valid Nigerian state.")
+        elif city not in NIGERIA_LOCATIONS[state]:
+            self.add_error("city", "Select a city in the chosen state.")
+        return cleaned_data
 
 
 class EventRegistrationForm(forms.ModelForm):

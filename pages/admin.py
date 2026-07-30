@@ -27,9 +27,9 @@ class GalleryImageAdmin(admin.ModelAdmin):
 
 @admin.register(JoinSubmission)
 class JoinSubmissionAdmin(admin.ModelAdmin):
-    list_display = ("full_name", "email", "tech_skill", "is_new_to_tech", "consent", "created_at")
-    list_filter = ("is_new_to_tech", "consent", "created_at")
-    search_fields = ("full_name", "email", "tech_skill", "learning_goal")
+    list_display = ("full_name", "phone", "email", "state", "city", "tech_skill", "is_new_to_tech", "consent", "created_at")
+    list_filter = ("state", "is_new_to_tech", "consent", "created_at")
+    search_fields = ("full_name", "phone", "email", "state", "city", "tech_skill", "learning_goal")
 
 
 @admin.register(EventRegistration)

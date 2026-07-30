@@ -13,6 +13,7 @@ from .forms import (
     JoinSubmissionForm,
 )
 from .models import BlogPost, Event, EventRegistration, GalleryImage, JoinSubmission
+from .nigeria_locations import NIGERIA_LOCATIONS
 
 
 def _base_context(page_name: str):
@@ -87,6 +88,7 @@ def join(request):
         {
             **_base_context("join"),
             "form": form,
+            "nigeria_locations": NIGERIA_LOCATIONS,
         },
     )
 

@@ -59,7 +59,10 @@ class JoinSubmission(models.Model):
     )
 
     full_name = models.CharField(max_length=150)
+    phone = models.CharField(max_length=20)
     email = models.EmailField()
+    state = models.CharField(max_length=30)
+    city = models.CharField(max_length=60)
     tech_skill = models.CharField(max_length=150, default="Not specified")
     is_new_to_tech = models.CharField(max_length=3, choices=NEW_TO_TECH_CHOICES, default="no")
     learning_goal = models.TextField(default="Not specified")
