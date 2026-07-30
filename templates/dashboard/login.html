@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Login - DigiNorth{% endblock %}
+
+{% block content %}
+<main id="top" class="dashboard-login-page">
+    <section class="dashboard-login-card">
+        <h1>Dashboard Login</h1>
+        <p>Staff access only</p>
+        <form method="post" class="dashboard-login-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <label for="id_username">Username</label>
+            {{ form.username }}
+            <label for="id_password">Password</label>
+            {{ form.password }}
+            <button type="submit">Sign In</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

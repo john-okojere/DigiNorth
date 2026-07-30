@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - DigiNorth{% endblock %}
+
+{% block content %}
+<main id="top" class="dashboard-page">
+    <section class="dashboard-shell">
+        <aside class="dashboard-nav">
+            <h2>Admin Panel</h2>
+            <a href="{% url 'pages:dashboard_home' %}" class="{% if section == 'home' %}active{% endif %}">Overview</a>
+            <a href="{% url 'pages:dashboard_events' %}" class="{% if section == 'events' %}active{% endif %}">Events</a>
+            <a href="{% url 'pages:dashboard_gallery' %}" class="{% if section == 'gallery' %}active{% endif %}">Gallery</a>
+            <a href="{% url 'pages:dashboard_blog' %}" class="{% if section == 'blog' %}active{% endif %}">Blog</a>
+            <a href="{% url 'pages:dashboard_submissions' %}" class="{% if section == 'submissions' %}active{% endif %}">Join Submissions</a>
+            <a href="{% url 'pages:dashboard_logout' %}">Logout</a>
+        </aside>
+
+        <div class="dashboard-main">
+            {% if messages %}
+                <div class="dashboard-messages">
+                    {% for message in messages %}
+                        <p class="{{ message.tags }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% block dashboard_content %}{% endblock %}
+        </div>
+    </section>
+</main>
+{% endblock %}

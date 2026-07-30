@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - DigiNorth{% endblock %}
+{% block header_class %}header-overlay{% endblock %}
+
+{% block content %}
+<main id="top">
+    <section class="gallery-hero">
+        <div class="gallery-hero-inner">
+            <h1>The People, The Energy, and The Unforgettable Moments</h1>
+
+            <div class="gallery-filters" aria-label="Gallery categories">
+                <button type="button" class="gallery-pill active">All</button>
+                <button type="button" class="gallery-pill">HackDThon26</button>
+                <button type="button" class="gallery-pill">DiNorthFest26</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-wall">
+        <div class="gallery-wall-inner">
+            <div class="gallery-admin-grid">
+                {% for item in gallery_items %}
+                    <article class="gallery-admin-item {% cycle 'tile-portrait' 'tile-portrait' 'tile-landscape' 'tile-portrait' 'tile-landscape' 'tile-portrait' 'tile-landscape' 'tile-portrait' 'tile-portrait' %}">
+                        <div
+                            class="gallery-admin-image"
+                            {% if item.image %}
+                                style="background-image:url('{{ item.image.url }}');"
+                            {% else %}
+                                style="background-image:url('{{ item.image_url }}');"
+                            {% endif %}
+                            role="img"
+                            aria-label="{{ item.title }}"
+                        ></div>
+                        <div class="gallery-admin-meta">
+                            <h3>{{ item.title }}</h3>
+                            <p>{{ item.get_category_display }}</p>
+                        </div>
+                    </article>
+                {% empty %}
+                    <article class="gallery-admin-item tile-landscape">
+                        <div class="gallery-admin-image"></div>
+                        <div class="gallery-admin-meta">
+                            <h3>No gallery items yet</h3>
+                            <p>Add items in Dashboard to show them here.</p>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+
+            <a class="gallery-album-btn" href="#">View Album</a>
+        </div>
+    </section>
+
+     <section class="events-final-cta">
+        <div class="events-final-inner">
+            <h2>Connect with Other Techies in the<br> North?</h2>
+            <a href="{% url 'pages:join' %}" class="events-final-btn">Join Our Community</a>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "dashboard/base.html" %}
+
+{% block dashboard_content %}
+<h1>{% if editing %}Edit Blog Post{% else %}Create Blog Post{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="dashboard-form-grid">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="dashboard-btn">{% if editing %}Update Post{% else %}Save Post{% endif %}</button>
+    {% if editing %}
+        <a href="{% url 'pages:dashboard_blog' %}" class="dashboard-link-inline">Cancel Edit</a>
+    {% endif %}
+</form>
+
+<h2>Blog Posts</h2>
+<div class="dashboard-table-wrap">
+    <table class="dashboard-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Published</th>
+                <th>Publish Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+                <tr>
+                    <td>{{ item.title }}</td>
+                    <td>{% if item.is_published %}Yes{% else %}No{% endif %}</td>
+                    <td>{{ item.published_at|date:"M j, Y H:i" }}</td>
+                    <td>
+                        <a href="{% url 'pages:dashboard_blog_edit' item.pk %}">Edit</a>
+                        <a href="{% url 'pages:dashboard_blog_delete' item.pk %}">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4">No blog posts yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

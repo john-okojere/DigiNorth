@@ -1,0 +1,44 @@
+{% extends "dashboard/base.html" %}
+
+{% block dashboard_content %}
+<h1>{% if editing %}Edit Event{% else %}Create Event{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="dashboard-form-grid">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="dashboard-btn">{% if editing %}Update Event{% else %}Save Event{% endif %}</button>
+    {% if editing %}
+        <a href="{% url 'pages:dashboard_events' %}" class="dashboard-link-inline">Cancel Edit</a>
+    {% endif %}
+</form>
+
+<h2>All Events</h2>
+<div class="dashboard-table-wrap">
+    <table class="dashboard-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Published</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+                <tr>
+                    <td>{{ item.title }}</td>
+                    <td>{{ item.start_date|date:"M j, Y" }} - {{ item.end_date|date:"M j, Y" }}</td>
+                    <td>{{ item.location }}</td>
+                    <td>{% if item.is_published %}Yes{% else %}No{% endif %}</td>
+                    <td>
+                        <a href="{% url 'pages:dashboard_event_edit' item.pk %}">Edit</a>
+                        <a href="{% url 'pages:dashboard_event_delete' item.pk %}">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">No events yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

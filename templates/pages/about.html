@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About - DigiNorth{% endblock %}
+{% block header_class %}header-overlay{% endblock %}
+
+{% block content %}
+<main id="top">
+    <section class="about-hero">
+        <div class="about-hero-mask"></div>
+        <div class="about-hero-inner">
+            <h1>
+                Here, You Don't Just Learn
+                <span>You Grow</span>
+            </h1>
+            <p>
+                DigiNorth is building a space where talents find direction and ideas find support.
+                Our bootcamps are only the beginning, we are building confidence, community and
+                innovation that uplift the northern region.
+            </p>
+            <a href="{% url 'pages:join' %}" class="about-hero-btn">
+                <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+                Join Our Growing Community
+            </a>
+        </div>
+    </section>
+
+    <section class="about-nutshell">
+        <div class="about-nutshell-inner">
+            <h2>DigiNorth in a Nutshell.</h2>
+
+            <div class="nutshell-grid">
+                <div class="nutshell-image" role="img" aria-label="DigiNorth community crowd"></div>
+
+                <div class="nutshell-copy">
+                    <div class="nutshell-stars" aria-hidden="true">
+                        <img class="star-icon" src="{% static 'images/path1.svg' %}" alt="">
+                        <img class="star-icon" src="{% static 'images/path2.svg' %}" alt="">
+                        <img class="star-icon" src="{% static 'images/path1.svg' %}" alt="">
+                        <img class="star-icon" src="{% static 'images/path3.svg' %}" alt="">
+                        <img class="star-icon" src="{% static 'images/path1.svg' %}" alt="">
+                    </div>
+                    <p>
+                        DigiNorth is a community-driven tech movement bringing developers, designers,
+                        creators, and curious minds together across the Northern Nigeria. It exist to create
+                        access to learning, meaningful conversations and real opportunities within the tech space.
+                    </p>
+                    <p>
+                        More than just an event gathering, DigiNorth is a platform for innovation,
+                        collaboration, and growth where ideas are shared, skills are built, and connections
+                        are formed. Built by the North for the North.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-principles">
+        <div class="principles-inner">
+            <div class="principles-line" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <article class="principle-card principle-mission">
+                <div class="principle-head">
+                    <span class="index">01</span>
+                    <img class="principle-spark" src="{% static 'images/path1.svg' %}" alt="" aria-hidden="true">
+                </div>
+                <h3>Our Mission</h3>
+                <p>
+                    To grow a strong, connected tech community across Northern Nigeria by creating spaces
+                    where people learn, build, share knowledge, and support one another through technology.
+                </p>
+                <p>
+                    We exist to make tech education accessible, practical, and community-driven so anyone
+                    with curiosity and commitment can grow, regardless of background.
+                </p>
+            </article>
+
+            <article class="principle-card principle-vision">
+                <div class="principle-head">
+                    <img class="principle-spark" src="{% static 'images/path1.svg' %}" alt="" aria-hidden="true">
+                    <span class="index">02</span>
+                </div>
+                <h3>Our Vision</h3>
+                <p>
+                    We envision a Northern Nigeria where technology talent is visible, confident, and
+                    globally relevant where local communities are not just consumers of technology, but
+                    active contributors to it.
+                </p>
+                <p>
+                    A region known for collaboration, learning, and builders who solve real problems together.
+                </p>
+            </article>
+
+            <article class="principle-card principle-work">
+                <div class="principle-head">
+                    <span class="index">03</span>
+                    <img class="principle-spark" src="{% static 'images/path1.svg' %}" alt="" aria-hidden="true">
+                </div>
+                <h3>How We Work Together</h3>
+                <p>
+                    DigiNorth is built on participation, not hierarchy. We learn through meetups, workshops,
+                    study groups, and hands-on projects.
+                </p>
+                <p>
+                    We grow by sharing knowledge openly and supporting each other's progress. Organizers
+                    facilitate, members contribute, and everyone is encouraged to take initiative.
+                </p>
+            </article>
+        </div>
+    </section>
+    
+
+    <section class="about-superhuman">
+        <div class="superhuman-inner">
+            <h2>Superhuman Behind the Scenes</h2>
+            <p>
+                We combine expertise, passion, and leadership to build, support and guide next wave of digital talent.
+            </p>
+   <div class="team-grid">
+                <article class="lead-card">
+                    <div class="lead-image" role="img" aria-label="Co-Founder John Doey portrait"></div>
+                    <div class="lead-meta">
+                        <span>Ecosystem Lead</span>
+                        <h3>John Okojere</h3>
+                    </div>
+                </article>
+
+                <div class="member-track">
+                    <article class="member-card member-1" aria-label="Team member portrait 1">
+                        <div class="member-meta">
+                            <span>Technical Lead</span>
+                            <h4>Covenant Ayomikun</h4>
+                        </div>
+                    </article>
+                    <article class="member-card member-2" aria-label="Team member portrait 2">
+                        <div class="member-meta">
+                            <span>Operations Secretary</span>
+                            <h4>Uguwuba Kossy</h4>
+                        </div>
+                    </article>
+                    <article class="member-card member-3" aria-label="Team member portrait 3">
+                        <div class="member-meta">
+                            <span>Community Lead</span>
+                            <h4>Salifu Abraham </h4>
+                        </div>
+                    </article>
+                    <article class="member-card member-4" aria-label="Team member portrait 4">
+                        <div class="member-meta">
+                            <span>People and talent Lead</span>
+                            <h4>Esther Garba</h4>
+                        </div>
+                    </article>
+                    <article class="member-card member-5" aria-label="Team member portrait 5">
+                        <div class="member-meta">
+                            <span>Programs & Event Coordinator</span>
+                            <h4>Saliu Ella</h4>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="support-section" style="background-color: var(--soft-bg) !important; padding: 60px 20px; text-align: center;">
+  <div class="sponsors-container" style="max-width: 1000px; margin: 0 auto;">
+    
+    <!-- Title -->
+    <h2 style="color: var(--text-dark) !important; font-size: 2.25rem; font-weight: 700; margin-bottom: 12px;">
+      Proudly Sponsored By
+    </h2>
+    
+    <!-- Subtitle -->
+    <p style="color: var(--text-muted) !important; font-size: 1rem; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+      We are honored to be supported by industry leaders driving innovation and growth.
+    </p>
+
+    <!-- Side-by-side grid wrapper -->
+    <div class="sponsors-grid" style="display: flex !important; justify-content: center !important; align-items: center !important; gap: 32px !important; flex-wrap: wrap !important;">
+      
+      <!-- Company 1 Card -->
+      <div class="sponsor-card" style="background: #ffffff !important; border: 1px solid var(--hero-muted) !important; border-radius: 12px !important; padding: 24px !important; width: 260px !important; height: 120px !important; display: flex !important; justify-content: center !important; align-items: center !important; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;">
+        <img class="logo-pic" src="{% static 'images/digi1.svg' %}" alt="Company 1 Logo" style="max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; display: block !important;" />
+      </div>
+
+      <!-- Company 2 Card -->
+      <div class="sponsor-card" style="background: #ffffff !important; border: 1px solid var(--hero-muted) !important; border-radius: 12px !important; padding: 24px !important; width: 260px !important; height: 120px !important; display: flex !important; justify-content: center !important; align-items: center !important; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;">
+       <img class="logo-pic" src="{% static 'images/Nethawk.png' %}" alt="Company 1 Logo" style="max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; display: block !important;" />
+      </div>
+
+  </div>
+</section>
+  </div>
+</section>
+</main>
+{% endblock %}
