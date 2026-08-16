@@ -1,1 +1,23 @@
-{% extends "base.html" %}{% block title %}{{ enquiry_label }} — DigiNorth{% endblock %}{% block content %}<section class="page-hero"><div class="shell"><p class="eyebrow">Get involved</p><h1>{{ enquiry_label }}</h1><p class="lede">Share the information relevant to this pathway. The DigiNorth team will review it privately and follow up using the contact details you provide.</p></div></section><section class="section"><div class="shell"><div class="form-card"><h2>Start the conversation</h2><p>Your submission is private. Required fields are marked with an asterisk.</p><form method="post">{% csrf_token %}{% include "partials/form.html" %}<button class="button" type="submit">Send {{ enquiry_label|lower }}</button></form></div></div></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}{{ enquiry_label }} — DigiNorth{% endblock %}
+{% block content %}
+<section class="system-hero system-hero--enquiry">
+  <div class="shell system-hero__grid">
+    <div class="system-hero__copy">
+      <p class="system-hero__kicker">Get involved · Private enquiry workflow</p>
+      <h1>{{ enquiry_label }}</h1>
+      <p class="lede">Share the information relevant to this pathway. The DigiNorth team will review it privately and follow up using the contact details you provide.</p>
+      <div class="system-hero__actions"><a class="button button--light" href="#enquiry-form">Start the conversation</a><a class="button button--secondary" href="{% url 'pages:join' %}">View all pathways</a></div>
+      <div class="system-hero__meta"><span>Private submission</span><span>Authorised review</span><span>Purpose-specific follow-up</span></div>
+    </div>
+    {% include "partials/system_visual.html" with visual_code="DN // ENQUIRY" visual_title=enquiry_label visual_node_one="Submit" visual_node_two="Review" visual_node_three="Follow up" visual_mode="CONTACT" %}
+  </div>
+</section>
+
+<section class="form-stage" id="enquiry-form">
+  <div class="shell form-stage__grid">
+    <aside class="form-stage__intro"><p class="eyebrow">DN // PRIVATE INTAKE</p><h2>Give the team enough context to understand the opportunity.</h2><p>Your submission is not shown on public pages.</p><ul><li>Use accurate contact information.</li><li>Describe the purpose of your request clearly.</li><li>Do not include passwords, credentials, or unnecessary sensitive data.</li><li>Submitting an enquiry does not confirm acceptance, funding, partnership, sponsorship, investment, or programme placement.</li></ul></aside>
+    <div class="form-console"><p class="eyebrow">{{ enquiry_label }}</p><h1>Start the conversation.</h1><p>Required fields are marked with an asterisk. The review team will use your message to decide the appropriate next step.</p><form method="post">{% csrf_token %}{% include "partials/form.html" %}<div class="form-console__foot"><small>Contact details and messages remain inside protected staff workflows.</small><button class="button" type="submit">Send {{ enquiry_label|lower }}</button></div></form></div>
+  </div>
+</section>
+{% endblock %}
