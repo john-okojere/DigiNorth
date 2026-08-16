@@ -12,26 +12,28 @@
   <meta property="og:description" content="{% block og_description %}Building the environment from which Northern Nigeria's next generation of technology builders, products, and companies can emerge.{% endblock %}">
   <meta property="og:url" content="{{ request.build_absolute_uri }}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#003c78">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@1,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link rel="stylesheet" href="{% static 'css/components.css' %}">
   <link rel="stylesheet" href="{% static 'css/pages.css' %}">
   <link rel="stylesheet" href="{% static 'css/media.css' %}">
   <link rel="stylesheet" href="{% static 'css/motion.css' %}">
+  <link rel="stylesheet" href="{% static 'css/digital-core.css' %}">
   <script src="{% static 'js/site.js' %}" defer></script>
   <script src="{% static 'js/motion.js' %}" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"DigiNorth","url":"{{ request.scheme }}://{{ request.get_host }}","description":"Technology and innovation ecosystem for Northern Nigeria."}</script>
   {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body class="page-{{ page_name|default:'public' }}">
   {% if page_name != 'dashboard' %}<div class="scroll-progress" data-scroll-progress aria-hidden="true"><span class="scroll-progress__bar"></span></div>{% endif %}
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header" data-header>
     <div class="shell header-inner">
       <a class="brand" href="{% url 'pages:home' %}" aria-label="DigiNorth home">
-        <img src="{% static 'images/digi.png' %}" width="34" height="34" alt="">
+        <img class="brand__mark" src="{% static 'images/digi.png' %}" width="38" height="38" alt="">
         <span>Digi<span>North</span></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle>
@@ -60,7 +62,10 @@
   <footer class="site-footer">
     <div class="shell footer-grid">
       <div class="footer-intro">
-        <a class="brand brand--light" href="{% url 'pages:home' %}"><span>Digi<span>North</span></span></a>
+        <a class="brand brand--light" href="{% url 'pages:home' %}">
+          <img class="brand__mark" src="{% static 'images/digi.png' %}" width="38" height="38" alt="">
+          <span>Digi<span>North</span></span>
+        </a>
         <p>Building the environment from which Northern Nigeria's next generation of technology builders, products, and companies can emerge.</p>
       </div>
       <nav aria-label="Ecosystem links"><h2>Ecosystem</h2><a href="{% url 'pages:community' %}">Community</a><a href="{% url 'pages:academy' %}">Emerging Tech Academy</a><a href="{% url 'pages:buildlab' %}">BuildLab</a><a href="{% url 'pages:projects' %}">Projects</a></nav>
@@ -70,5 +75,6 @@
     <div class="shell powered-by">DigiNorth is powered by <strong>Digi02 Tech Systems</strong> and <strong>Nethawk Solutions Limited</strong>.</div>
     <div class="shell footer-bottom"><p>© {% now "Y" %} DigiNorth. All rights reserved.</p><div class="social-links"><a href="https://www.instagram.com/diginorth_ng" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/diginorth" rel="noopener">LinkedIn</a><a href="https://x.com/NorthDigi59258" rel="noopener">X</a></div></div>
   </footer>
+  {% block extra_scripts %}{% endblock %}
 </body>
 </html>
