@@ -19,12 +19,12 @@
 </section>
 
 <div class="dashboard-stats" aria-label="Current platform totals">
-  <article><span class="dashboard-stats__code">EVT</span><strong>{{ events_count }}</strong><small>Published events</small><a href="{% url 'pages:dashboard_events' %}">Review events →</a></article>
-  <article><span class="dashboard-stats__code">BLD</span><strong>{{ projects_count }}</strong><small>Active projects</small><a href="{% url 'pages:dashboard_projects' %}">Review projects →</a></article>
-  <article class="{% if updates_pending %}needs-attention{% endif %}"><span class="dashboard-stats__code">REV</span><strong>{{ updates_pending }}</strong><small>Updates awaiting review</small><a href="{% url 'pages:dashboard_updates' %}">Open review queue →</a></article>
-  <article class="{% if join_count %}needs-attention{% endif %}"><span class="dashboard-stats__code">COM</span><strong>{{ join_count }}</strong><small>New memberships</small>{% if perms.pages.view_joinsubmission %}<a href="{% url 'pages:dashboard_submissions' %}">Review applications →</a>{% endif %}</article>
+  <article><span class="dashboard-stats__code">EVT</span><strong>{{ events_count }}</strong><small>Published events</small>{% if perms.pages.view_event %}<a href="{% url 'pages:dashboard_events' %}">Review events →</a>{% else %}<span>View-only summary</span>{% endif %}</article>
+  <article><span class="dashboard-stats__code">BLD</span><strong>{{ projects_count }}</strong><small>Active projects</small>{% if perms.pages.view_project %}<a href="{% url 'pages:dashboard_projects' %}">Review projects →</a>{% else %}<span>View-only summary</span>{% endif %}</article>
+  <article class="{% if updates_pending %}needs-attention{% endif %}"><span class="dashboard-stats__code">REV</span><strong>{{ updates_pending }}</strong><small>Updates awaiting review</small>{% if perms.pages.view_projectupdate %}<a href="{% url 'pages:dashboard_updates' %}">Open review queue →</a>{% else %}<span>Permission required</span>{% endif %}</article>
+  <article class="{% if join_count %}needs-attention{% endif %}"><span class="dashboard-stats__code">COM</span><strong>{{ join_count }}</strong><small>New memberships</small>{% if perms.pages.view_joinsubmission %}<a href="{% url 'pages:dashboard_submissions' %}">Review applications →</a>{% else %}<span>Permission required</span>{% endif %}</article>
   <article><span class="dashboard-stats__code">ENQ</span><strong>{{ enquiry_count }}</strong><small>New enquiries</small><span>Managed in administration</span></article>
-  <article><span class="dashboard-stats__code">STO</span><strong>{{ blog_count }}</strong><small>Published stories</small><a href="{% url 'pages:dashboard_blog' %}">Manage stories →</a></article>
+  <article><span class="dashboard-stats__code">STO</span><strong>{{ blog_count }}</strong><small>Published stories</small>{% if perms.pages.view_blogpost %}<a href="{% url 'pages:dashboard_blog' %}">Manage stories →</a>{% else %}<span>View-only summary</span>{% endif %}</article>
 </div>
 
 <div class="command-grid">
