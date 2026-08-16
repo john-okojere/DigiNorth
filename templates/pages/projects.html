@@ -1,4 +1,35 @@
-{% extends "base.html" %}{% block title %}Projects — DigiNorth{% endblock %}{% block content %}
-<section class="page-hero"><div class="shell"><p class="eyebrow">DigiNorth projects</p><h1>Technology being built in public.</h1><p class="lede">Explore approved projects, the problems they address, their current stage, documented progress, and open opportunities to contribute.</p></div></section>
-<section class="section"><div class="shell"><form class="filter-bar" method="get" aria-label="Filter projects"><input name="q" value="{{ filters.q }}" placeholder="Search projects or technologies" aria-label="Search projects"><select name="stage" aria-label="Project stage"><option value="">All stages</option>{% for value,label in stages %}<option value="{{ value }}" {% if filters.stage == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><select name="category" aria-label="Project category"><option value="">All categories</option>{% for item in categories %}<option value="{{ item }}" {% if filters.category == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select><select name="contribution" aria-label="Contribution status"><option value="">Any contribution status</option><option value="open" {% if filters.contribution == 'open' %}selected{% endif %}>Contributors welcome</option></select><button class="button button--small" type="submit">Apply filters</button></form>{% if page_obj %}<div class="grid grid--3">{% for project in page_obj %}{% include "partials/project_card.html" %}{% empty %}<div class="empty-state"><h2>No projects match these filters.</h2><p>Try a broader search or return when more approved work is published.</p></div>{% endfor %}</div>{% include "partials/pagination.html" %}{% endif %}</div></section>
+{% extends "base.html" %}
+{% block title %}Projects — DigiNorth{% endblock %}
+{% block content %}
+<section class="system-hero system-hero--projects">
+  <div class="shell system-hero__grid">
+    <div class="system-hero__copy">
+      <p class="system-hero__kicker">DigiNorth projects · Public build record</p>
+      <h1>Technology being <em>built in public.</em></h1>
+      <p class="lede">Explore approved projects, the problems they address, their current stage, reviewed progress, technology choices, and open opportunities to contribute.</p>
+      <div class="system-hero__actions"><a class="button button--light" href="#project-catalogue">Explore projects</a><a class="button button--secondary" href="{% url 'pages:enquiry' 'buildlab' %}">Join BuildLab</a></div>
+      <div class="system-hero__meta"><span>Validated problems</span><span>Visible progress</span><span>Open contribution</span></div>
+    </div>
+    {% include "partials/system_visual.html" with visual_code="DN // PROJECTS" visual_title="Build Catalogue" visual_node_one="Discovery" visual_node_two="Prototype" visual_node_three="Deployed" visual_mode="PROJECTS" %}
+  </div>
+</section>
+
+<section class="system-band" aria-label="Project catalogue principles"><div class="shell system-band__grid"><div class="system-band__item"><span>Problem</span><strong>Why the project exists</strong><small>Public projects begin with a clear challenge.</small></div><div class="system-band__item"><span>Stage</span><strong>Where the work stands</strong><small>Discovery through deployment and scaling.</small></div><div class="system-band__item"><span>Evidence</span><strong>What has been completed</strong><small>Progress is reviewed before it is published.</small></div><div class="system-band__item"><span>Contribution</span><strong>Where help is useful</strong><small>Open roles appear only when teams request them.</small></div></div></section>
+
+<section class="system-section" id="project-catalogue">
+  <div class="shell">
+    <div class="catalogue-head"><div><p class="eyebrow">Project catalogue</p><h2>Search the ecosystem's approved work.</h2><p>Use filters to find projects by stage, category, technology, or contribution status.</p></div><div class="catalogue-count"><strong>{{ page_obj.paginator.count }}</strong><span>published project{{ page_obj.paginator.count|pluralize }}</span></div></div>
+    <form class="filter-console" method="get" aria-label="Filter projects">
+      <input name="q" value="{{ filters.q }}" placeholder="Search projects or technologies" aria-label="Search projects">
+      <select name="stage" aria-label="Project stage"><option value="">All stages</option>{% for value,label in stages %}<option value="{{ value }}" {% if filters.stage == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      <select name="category" aria-label="Project category"><option value="">All categories</option>{% for item in categories %}<option value="{{ item }}" {% if filters.category == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select>
+      <select name="contribution" aria-label="Contribution status"><option value="">Any contribution status</option><option value="open" {% if filters.contribution == 'open' %}selected{% endif %}>Contributors welcome</option></select>
+      <button class="button button--small" type="submit">Apply filters</button>
+    </form>
+    <div class="grid grid--3">{% for project in page_obj %}{% include "partials/project_card.html" %}{% empty %}<div class="empty-state"><h2>No projects match these filters.</h2><p>Try a broader search or return when more approved work is published.</p></div>{% endfor %}</div>
+    {% include "partials/pagination.html" %}
+  </div>
+</section>
+
+<section class="system-section system-section--night"><div class="shell"><div class="system-cta"><p class="eyebrow">Have the right skill for a team?</p><h2>Contribute to work that has a real user, a clear problem, and a visible next step.</h2><p>Beginners can also contribute through research, user interviews, testing, documentation, design support, data collection, and community engagement.</p><div class="button-row"><a class="button button--light" href="{% url 'pages:join' %}">Join DigiNorth</a><a class="button button--secondary" href="{% url 'pages:buildlab' %}">Understand BuildLab</a></div></div></div></section>
 {% endblock %}
