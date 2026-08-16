@@ -1,0 +1,7 @@
+<article class="card story-card">
+  <p class="eyebrow">{{ story.category|default:"Inside DigiNorth" }}</p>
+  <h3><a href="{% url 'pages:story_detail' story.slug %}">{{ story.title }}</a></h3>
+  <p>{{ story.excerpt|default:story.body|truncatewords:28 }}</p>
+  <p class="meta">{{ story.published_at|date:"j M Y" }} · {{ story.reading_time }} min read</p>
+  <a class="text-link" href="{% url 'pages:story_detail' story.slug %}">Read story <span aria-hidden="true">→</span></a>
+</article>

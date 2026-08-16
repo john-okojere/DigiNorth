@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Leadership — DigiNorth{% endblock %}
+{% block content %}
+<section class="page-hero page-hero--image"><div class="shell"><p class="eyebrow">DigiNorth leadership</p><h1>People stewarding a connected technology ecosystem.</h1><p class="lede">Our leadership team coordinates the pathways through which Northern Nigerian talent can learn, connect, build, and create opportunity.</p></div></section>
+<section class="section"><div class="shell"><div class="section-head"><div><p class="eyebrow">The team</p><h2>Leadership across the ecosystem</h2></div></div><div class="leadership-grid">{% for leader in leaders %}{% include "partials/leadership_card.html" %}{% empty %}<div class="empty-state"><h3>Leadership profiles are being prepared.</h3></div>{% endfor %}</div></div></section>
+{% endblock %}

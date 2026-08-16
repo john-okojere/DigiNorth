@@ -1,0 +1,6 @@
+{% extends "dashboard/base.html" %}
+{% block dashboard_content %}
+<p class="eyebrow">People</p><h1>Manage leadership</h1>
+{% if form %}<details class="editor"><summary>Create a leadership profile</summary><form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "partials/form.html" %}<button class="button" type="submit">Create profile</button></form></details>{% endif %}
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Role</th><th>Public</th><th>Actions</th></tr></thead><tbody>{% for item in items %}<tr><td>{{ item.full_name }}</td><td>{{ item.role }}</td><td>{{ item.is_published|yesno:"Yes,No" }}</td><td class="actions"><a href="{% url 'admin:pages_leadershipmember_change' item.pk %}">Edit</a>{% if not item.is_archived and perms.pages.change_leadershipmember %}<form method="post" action="{% url 'pages:dashboard_leadership_archive' item.pk %}" onsubmit="return confirm('Archive {{ item.full_name|escapejs }}?')">{% csrf_token %}<button type="submit">Archive</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="4">No leadership profiles yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

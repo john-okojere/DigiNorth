@@ -24,9 +24,10 @@ urlpatterns = [
     path('', include('pages.urls')),
 ]
 
+handler400 = 'pages.views.error_400'
+handler403 = 'pages.views.error_403'
+handler404 = 'pages.views.error_404'
+handler500 = 'pages.views.error_500'
+
 if settings.DEBUG and not getattr(settings, 'USE_S3', False):
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-else:
-    # Local fallback so static/media still load while testing with DEBUG=False.
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

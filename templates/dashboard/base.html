@@ -1,30 +1,4 @@
-{% extends "base.html" %}
-
-{% block title %}Dashboard - DigiNorth{% endblock %}
-
-{% block content %}
-<main id="top" class="dashboard-page">
-    <section class="dashboard-shell">
-        <aside class="dashboard-nav">
-            <h2>Admin Panel</h2>
-            <a href="{% url 'pages:dashboard_home' %}" class="{% if section == 'home' %}active{% endif %}">Overview</a>
-            <a href="{% url 'pages:dashboard_events' %}" class="{% if section == 'events' %}active{% endif %}">Events</a>
-            <a href="{% url 'pages:dashboard_gallery' %}" class="{% if section == 'gallery' %}active{% endif %}">Gallery</a>
-            <a href="{% url 'pages:dashboard_blog' %}" class="{% if section == 'blog' %}active{% endif %}">Blog</a>
-            <a href="{% url 'pages:dashboard_submissions' %}" class="{% if section == 'submissions' %}active{% endif %}">Join Submissions</a>
-            <a href="{% url 'pages:dashboard_logout' %}">Logout</a>
-        </aside>
-
-        <div class="dashboard-main">
-            {% if messages %}
-                <div class="dashboard-messages">
-                    {% for message in messages %}
-                        <p class="{{ message.tags }}">{{ message }}</p>
-                    {% endfor %}
-                </div>
-            {% endif %}
-            {% block dashboard_content %}{% endblock %}
-        </div>
-    </section>
-</main>
-{% endblock %}
+{% extends "base.html" %}{% load static %}
+{% block title %}Dashboard — DigiNorth{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">{% endblock %}
+{% block content %}<div class="dashboard-shell shell"><aside class="dashboard-nav"><p class="eyebrow">Staff workspace</p><h2>Dashboard</h2><nav aria-label="Dashboard"><a {% if section == 'home' %}aria-current="page"{% endif %} href="{% url 'pages:dashboard_home' %}">Overview</a>{% if perms.pages.view_event %}<a {% if section == 'events' %}aria-current="page"{% endif %} href="{% url 'pages:dashboard_events' %}">Events</a>{% endif %}{% if perms.pages.view_project %}<a {% if section == 'projects' %}aria-current="page"{% endif %} href="{% url 'pages:dashboard_projects' %}">Projects</a>{% endif %}{% if perms.pages.view_projectupdate %}<a {% if section == 'updates' %}aria-current="page"{% endif %} href="{% url 'pages:dashboard_updates' %}">Progress updates</a>{% endif %}{% if perms.pages.view_blogpost %}<a {% if section == 'blog' %}aria-current="page"{% endif %} href="{% url 'pages:dashboard_blog' %}">Stories</a>{% endif %}{% if perms.pages.view_leadershipmember %}<a {% if section == 'leadership' %}aria-current="page"{% endif %} href="{% url 'pages:dashboard_leadership' %}">Leadership</a>{% endif %}{% if perms.pages.view_galleryimage %}<a {% if section == 'gallery' %}aria-current="page"{% endif %} href="{% url 'pages:dashboard_gallery' %}">Gallery</a>{% endif %}{% if perms.pages.view_joinsubmission %}<a {% if section == 'submissions' %}aria-current="page"{% endif %} href="{% url 'pages:dashboard_submissions' %}">Applications</a>{% endif %}</nav><form method="post" action="{% url 'pages:dashboard_logout' %}">{% csrf_token %}<button class="button button--secondary" type="submit">Sign out</button></form></aside><section class="dashboard-main">{% block dashboard_content %}{% endblock %}</section></div>{% endblock %}

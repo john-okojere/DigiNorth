@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} — DigiNorth Events{% endblock %}
+{% block extra_head %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"{{ event.title|escapejs }}","description":"{{ event.summary|escapejs }}"{% if event.start_date %},"startDate":"{{ event.start_date|date:'Y-m-d' }}"{% endif %},"eventAttendanceMode":"https://schema.org/{% if event.format == 'online' %}OnlineEventAttendanceMode{% elif event.format == 'hybrid' %}MixedEventAttendanceMode{% else %}OfflineEventAttendanceMode{% endif %}","eventStatus":"https://schema.org/EventScheduled"}</script>{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="shell"><nav class="breadcrumbs"><a href="{% url 'pages:events' %}">Events</a><span>/</span><span>{{ event.title }}</span></nav><p class="eyebrow">{{ event.event_type|default:"DigiNorth event" }}</p><h1>{{ event.title }}</h1><p class="lede">{{ event.summary }}</p></div></section>
+<section class="section"><div class="shell detail-layout">
+  <article class="detail-copy"><h2>About this event</h2>{% if event.description %}<p>{{ event.description|linebreaksbr }}</p>{% else %}<p>{{ event.summary }}</p>{% endif %}
+    {% for section in event.sections.all %}{% if section.is_published %}<section><p class="eyebrow">{{ section.get_section_type_display }}</p><h2>{{ section.heading }}</h2>{{ section.body|linebreaks }}</section>{% endif %}{% endfor %}
+  </article>
+  <aside class="detail-aside"><h2>Event details</h2><ul class="detail-list"><li><strong>Date:</strong> {{ event.date_label }}</li><li><strong>Format:</strong> {{ event.get_format_display }}</li>{% if event.location %}<li><strong>Venue:</strong> {{ event.location }}</li>{% endif %}{% if event.city or event.state %}<li><strong>Location:</strong> {{ event.city }}{% if event.city and event.state %}, {% endif %}{{ event.state }}</li>{% endif %}</ul>{% if event.registration_is_open %}<a class="button" href="{% url 'pages:event_register' event.slug %}">Register for this event</a>{% else %}<p class="alert">Registration is not currently open.</p>{% endif %}</aside>
+</div></section>
+{% endblock %}

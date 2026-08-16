@@ -1,91 +1,74 @@
 {% load static %}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}DigiNorth{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/home.css' %}?v=20260728-1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}DigiNorth — Northern Nigeria's technology ecosystem{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}DigiNorth connects learning, builders, projects, events, mentors, and partners across Northern Nigeria's technology ecosystem.{% endblock %}">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}DigiNorth{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Building the environment from which Northern Nigeria's next generation of technology builders, products, and companies can emerge.{% endblock %}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+  <link rel="stylesheet" href="{% static 'css/media.css' %}">
+  <link rel="stylesheet" href="{% static 'css/motion.css' %}">
+  <script src="{% static 'js/site.js' %}" defer></script>
+  <script src="{% static 'js/motion.js' %}" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"DigiNorth","url":"{{ request.scheme }}://{{ request.get_host }}","description":"Technology and innovation ecosystem for Northern Nigeria."}</script>
+  {% block extra_head %}{% endblock %}
 </head>
 <body>
-    <header class="site-header {% block header_class %}{% endblock %}">
-        <nav class="navbar">
-            <a class="logo" href="{% url 'pages:home' %}" aria-label="DigiNorth Home">
-                <img class="logo-mark" src="{% static 'images/digi.png' %}" alt="" aria-hidden="true">
-                <span style="font-size: 1.5rem;">Digi<span>North</span></span>
-            </a>
-            <div class="nav-links" aria-label="Primary">
-                <a class="{% if page_name == 'about' %}active{% endif %}" href="{% url 'pages:about' %}">About</a>
-                <a class="{% if page_name == 'events' %}active{% endif %}" href="{% url 'pages:events' %}">Schedule</a>
-                <a class="{% if page_name == 'gallery' %}active{% endif %}" href="{% url 'pages:gallery' %}">Gallery</a>
-                <a class="{% if page_name == 'sponsor' %}active{% endif %}" href="{% url 'pages:sponsor' %}">Sponsor</a>
-                {% if request.user.is_authenticated and request.user.is_staff %}
-                    <a class="{% if page_name == 'dashboard' %}active{% endif %}" href="{% url 'pages:dashboard_home' %}">Dashboard</a>
-                {% endif %}
-            </div>
-            <a href="{% url 'pages:join' %}" class="btn-join-nav {% if page_name == 'join' %}active{% endif %}">Join Us</a>
-        </nav>
-    </header>
+  {% if page_name != 'dashboard' %}<div class="scroll-progress" data-scroll-progress aria-hidden="true"><span class="scroll-progress__bar"></span></div>{% endif %}
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="{% url 'pages:home' %}" aria-label="DigiNorth home">
+        <img src="{% static 'images/digi.png' %}" width="34" height="34" alt="">
+        <span>Digi<span>North</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle>
+        <span class="sr-only">Open navigation</span><span aria-hidden="true">☰</span>
+      </button>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation" data-menu>
+        <a {% if page_name == 'ecosystem' %}aria-current="page"{% endif %} href="{% url 'pages:ecosystem' %}">Ecosystem</a>
+        <a {% if page_name == 'community' %}aria-current="page"{% endif %} href="{% url 'pages:community' %}">Community</a>
+        <a {% if page_name == 'academy' %}aria-current="page"{% endif %} href="{% url 'pages:academy' %}">Academy</a>
+        <a {% if page_name == 'buildlab' %}aria-current="page"{% endif %} href="{% url 'pages:buildlab' %}">BuildLab</a>
+        <a {% if page_name == 'projects' %}aria-current="page"{% endif %} href="{% url 'pages:projects' %}">Projects</a>
+        <a {% if page_name == 'events' %}aria-current="page"{% endif %} href="{% url 'pages:events' %}">Events</a>
+        <a {% if page_name == 'stories' %}aria-current="page"{% endif %} href="{% url 'pages:stories' %}">Stories</a>
+        <a {% if page_name == 'about' %}aria-current="page"{% endif %} href="{% url 'pages:about' %}">About</a>
+        {% if request.user.is_staff %}<a href="{% url 'pages:dashboard_home' %}">Dashboard</a>{% endif %}
+        <a class="button button--small" href="{% url 'pages:join' %}">Join DigiNorth</a>
+      </nav>
+    </div>
+  </header>
 
-    {% block content %}{% endblock %}
+  {% include "partials/messages.html" %}
+  <main id="main-content" tabindex="-1">{% block content %}{% endblock %}</main>
 
-    <footer class="site-footer" style="margin-top: 8rem;">
-        <div class="footer-inner">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <a class="logo footer-logo" href="{% url 'pages:home' %}" aria-label="DigiNorth Home">
-                        <img class="logo-mark" src="{% static 'images/digi.png' %}" alt="" aria-hidden="true">
-                        <span style="font-size: 1.5rem;">Digi<span>North</span></span>
-                    </a>
-                    <p>
-                        DigiNorth is a technology-driven community dedicated to empowering young people
-                        and growing digital talent.
-                    </p>
-                    <div class="footer-socials" aria-label="Social links">
-                        <a href="https://www.instagram.com/diginorth_ng" aria-label="Instagram">
-                            <img src="{% static 'images/instagram.svg' %}" alt="">
-                        </a>
-                        <a href="https://www.linkedin.com/company/diginorth" aria-label="LinkedIn">
-                            <img src="{% static 'images/linkedin.svg' %}" alt="">
-                        </a>
-                        <a href="https://x.com/NorthDigi59258" aria-label="Twitter">
-                            <img src="{% static 'images/twitter.svg' %}" alt="">
-                        </a>
-                    </div>
-                </div>
+  {% if page_name != 'dashboard' %}<button class="scroll-top" type="button" data-scroll-top aria-label="Scroll to top"><span aria-hidden="true">↑</span></button>{% endif %}
 
-                <nav class="footer-links" aria-label="Company">
-                    <h3>Company</h3>
-                    <a href="{% url 'pages:home' %}">Home</a>
-                    <a href="{% url 'pages:about' %}">About</a>
-                    <a href="{% url 'pages:events' %}">Service</a>
-                    <a href="{% url 'pages:join' %}">Career</a>
-                </nav>
-                <!-- l -->
-
-                <nav class="footer-links" aria-label="Legal Links">
-                    <h3>Legal Links</h3>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Cookie Policy</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Copyright</a>
-                </nav>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; DigiNorth Inc. All Rights Reserved.</p>
-                <a href="#top" class="to-top">Back to top <span aria-hidden="true">&#8593;</span></a>
-            </div>
-        </div>
-
-        <div class="footer-mark" aria-hidden="true">
-            <span>&#10033;</span>
-            <strong>DigiNorth</strong>
-        </div>
-    </footer>
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-intro">
+        <a class="brand brand--light" href="{% url 'pages:home' %}"><span>Digi<span>North</span></span></a>
+        <p>Building the environment from which Northern Nigeria's next generation of technology builders, products, and companies can emerge.</p>
+      </div>
+      <nav aria-label="Ecosystem links"><h2>Ecosystem</h2><a href="{% url 'pages:community' %}">Community</a><a href="{% url 'pages:academy' %}">Emerging Tech Academy</a><a href="{% url 'pages:buildlab' %}">BuildLab</a><a href="{% url 'pages:projects' %}">Projects</a></nav>
+      <nav aria-label="Explore links"><h2>Explore</h2><a href="{% url 'pages:events' %}">Events</a><a href="{% url 'pages:stories' %}">Stories</a><a href="{% url 'pages:updates' %}">Inside DigiNorth</a><a href="{% url 'pages:about' %}">About</a><a href="{% url 'pages:leadership' %}">Leadership</a></nav>
+      <nav aria-label="Get involved links"><h2>Get involved</h2><a href="{% url 'pages:join' %}">Join DigiNorth</a><a href="{% url 'pages:enquiry' 'partner' %}">Partner With Us</a><a href="{% url 'pages:enquiry' 'sponsor' %}">Sponsor DigiNorth</a><a href="{% url 'pages:privacy' %}">Privacy</a></nav>
+    </div>
+    <div class="shell powered-by">DigiNorth is powered by <strong>Digi02 Tech Systems</strong> and <strong>Nethawk Solutions Limited</strong>.</div>
+    <div class="shell footer-bottom"><p>© {% now "Y" %} DigiNorth. All rights reserved.</p><div class="social-links"><a href="https://www.instagram.com/diginorth_ng" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/diginorth" rel="noopener">LinkedIn</a><a href="https://x.com/NorthDigi59258" rel="noopener">X</a></div></div>
+  </footer>
 </body>
 </html>

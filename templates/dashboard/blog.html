@@ -1,42 +1,6 @@
 {% extends "dashboard/base.html" %}
-
 {% block dashboard_content %}
-<h1>{% if editing %}Edit Blog Post{% else %}Create Blog Post{% endif %}</h1>
-<form method="post" enctype="multipart/form-data" class="dashboard-form-grid">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit" class="dashboard-btn">{% if editing %}Update Post{% else %}Save Post{% endif %}</button>
-    {% if editing %}
-        <a href="{% url 'pages:dashboard_blog' %}" class="dashboard-link-inline">Cancel Edit</a>
-    {% endif %}
-</form>
-
-<h2>Blog Posts</h2>
-<div class="dashboard-table-wrap">
-    <table class="dashboard-table">
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Published</th>
-                <th>Publish Date</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for item in items %}
-                <tr>
-                    <td>{{ item.title }}</td>
-                    <td>{% if item.is_published %}Yes{% else %}No{% endif %}</td>
-                    <td>{{ item.published_at|date:"M j, Y H:i" }}</td>
-                    <td>
-                        <a href="{% url 'pages:dashboard_blog_edit' item.pk %}">Edit</a>
-                        <a href="{% url 'pages:dashboard_blog_delete' item.pk %}">Delete</a>
-                    </td>
-                </tr>
-            {% empty %}
-                <tr><td colspan="4">No blog posts yet.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</div>
+<p class="eyebrow">Stories</p><h1>{% if editing %}Edit {{ editing.title }}{% else %}Manage stories{% endif %}</h1>
+{% if form %}<details class="editor" {% if editing %}open{% endif %}><summary>{% if editing %}Editing {{ editing.title }}{% else %}Create a story{% endif %}</summary><form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "partials/form.html" %}<button class="button" type="submit">{% if editing %}Save changes{% else %}Create story{% endif %}</button>{% if editing %}<a class="button button--secondary" href="{% url 'pages:dashboard_blog' %}">Cancel</a>{% endif %}</form></details>{% endif %}
+<div class="table-wrap"><table><thead><tr><th>Story</th><th>Category</th><th>Status</th><th>Publish date</th><th>Actions</th></tr></thead><tbody>{% for item in items %}<tr><td>{{ item.title }}</td><td>{{ item.category|default:"—" }}</td><td><span class="status">{{ item.get_status_display }}</span></td><td>{{ item.published_at|date:"j M Y H:i" }}</td><td class="actions">{% if perms.pages.change_blogpost %}<a href="{% url 'pages:dashboard_blog_edit' item.pk %}">Edit</a>{% endif %}{% if item.status != 'archived' and perms.pages.delete_blogpost %}<form method="post" action="{% url 'pages:dashboard_blog_delete' item.pk %}" onsubmit="return confirm('Archive {{ item.title|escapejs }}?')">{% csrf_token %}<button type="submit">Archive</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No stories yet.</td></tr>{% endfor %}</tbody></table></div>
 {% endblock %}

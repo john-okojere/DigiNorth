@@ -1,44 +1,6 @@
 {% extends "dashboard/base.html" %}
-
 {% block dashboard_content %}
-<h1>{% if editing %}Edit Gallery Item{% else %}Add Gallery Item{% endif %}</h1>
-<form method="post" enctype="multipart/form-data" class="dashboard-form-grid">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit" class="dashboard-btn">{% if editing %}Update Item{% else %}Save Item{% endif %}</button>
-    {% if editing %}
-        <a href="{% url 'pages:dashboard_gallery' %}" class="dashboard-link-inline">Cancel Edit</a>
-    {% endif %}
-</form>
-
-<h2>Gallery Items</h2>
-<div class="dashboard-table-wrap">
-    <table class="dashboard-table">
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Category</th>
-                <th>Published</th>
-                <th>Order</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for item in items %}
-                <tr>
-                    <td>{{ item.title }}</td>
-                    <td>{{ item.get_category_display }}</td>
-                    <td>{% if item.is_published %}Yes{% else %}No{% endif %}</td>
-                    <td>{{ item.sort_order }}</td>
-                    <td>
-                        <a href="{% url 'pages:dashboard_gallery_edit' item.pk %}">Edit</a>
-                        <a href="{% url 'pages:dashboard_gallery_delete' item.pk %}">Delete</a>
-                    </td>
-                </tr>
-            {% empty %}
-                <tr><td colspan="5">No gallery items yet.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</div>
+<p class="eyebrow">Gallery</p><h1>{% if editing %}Edit {{ editing.title }}{% else %}Manage gallery{% endif %}</h1>
+{% if form %}<details class="editor" {% if editing %}open{% endif %}><summary>{% if editing %}Editing {{ editing.title }}{% else %}Add an image{% endif %}</summary><form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "partials/form.html" %}<button class="button" type="submit">Save image</button>{% if editing %}<a class="button button--secondary" href="{% url 'pages:dashboard_gallery' %}">Cancel</a>{% endif %}</form></details>{% endif %}
+<div class="table-wrap"><table><thead><tr><th>Image</th><th>Category</th><th>Published</th><th>Order</th><th>Actions</th></tr></thead><tbody>{% for item in items %}<tr><td>{{ item.title }}</td><td>{{ item.get_category_display }}</td><td>{{ item.is_published|yesno:"Yes,No" }}</td><td>{{ item.sort_order }}</td><td class="actions">{% if perms.pages.change_galleryimage %}<a href="{% url 'pages:dashboard_gallery_edit' item.pk %}">Edit</a>{% endif %}{% if perms.pages.delete_galleryimage %}<form method="post" action="{% url 'pages:dashboard_gallery_delete' item.pk %}" onsubmit="return confirm('Permanently delete {{ item.title|escapejs }}?')">{% csrf_token %}<button type="submit">Delete</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No gallery images yet.</td></tr>{% endfor %}</tbody></table></div>
 {% endblock %}
