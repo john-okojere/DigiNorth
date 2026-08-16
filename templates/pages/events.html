@@ -1,3 +1,24 @@
-{% extends "base.html" %}{% block title %}Events — DigiNorth{% endblock %}{% block content %}
-<section class="page-hero"><div class="shell"><p class="eyebrow">Events</p><h1>Places to meet, learn, build, and demonstrate.</h1><p class="lede">Confirmed DigiNorth events appear here with honest date, format, venue, and registration information.</p></div></section>
-<section class="section"><div class="shell">{% if event_items %}<div class="grid grid--3">{% for event in event_items %}{% include "partials/event_card.html" %}{% endfor %}</div>{% else %}<div class="empty-state"><h2>No events are currently published.</h2><p>Confirmed event information will appear here when it is ready.</p></div>{% endif %}</div></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}Events — DigiNorth{% endblock %}
+{% block content %}
+<section class="system-hero system-hero--events">
+  <div class="shell system-hero__grid">
+    <div class="system-hero__copy">
+      <p class="system-hero__kicker">DigiNorth events · Confirmed programme information</p>
+      <h1>Meet. Learn. Build. <em>Demonstrate.</em></h1>
+      <p class="lede">Published events appear with honest date, format, venue, capacity, and registration information. Unconfirmed details remain clearly marked.</p>
+      <div class="system-hero__actions"><a class="button button--light" href="#event-signal">Explore events</a><a class="button button--secondary" href="{% url 'pages:join' %}">Join the Community</a></div>
+      <div class="system-hero__meta"><span>Community sessions</span><span>Learning activity</span><span>Build showcases</span></div>
+    </div>
+    {% include "partials/system_visual.html" with visual_code="DN // EVENTS" visual_title="Programme Signals" visual_node_one="Meet" visual_node_two="Build" visual_node_three="Showcase" visual_mode="EVENTS" %}
+  </div>
+</section>
+
+<section class="system-band" aria-label="Event standards"><div class="shell system-band__grid"><div class="system-band__item"><span>Date</span><strong>Only confirmed timing</strong><small>Month-only or TBA labels are used when exact dates are pending.</small></div><div class="system-band__item"><span>Format</span><strong>Physical, online, or hybrid</strong><small>Participants see the real delivery format.</small></div><div class="system-band__item"><span>Registration</span><strong>Capacity-aware workflow</strong><small>Registration and waitlist behaviour follow event settings.</small></div><div class="system-band__item"><span>Programme</span><strong>Published sections only</strong><small>Tracks, schedules, judges, FAQs, and rewards require approval.</small></div></div></section>
+
+<section class="system-section" id="event-signal">
+  <div class="shell"><div class="catalogue-head"><div><p class="eyebrow">Event signal</p><h2>Upcoming and published DigiNorth activity.</h2><p>Open an event to see its confirmed programme, registration status, format, and location.</p></div><div class="catalogue-count"><strong>{{ event_items|length }}</strong><span>published event{{ event_items|length|pluralize }}</span></div></div>{% if event_items %}<div class="grid grid--3">{% for event in event_items %}{% include "partials/event_card.html" %}{% endfor %}</div>{% else %}<div class="empty-state"><h2>No events are currently published.</h2><p>Confirmed event information will appear here when it is ready.</p></div>{% endif %}</div>
+</section>
+
+<section class="system-section system-section--night"><div class="shell"><div class="system-cta"><p class="eyebrow">October 2026</p><h2>Build for the North Mini-Hackathon.</h2><p>The three-day event will serve as a final sprint and public demonstration for qualified BuildLab teams. Exact dates, venue, and approved benefits will be published when confirmed.</p><div class="button-row"><a class="button button--light" href="{% url 'pages:buildlab' %}">Understand the BuildLab pathway</a><a class="button button--secondary" href="{% url 'pages:enquiry' 'partner' %}">Support the programme</a></div></div></div></section>
+{% endblock %}
