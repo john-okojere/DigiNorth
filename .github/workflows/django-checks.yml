@@ -1,0 +1,41 @@
+name: Django checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - agent/diginorth-blue-digital-core
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DEBUG: "True"
+      DB_ENGINE: sqlite
+      SECRET_KEY: ci-only-diginorth-key-not-valid-for-production-2026
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Run Django system checks
+        run: python manage.py check
+
+      - name: Check for missing migrations
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Run test suite
+        run: python manage.py test
