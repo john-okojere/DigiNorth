@@ -31,6 +31,9 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
 
+      - name: Check frontend JavaScript syntax
+        run: node --check static/js/site.js && node --check static/js/motion.js && node --check static/js/digital-core.js
+
       - name: Run Django system checks
         run: python manage.py check
 
