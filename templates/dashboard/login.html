@@ -1,1 +1,11 @@
-{% extends "base.html" %}{% block title %}Staff sign in — DigiNorth{% endblock %}{% block content %}<section class="section"><div class="shell"><div class="form-card" style="margin:auto"><p class="eyebrow">Authorised staff only</p><h1 style="font-size:clamp(2rem,5vw,4rem)">Staff sign in</h1><form method="post">{% csrf_token %}{% include "partials/form.html" %}<button class="button" type="submit">Sign in</button></form></div></div></section>{% endblock %}
+{% extends "base.html" %}{% load static %}
+{% block title %}Staff sign in — DigiNorth{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}"><link rel="stylesheet" href="{% static 'css/dashboard-modules.css' %}">{% endblock %}
+{% block content %}
+<section class="dashboard-login">
+  <div class="dashboard-login__grid">
+    <aside class="dashboard-login__brief"><div class="dashboard-login__brand"><img src="{% static 'images/digi.png' %}" width="48" height="48" alt=""><div><strong>DigiNorth</strong><small>Ecosystem Command</small></div></div><p class="eyebrow">Authorised staff only</p><h2>Operate the ecosystem with accurate information and visible accountability.</h2><p>Manage events, projects, progress updates, stories, leadership, gallery media, applications, and registrations through permission-controlled workflows.</p></aside>
+    <div class="dashboard-login__form"><p class="eyebrow">Secure workspace</p><h1>Staff sign in.</h1><p>Use your authorised DigiNorth staff account. Access is recorded and limited by model permissions.</p><form method="post">{% csrf_token %}{% include "partials/form.html" %}<button class="button" type="submit">Enter Ecosystem Command</button></form></div>
+  </div>
+</section>
+{% endblock %}
