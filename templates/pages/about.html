@@ -1,0 +1,60 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}About DigiNorth{% endblock %}
+{% block content %}
+<section class="hero--about-timeline">
+  <div class="shell">
+    <div class="projects-hero-grid">
+      <div class="projects-hero-copy">
+        <p class="system-hero__kicker">Chapter 8 · The Vision & Regional Foundation</p>
+        <h1>Building technology to <em>emerge and endure.</em></h1>
+        <p class="lede">DigiNorth is digital infrastructure for Northern Nigeria—connecting practical learning, community networks, university research, BuildLab products, and global opportunities.</p>
+        <div class="system-hero__actions">
+          <a class="button button--light" href="{% url 'pages:ecosystem' %}">Explore Ecosystem Architecture</a>
+          <a class="button button--secondary" href="{% url 'pages:community_register' %}">Join DigiNorth</a>
+        </div>
+      </div>
+
+      <div class="projects-hero-telemetry">
+        <div class="telemetry-card">
+          <div class="telemetry-card__header">
+            <span>ECOSYSTEM VISION TELEMETRY</span>
+            <i class="status-dot status-dot--green"></i>
+          </div>
+          <div class="telemetry-stats">
+            <div class="stat-box">
+              <strong>19</strong>
+              <span>Northern States</span>
+            </div>
+            <div class="stat-box">
+              <strong>2030</strong>
+              <span>Vision Target</span>
+            </div>
+            <div class="stat-box">
+              <strong>100%</strong>
+              <span>Public Build</span>
+            </div>
+          </div>
+          <div class="telemetry-footer">
+            <span>> Powered by Digi02 Tech Systems & Nethawk Solutions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="system-band" aria-label="DigiNorth purpose"><div class="shell system-band__grid"><div class="system-band__item"><span>Community</span><strong>Connect people</strong><small>Create belonging, collaboration, and problem discovery.</small></div><div class="system-band__item"><span>Education</span><strong>Develop capability</strong><small>Turn learning into practical, explainable skill.</small></div><div class="system-band__item"><span>Innovation</span><strong>Build useful work</strong><small>Move validated problems toward products and pilots.</small></div><div class="system-band__item"><span>Region</span><strong>Multiply opportunity</strong><small>Grow mentors, companies, research, and investment readiness.</small></div></div></section>
+
+<section class="system-section">
+  <div class="shell"><div class="module-grid module-grid--2"><article class="module-card"><div class="module-card__top"><span class="module-card__code">DN // MISSION</span><i class="module-card__signal"></i></div><h2>Help people learn, collaborate, solve problems, and build.</h2><p>We create practical pathways for talent to develop, form multidisciplinary teams, test ideas, create useful products, and launch initiatives that contribute to regional technological and economic development.</p></article><article class="module-card"><div class="module-card__top"><span class="module-card__code">DN // VISION</span><i class="module-card__signal"></i></div><h2>A globally relevant Northern Nigerian technology region.</h2><p>A region with visible talent, ambitious research, credible products, growing companies, mentors, investment, and a culture of shared progress.</p></article></div></div>
+</section>
+
+<section class="system-section system-section--surface"><div class="shell"><div class="system-heading"><div><p class="eyebrow">How the system works</p><h2>DigiNorth is designed as infrastructure—not a collection of disconnected events.</h2><p>Each pathway strengthens the others and gives participants a reason to keep moving.</p></div><span class="system-heading__code">DN // ARCHITECTURE</span></div><ol class="system-rail"><li class="system-rail__step" data-step="01"><strong>Onboard</strong><small>Discover interests and current capability.</small></li><li class="system-rail__step" data-step="02"><strong>Learn</strong><small>Develop practical skill.</small></li><li class="system-rail__step" data-step="03"><strong>Connect</strong><small>Find peers and mentors.</small></li><li class="system-rail__step" data-step="04"><strong>Validate</strong><small>Understand a real problem.</small></li><li class="system-rail__step" data-step="05"><strong>Build</strong><small>Create and test an MVP.</small></li><li class="system-rail__step" data-step="06"><strong>Showcase</strong><small>Demonstrate reviewed outcomes.</small></li><li class="system-rail__step" data-step="07"><strong>Incubate</strong><small>Prepare for a pilot or product.</small></li><li class="system-rail__step" data-step="08"><strong>Return</strong><small>Mentor and strengthen the network.</small></li></ol></div></section>
+
+<section class="system-section system-section--night"><div class="shell"><div class="system-heading"><div><p class="eyebrow">Technology and strategic support</p><h2>Powered by organisations committed to long-term ecosystem development.</h2><p>Digi02 Tech Systems and Nethawk Solutions Limited power DigiNorth. They are presented separately from sponsors and programme partners.</p></div><span class="system-heading__code">POWERING ORGANISATIONS</span></div><div class="module-grid module-grid--2"><article class="module-card module-card--dark"><div class="module-card__top"><span class="module-card__code">Technology & product systems</span><i class="module-card__signal"></i></div><img src="{% static 'images/digi02.svg' %}" alt="Digi02 Tech Systems" style="width:min(260px,80%);max-height:90px;object-fit:contain;object-position:left;margin-bottom:1.4rem;filter:brightness(0) invert(1)"><h3>{% if digi02_url %}<a href="{{ digi02_url }}">Digi02 Tech Systems</a>{% else %}Digi02 Tech Systems{% endif %}</h3><p>Supports technology, software, product development, engineering guidance, and the digital systems behind the ecosystem.</p></article><article class="module-card module-card--dark"><div class="module-card__top"><span class="module-card__code">Industry & strategic systems</span><i class="module-card__signal"></i></div><img src="{% static 'images/Nethawk1.png' %}" alt="Nethawk Solutions Limited" style="width:min(290px,85%);max-height:90px;object-fit:contain;object-position:left;margin-bottom:1.4rem;filter:brightness(0) invert(1)"><h3>{% if nethawk_url %}<a href="{{ nethawk_url }}">Nethawk Solutions Limited</a>{% else %}Nethawk Solutions Limited{% endif %}</h3><p>Contributes industry perspective, systems thinking, mentorship, real-world challenges, and strategic support for practical innovation.</p></article></div></div></section>
+
+{% if leaders %}<section class="system-section"><div class="shell"><div class="system-heading"><div><p class="eyebrow">Leadership</p><h2>People stewarding the pathways.</h2><p>The leadership team coordinates ecosystem strategy, technology, learning, community, AI, data, and programme delivery.</p></div><a class="button button--secondary" href="{% url 'pages:leadership' %}">Meet the full team</a></div><div class="leadership-grid">{% for leader in leaders %}{% include "partials/leadership_card.html" %}{% endfor %}</div></div></section>{% endif %}
+
+<section class="system-section system-section--surface"><div class="shell"><div class="system-cta"><p class="eyebrow">The conviction</p><h2>Northern Nigeria should not only consume technology. It should research, design, build, and export it.</h2><div class="button-row"><a class="button button--light" href="{% url 'pages:community_register' %}">Join DigiNorth</a><a class="button button--secondary" href="{% url 'pages:enquiry' 'partner' %}">Partner with us</a></div></div></div></section>
+{% endblock %}

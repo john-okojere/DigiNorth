@@ -1,0 +1,61 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Emerging Tech Academy — DigiNorth{% endblock %}
+{% block content %}
+<section class="hero--academy-terminal">
+  <div class="shell system-hero__grid">
+    <div class="system-hero__copy">
+      <p class="system-hero__kicker">Emerging Technologies Academy</p>
+      <h1>Learn practical skills. <em>Become capable of building.</em></h1>
+      <p class="lede">DigiNorth's structured talent-development arm connects learning to practice, public work, Community collaboration, and a direct path into BuildLab.</p>
+      <div class="system-hero__actions">
+        <a class="button button--light" href="{% url 'pages:enquiry' 'academy' %}">Explore Academy applications</a>
+        <a class="button button--secondary" href="{% url 'pages:community' %}">Start with Community</a>
+      </div>
+    </div>
+    <div class="terminal-box" data-terminal-box>
+      <div class="terminal-box__header">
+        <span class="terminal-box__dot terminal-box__dot--red"></span>
+        <span class="terminal-box__dot terminal-box__dot--yellow"></span>
+        <span class="terminal-box__dot terminal-box__dot--green"></span>
+        <span>diginorth-academy --status active</span>
+      </div>
+      <p style="color: #59a8ff; margin-bottom: 0.6rem;">> SELECT CURRICULUM TRACK TO INSPECT:</p>
+      <button class="track-btn is-active" type="button" data-track="fullstack">[01] Full-Stack Web & API Architecture</button>
+      <button class="track-btn" type="button" data-track="ai">[02] Applied AI & Data Engineering</button>
+      <button class="track-btn" type="button" data-track="cyber">[03] Cybersecurity & Systems Resilience</button>
+      <button class="track-btn" type="button" data-track="design">[04] Product Design & Technical Systems</button>
+      
+      <div class="community-hub-card" style="margin-top: 0.8rem; padding: 0.9rem;" data-track-card>
+        <p style="color: #59a8ff; font-weight: 700; font-size: 0.82rem; margin-bottom: 0.25rem;" data-track-title>> TRACK 01: Full-Stack Web & API Architecture</p>
+        <p style="color: #c8dced; font-size: 0.78rem; margin-bottom: 0.4rem;" data-track-desc>Python/Django, React/TypeScript, PostgreSQL, REST/GraphQL APIs, Docker, and CI/CD pipelines.</p>
+        <p style="color: #79c0ff; font-size: 0.72rem; margin: 0;" data-track-outcome>Outcome: Production-ready web applications & verified API services.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="system-band" aria-label="Academy learning principles">
+  <div class="shell system-band__grid">
+    <div class="system-band__item"><span>Foundation</span><strong>Understand the tools</strong><small>Clear concepts before unnecessary complexity.</small></div>
+    <div class="system-band__item"><span>Practice</span><strong>Use what you learn</strong><small>Tasks, exercises, and guided experimentation.</small></div>
+    <div class="system-band__item"><span>Projects</span><strong>Solve a real problem</strong><small>Learning becomes visible through useful work.</small></div>
+    <div class="system-band__item"><span>Progression</span><strong>Enter Community & BuildLab</strong><small>Skills connect to collaborators and products.</small></div>
+  </div>
+</section>
+
+<section class="system-section">
+  <div class="shell"><div class="system-heading"><div><p class="eyebrow">Learning model</p><h2>The goal is capability—not attendance or certificates alone.</h2><p>Every stage should move a learner closer to independently understanding, creating, testing, and explaining useful technology.</p></div><span class="system-heading__code">DN // LEARNING 06</span></div><ol class="system-rail"><li class="system-rail__step" data-step="01"><strong>Learn</strong><small>Build the right mental model.</small></li><li class="system-rail__step" data-step="02"><strong>Practise</strong><small>Use concepts repeatedly.</small></li><li class="system-rail__step" data-step="03"><strong>Build</strong><small>Create a working project.</small></li><li class="system-rail__step" data-step="04"><strong>Join Community</strong><small>Learn with other people.</small></li><li class="system-rail__step" data-step="05"><strong>Enter BuildLab</strong><small>Contribute to real teams.</small></li><li class="system-rail__step" data-step="06"><strong>Launch</strong><small>Prepare work for users and pilots.</small></li></ol></div>
+</section>
+
+<section class="system-section system-section--surface">
+  <div class="shell"><div class="system-split"><div class="system-media"><img src="{% static 'images/optimized/academy-collaboration.webp' %}" alt="People collaborating during a DigiNorth learning session" width="1080" height="737" loading="lazy"><div class="system-media__readout"><span>ACADEMY METHOD</span><strong>Learn → practise → build → explain → improve.</strong></div></div><div class="system-copy"><p class="eyebrow">Learning made useful</p><h2>Technical knowledge becomes stronger when it is connected to people and problems.</h2><p>Academy learners are encouraged to document their work, communicate decisions, collaborate across disciplines, and move beyond tutorial completion.</p><ul class="system-list"><li><span>01</span><div><strong>Practical instruction</strong><small>Concepts are connected to applications, not taught in isolation.</small></div></li><li><span>02</span><div><strong>Portfolio evidence</strong><small>Learners produce work they can explain and improve.</small></div></li><li><span>03</span><div><strong>Ecosystem pathway</strong><small>Community provides peers; BuildLab provides real collaborative delivery.</small></div></li></ul>{% if academy_lead %}<p><strong>Academy stewardship:</strong> {{ academy_lead.full_name }}, {{ academy_lead.role }}.</p>{% endif %}</div></div></div>
+</section>
+
+<section class="system-section"><div class="shell"><div class="system-heading"><div><p class="eyebrow">Programmes and cohorts</p><h2>Published learning opportunities.</h2><p>Only confirmed cohort status, format, level, duration, and application availability are displayed.</p></div><span class="system-heading__code">ACADEMY // LIVE</span></div>{% if programmes %}<div class="module-grid">{% for programme in programmes %}<article class="module-card"><div class="module-card__top"><span class="module-card__code">{{ programme.name }}</span><span class="status">{{ programme.get_status_display }}</span></div><h3>{{ programme.summary }}</h3>{% if programme.methodology %}<p>{{ programme.methodology }}</p>{% endif %}<ul class="data-list">{% if programme.duration %}<li><span>Duration</span><strong>{{ programme.duration }}</strong></li>{% endif %}{% if programme.level %}<li><span>Level</span><strong>{{ programme.level }}</strong></li>{% endif %}{% if programme.format %}<li><span>Format</span><strong>{{ programme.format }}</strong></li>{% endif %}</ul>{% if programme.applications_open %}<a class="button" href="{% url 'pages:enquiry' 'academy' %}">Apply</a>{% endif %}</article>{% endfor %}</div>{% else %}<div class="empty-state"><h3>No Academy cohort is currently published.</h3><p>Application status and confirmed programme details will appear here when available.</p></div>{% endif %}</div></section>
+
+{% if projects %}<section class="system-section system-section--surface"><div class="shell"><div class="system-heading"><div><p class="eyebrow">Learner projects</p><h2>Learning made visible.</h2><p>Approved work connected to Academy programmes appears here.</p></div><a class="button button--secondary" href="{% url 'pages:projects' %}">Explore all projects</a></div><div class="grid grid--3">{% for project in projects %}{% include "partials/project_card.html" %}{% endfor %}</div></div></section>{% endif %}
+
+<section class="system-section system-section--night"><div class="shell"><div class="system-cta"><p class="eyebrow">Not ready for a full cohort?</p><h2>The Community Starter Circle provides a lighter bridge into technology.</h2><p>Beginners can develop digital foundations, explore pathways, and contribute through research, documentation, testing, design support, and other meaningful roles.</p><div class="button-row"><a class="button button--light" href="{% url 'pages:community_register' %}">Join DigiNorth</a><a class="button button--secondary" href="{% url 'pages:community' %}">Explore Community</a></div></div></div></section>
+{% endblock %}

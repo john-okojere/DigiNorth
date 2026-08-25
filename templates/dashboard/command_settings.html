@@ -1,0 +1,232 @@
+{% extends 'dashboard/command_base.html' %}
+{% load static %}
+{% block title %}Settings & Role Access | Command Centre{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <span class="technical-label">SYSTEM / ACCESS CONTROL</span>
+    <h1 class="page-title">Settings & Role-Based Access Control</h1>
+    <p class="page-subtitle">Manage administrative user accounts, role assignments, system identity and RBAC permissions matrix.</p>
+</div>
+
+<div class="cmd-card" style="margin-bottom: 24px; padding: 12px 20px;">
+    <div class="cmd-tabs" style="display:flex; gap:16px; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+        <button class="btn-cmd btn-cmd-secondary active-tab-btn" id="tab-btn-access" onclick="switchSettingsTab('access')">Access & Role Management</button>
+        <button class="btn-cmd btn-cmd-secondary" id="tab-btn-account" onclick="switchSettingsTab('account')">My Account Profile</button>
+        <button class="btn-cmd btn-cmd-secondary" id="tab-btn-matrix" onclick="switchSettingsTab('matrix')">RBAC Permission Matrix</button>
+    </div>
+</div>
+
+<!-- ACCESS & ROLE MANAGEMENT TAB -->
+<div id="settings-tab-access" class="settings-tab-pane">
+    {% if user_role == "Super Admin" %}
+    <!-- CREATE ADMIN ACCOUNT CARD -->
+    <div class="cmd-card" style="margin-bottom: 24px;">
+        <div style="padding: 20px 24px; border-bottom: 1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <h3 style="margin:0; font-size:16px; font-weight:700; color:var(--text-dark);">Provision New Admin Account</h3>
+                <p style="margin:4px 0 0 0; font-size:12px; color:var(--text-muted);">Create a new administrator with auto-generated unique Admin ID and assigned operational role.</p>
+            </div>
+            <span class="badge badge-blue">Super Admin Action</span>
+        </div>
+        <form method="post" action="{% url 'pages:dashboard_command_rbac_create_admin' %}" style="padding: 24px;">
+            {% csrf_token %}
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
+                <div>
+                    <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Username *</label>
+                    <input type="text" name="username" class="form-input" placeholder="e.g. jdoe_admin" required style="width:100%; padding:10px 12px; background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; color:var(--text-dark); font-size:13px;">
+                </div>
+                <div>
+                    <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Full Name *</label>
+                    <input type="text" name="full_name" class="form-input" placeholder="e.g. John Doe" required style="width:100%; padding:10px 12px; background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; color:var(--text-dark); font-size:13px;">
+                </div>
+                <div>
+                    <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Email Address *</label>
+                    <input type="email" name="email" class="form-input" placeholder="john@diginorth.org" required style="width:100%; padding:10px 12px; background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; color:var(--text-dark); font-size:13px;">
+                </div>
+                <div>
+                    <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Password *</label>
+                    <input type="password" name="password" class="form-input" placeholder="Secure password" required style="width:100%; padding:10px 12px; background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; color:var(--text-dark); font-size:13px;">
+                </div>
+                <div>
+                    <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Assigned Role *</label>
+                    <select name="role_name" required style="width:100%; padding:10px 12px; background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; color:var(--text-dark); font-size:13px;">
+                        {% for role in all_roles %}
+                            <option value="{{ role }}">{{ role }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+                <button type="submit" class="btn-cmd btn-cmd-primary">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    Create Admin Account
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ADMIN ACCOUNTS TABLE -->
+    <div class="cmd-card">
+        <div style="padding: 20px 24px; border-bottom: 1px solid var(--border-color);">
+            <h3 style="margin:0; font-size:16px; font-weight:700; color:var(--text-dark);">Active Operations System Administrators</h3>
+            <p style="margin:4px 0 0 0; font-size:12px; color:var(--text-muted);">Manage roles, toggle account active statuses, and inspect unique Admin IDs.</p>
+        </div>
+        <div style="overflow-x:auto;">
+            <table class="cmd-table">
+                <thead>
+                    <tr>
+                        <th>Admin ID</th>
+                        <th>User Name</th>
+                        <th>Email</th>
+                        <th>Role Assignment</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th style="text-align:right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for admin_u in admin_users %}
+                    <tr>
+                        <td>
+                            <span style="font-family:var(--font-mono); font-weight:700; color:var(--primary); font-size:12px; background:rgba(0, 163, 255, 0.1); padding:4px 8px; border-radius:6px; border:1px solid rgba(0, 163, 255, 0.2);">
+                                {{ admin_u.admin_profile.admin_id|default:"DN-ADM-0001" }}
+                            </span>
+                        </td>
+                        <td>
+                            <div style="font-weight:700; color:var(--text-dark);">{{ admin_u.get_full_name|default:admin_u.username }}</div>
+                            <div style="font-size:11px; color:var(--text-muted); font-family:var(--font-mono);">@{{ admin_u.username }}</div>
+                        </td>
+                        <td style="font-family:var(--font-mono); font-size:12px; color:var(--text-body);">{{ admin_u.email }}</td>
+                        <td>
+                            <form method="post" action="{% url 'pages:dashboard_command_rbac_update_role' pk=admin_u.pk %}" style="display:flex; gap:8px; align-items:center;">
+                                {% csrf_token %}
+                                <select name="role_name" style="padding:6px 10px; background:var(--bg-input); border:1px solid var(--border-color); border-radius:6px; color:var(--text-dark); font-size:12px;">
+                                    {% for r in all_roles %}
+                                        <option value="{{ r }}" {% if admin_u.admin_profile.role_name == r %}selected{% endif %}>{{ r }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button type="submit" class="btn-cmd btn-cmd-secondary" style="padding:4px 10px; font-size:11px;">Update</button>
+                            </form>
+                        </td>
+                        <td>
+                            {% if admin_u.is_active %}
+                                <span class="badge badge-green">Active</span>
+                            {% else %}
+                                <span class="badge badge-red">Deactivated</span>
+                            {% endif %}
+                        </td>
+                        <td style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">{{ admin_u.date_joined|date:"Y-m-d" }}</td>
+                        <td style="text-align:right;">
+                            <form method="post" action="{% url 'pages:dashboard_command_rbac_toggle_status' pk=admin_u.pk %}" style="display:inline;">
+                                {% csrf_token %}
+                                {% if admin_u.is_active %}
+                                    <button type="submit" class="btn-cmd btn-cmd-secondary" style="padding:4px 10px; font-size:11px; color:var(--danger);" onclick="return confirm('Deactivate admin account {{ admin_u.username }}?')">Deactivate</button>
+                                {% else %}
+                                    <button type="submit" class="btn-cmd btn-cmd-secondary" style="padding:4px 10px; font-size:11px; color:var(--success);">Activate</button>
+                                {% endif %}
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <!-- NON-SUPER ADMIN READ ONLY NOTICE -->
+    <div class="cmd-card" style="padding: 32px; text-align:center;">
+        <div style="width:48px; height:48px; border-radius:50%; background:rgba(0, 163, 255, 0.1); color:var(--primary); display:flex; align-items:center; justify-content:center; margin:0 auto 16px auto;">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m0 0v2m0-2h2m-2 0H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 style="margin:0 0 8px 0; font-size:18px; font-weight:700; color:var(--text-dark);">Role & User Account Administration Gated</h3>
+        <p style="max-width:540px; margin:0 auto 20px auto; font-size:13px; color:var(--text-muted); line-height:1.6;">
+            Your account is currently assigned to the <strong style="color:var(--primary);">{{ user_role }}</strong> role. Admin account provisioning, deactivation, and role re-assignments are restricted to Super Administrators.
+        </p>
+        <div style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-card-raised); padding:12px 20px; border-radius:8px; border:1px solid var(--border-color);">
+            <span style="font-size:12px; color:var(--text-muted);">Assigned Admin ID:</span>
+            <span style="font-family:var(--font-mono); font-weight:700; color:var(--primary); font-size:13px;">{{ admin_id }}</span>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- MY ACCOUNT PROFILE TAB -->
+<div id="settings-tab-account" class="settings-tab-pane" style="display:none;">
+    <div class="cmd-card" style="padding: 24px;">
+        <h3 style="margin:0 0 16px 0; font-size:16px; font-weight:700; color:var(--text-dark);">My Administrator Profile</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+            <div>
+                <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Unique Admin ID</label>
+                <input type="text" class="form-input" value="{{ admin_id }}" disabled style="width:100%; padding:10px 12px; background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; color:var(--primary); font-family:var(--font-mono); font-weight:700;">
+            </div>
+            <div>
+                <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Full Name</label>
+                <input type="text" class="form-input" value="{{ user_full_name|default:request.user.username }}" disabled style="width:100%; padding:10px 12px; background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; color:var(--text-dark);">
+            </div>
+            <div>
+                <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Username</label>
+                <input type="text" class="form-input" value="{{ request.user.username }}" disabled style="width:100%; padding:10px 12px; background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; color:var(--text-dark);">
+            </div>
+            <div>
+                <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Email Address</label>
+                <input type="text" class="form-input" value="{{ request.user.email }}" disabled style="width:100%; padding:10px 12px; background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; color:var(--text-dark);">
+            </div>
+            <div>
+                <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Operational Role</label>
+                <input type="text" class="form-input" value="{{ user_role }}" disabled style="width:100%; padding:10px 12px; background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; color:var(--text-dark);">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- RBAC PERMISSION MATRIX TAB -->
+<div id="settings-tab-matrix" class="settings-tab-pane" style="display:none;">
+    <div class="cmd-card">
+        <div style="padding: 20px 24px; border-bottom: 1px solid var(--border-color);">
+            <h3 style="margin:0; font-size:16px; font-weight:700; color:var(--text-dark);">4-Role RBAC Reference Matrix</h3>
+            <p style="margin:4px 0 0 0; font-size:12px; color:var(--text-muted);">Overview of access levels and module authorizations across the 4 administrative roles.</p>
+        </div>
+        <div style="overflow-x:auto;">
+            <table class="cmd-table">
+                <thead>
+                    <tr>
+                        <th>Role Name</th>
+                        <th>Description</th>
+                        <th>Accessible Modules & Features</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in roles_matrix %}
+                    <tr>
+                        <td>
+                            <span class="badge {% if m.role == 'Super Admin' %}badge-purple{% elif m.role == 'Event Manager' %}badge-blue{% elif m.role == 'Judge / Reviewer' %}badge-cyan{% else %}badge-green{% endif %}" style="font-size:12px;">
+                                {{ m.role }}
+                            </span>
+                        </td>
+                        <td style="color:var(--text-body); font-size:13px;">{{ m.desc }}</td>
+                        <td style="font-family:var(--font-mono); font-size:12px; color:var(--text-dark);">{{ m.access }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function switchSettingsTab(tabName) {
+    document.querySelectorAll('.settings-tab-pane').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.cmd-tabs .btn-cmd').forEach(el => el.classList.remove('active-tab-btn', 'btn-cmd-primary'));
+    
+    const targetPane = document.getElementById('settings-tab-' + tabName);
+    const targetBtn = document.getElementById('tab-btn-' + tabName);
+    
+    if (targetPane) targetPane.style.display = 'block';
+    if (targetBtn) targetBtn.classList.add('active-tab-btn');
+}
+</script>
+{% endblock %}

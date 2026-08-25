@@ -1,0 +1,77 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}DigiNorth Community{% endblock %}
+{% block content %}
+<section class="hero--community-constellation">
+  <div class="shell system-hero__grid">
+    <div class="system-hero__copy">
+      <p class="system-hero__kicker">DigiNorth Community · Northern Nigeria Network</p>
+      <h1>Find your people. <em>Learn together. Build together.</em></h1>
+      <p class="lede">A working technology community connecting beginners, developers, designers, researchers, founders, mentors, and innovators across cities in Northern Nigeria.</p>
+      <div class="system-hero__actions">
+        <a class="button button--light" href="{% url 'pages:community_register' %}">Join the Community</a>
+        <a class="button button--secondary" href="{% url 'pages:projects' %}?contribution=open">Find a project</a>
+      </div>
+      <div class="community-nodes" aria-label="Ecosystem Hub Cities">
+        <button class="city-node-chip is-active" type="button" data-city="kaduna">Kaduna</button>
+        <button class="city-node-chip" type="button" data-city="kano">Kano</button>
+        <button class="city-node-chip" type="button" data-city="zaria">Zaria</button>
+        <button class="city-node-chip" type="button" data-city="jos">Jos</button>
+        <button class="city-node-chip" type="button" data-city="sokoto">Sokoto</button>
+        <button class="city-node-chip" type="button" data-city="maiduguri">Maiduguri</button>
+        <button class="city-node-chip" type="button" data-city="abuja">Abuja</button>
+      </div>
+      <div class="community-hub-card" data-community-hub-card>
+        <h3 data-hub-city>Kaduna Ecosystem Hub</h3>
+        <p data-hub-desc>Headquarters of DigiNorth BuildLab & weekly Friday community sessions. Active working groups in Web Architecture, Systems, and Product Design.</p>
+        <div class="map-narrative-meta">
+          <span>Weekly Session: <strong data-hub-time>Friday 4:00 PM · Mando HQ</strong></span>
+          <span>Active Community: <strong data-hub-count>450+ Builders</strong></span>
+        </div>
+      </div>
+    </div>
+
+    {% include "partials/system_visual.html" with visual_code="DN // COMMUNITY" visual_title="Builder Network" visual_node_one="Explorer" visual_node_two="Builder" visual_node_three="Mentor" visual_mode="COMMUNITY" %}
+  </div>
+</section>
+
+
+<section class="system-band" aria-label="Weekly Community rhythm">
+  <div class="shell system-band__grid">
+    <div class="system-band__item"><span>Friday</span><strong>Community & exposure</strong><small>Updates, learning, opportunities, problems, and team alignment.</small></div>
+    <div class="system-band__item"><span>Saturday</span><strong>Practice & delivery</strong><small>Starter Circle, BuildLab sprints, reviews, and demonstrations.</small></div>
+    <div class="system-band__item"><span>Entry</span><strong>All experience levels</strong><small>Start as an Explorer, Learner, Builder, Mentor, or Partner.</small></div>
+    <div class="system-band__item"><span>Standard</span><strong>Evidence over attendance</strong><small>Learning tasks, research, designs, tests, and working progress.</small></div>
+  </div>
+</section>
+
+<section class="system-section">
+  <div class="shell">
+    <div class="system-heading"><div><p class="eyebrow">Participation lanes</p><h2>You do not need to know everything before you belong.</h2><p>Members enter through the lane that reflects what they can do now, then move as their skills and responsibilities grow.</p></div><span class="system-heading__code">DN // PEOPLE 04</span></div>
+    <div class="module-grid module-grid--4">
+      <article class="module-card module-card--compact"><div class="module-card__top"><span class="module-card__code">01 · Explorer</span><i class="module-card__signal"></i></div><h3>New to technology</h3><p>Discover pathways, digital tools, community problems, and practical ways to begin contributing.</p></article>
+      <article class="module-card module-card--compact"><div class="module-card__top"><span class="module-card__code">02 · Learner</span><i class="module-card__signal"></i></div><h3>Developing a skill</h3><p>Practise with peers, join skill circles, complete useful tasks, and prepare for collaborative work.</p></article>
+      <article class="module-card module-card--compact"><div class="module-card__top"><span class="module-card__code">03 · Builder</span><i class="module-card__signal"></i></div><h3>Ready to create</h3><p>Join multidisciplinary teams, own deliverables, share evidence, test ideas, and help projects move.</p></article>
+      <article class="module-card module-card--compact"><div class="module-card__top"><span class="module-card__code">04 · Mentor / Partner</span><i class="module-card__signal"></i></div><h3>Opening access</h3><p>Bring expertise, real challenges, user access, resources, introductions, or pilot opportunities.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="system-section system-section--surface">
+  <div class="shell">
+    <div class="system-split">
+      <div class="system-copy"><p class="eyebrow">Starter Circle</p><h2>A lighter entry path for people who cannot yet follow the full Academy timetable.</h2><p>The Starter Circle introduces technology pathways, digital collaboration, user-centred problem solving, emerging technologies, simple prototyping, teamwork, and presentation.</p><ul class="system-list"><li><span>01</span><div><strong>Learn without being left behind</strong><small>Beginner-friendly explanations and practical weekly tasks.</small></div></li><li><span>02</span><div><strong>Contribute before you can code</strong><small>Research, interviews, documentation, testing, design support, data collection, and community engagement all matter.</small></div></li><li><span>03</span><div><strong>Progress into the right pathway</strong><small>Move toward Academy learning, Community skill circles, or a suitable BuildLab role.</small></div></li></ul><a class="button" href="{% url 'pages:community_register' %}">Join the Starter Circle pathway</a></div>
+      <div class="system-media"><img src="{% static 'images/optimized/community-moment.webp' %}" alt="DigiNorth community members collaborating" width="568" height="395" loading="lazy"><div class="system-media__readout"><span>COMMUNITY SIGNAL</span><strong>Belong first. Learn continuously. Contribute meaningfully.</strong></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="system-section">
+  <div class="shell"><div class="system-heading"><div><p class="eyebrow">Disciplines</p><h2>Different skills, shared work.</h2><p>Published disciplines evolve with the community and create clear places for learning, peer support, and project contribution.</p></div><span class="system-heading__code">WORKING GROUPS</span></div>{% if disciplines %}<div class="module-grid">{% for discipline in disciplines %}<article class="module-card module-card--compact"><div class="module-card__top"><span class="module-card__code">DN // DISCIPLINE</span><i class="module-card__signal"></i></div><h3>{{ discipline.name }}</h3><p>{{ discipline.description }}</p></article>{% endfor %}</div>{% else %}<div class="empty-state"><h3>Working groups are being organised.</h3><p>Published disciplines will appear here as they are confirmed.</p></div>{% endif %}</div>
+</section>
+
+{% if projects %}<section class="system-section system-section--surface"><div class="shell"><div class="system-heading"><div><p class="eyebrow">Open roles</p><h2>Projects seeking contributors.</h2><p>Join work where your current skill can create visible progress.</p></div><a class="button button--secondary" href="{% url 'pages:projects' %}?contribution=open">View all open projects</a></div><div class="grid grid--3">{% for project in projects %}{% include "partials/project_card.html" %}{% endfor %}</div></div></section>{% endif %}
+
+{% if events %}<section class="system-section"><div class="shell"><div class="system-heading"><div><p class="eyebrow">Meet and build</p><h2>Upcoming community activity.</h2></div><a class="button button--secondary" href="{% url 'pages:events' %}">All events</a></div><div class="grid grid--3">{% for event in events %}{% include "partials/event_card.html" %}{% endfor %}</div></div></section>{% endif %}
+
+<section class="system-section system-section--night"><div class="shell"><div class="system-cta"><p class="eyebrow">Participation, not hierarchy</p><h2>Share what you know. Ask good questions. Join useful work. Help someone else move forward.</h2>{% if community_lead %}<p>Community stewardship is coordinated by <strong>{{ community_lead.full_name }}</strong>, {{ community_lead.role }}.</p>{% else %}<p>The Community team coordinates onboarding, participation, working groups, and weekly activity.</p>{% endif %}<a class="button button--light" href="{% url 'pages:community_register' %}">Apply for membership</a></div></div></section>
+{% endblock %}

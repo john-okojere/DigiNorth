@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Register — {{ event.title }}{% endblock %}
+{% block content %}
+<section class="form-stage">
+  <div class="shell">
+    <nav class="breadcrumbs"><a href="{% url 'pages:event_detail' event.slug %}">{{ event.title }}</a><span>/</span><span>Registration</span></nav>
+    <div class="form-stage__grid">
+      <aside class="form-stage__intro"><p class="eyebrow">DN // EVENT REGISTRATION</p><h2>{{ event.title }}</h2><p>Submit only the information required for this event.</p><ul><li><strong>Date:</strong>&nbsp; {{ event.date_label }}</li><li><strong>Format:</strong>&nbsp; {{ event.get_format_display }}</li>{% if event.location %}<li><strong>Venue:</strong>&nbsp; {{ event.location }}</li>{% endif %}<li>Your contact details remain restricted to authorised staff.</li><li>A registration reference will be shown after successful submission.</li></ul></aside>
+      <div class="form-console"><p class="eyebrow">Event registration</p><h1>Reserve your place.</h1><p>Required fields are marked with an asterisk. Capacity and waitlist behaviour follow the published event settings.</p><form method="post">{% csrf_token %}{% include "partials/form.html" %}<div class="form-console__foot"><small>By submitting, you confirm the privacy consent shown in the form.</small><button class="button" type="submit">Submit registration</button></div></form></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

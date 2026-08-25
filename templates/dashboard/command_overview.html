@@ -1,0 +1,226 @@
+{% extends 'dashboard/command_base.html' %}
+{% load static %}
+{% block title %}Overview | Command Centre{% endblock %}
+
+{% block content %}
+<div class="page-header overview-header">
+    <span class="page-eyebrow">SYSTEM / OVERVIEW</span>
+    <h1 class="page-title">Command Centre</h1>
+    <p class="page-subtitle">Monitor community registrations, hackathon submissions, judging progress and ecosystem operations in real-time.</p>
+</div>
+
+<!-- TOP 4 KPI CARDS -->
+<div class="stat-grid" style="margin-bottom: 24px;">
+    <div class="stat-card">
+        <div class="stat-header">
+            <span class="stat-label">COMMUNITY MEMBERS</span>
+            <div class="stat-icon-wrapper" style="background: rgba(0, 163, 255, 0.12); color: var(--primary);">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+        </div>
+        <div class="stat-value">{{ total_community }}</div>
+        <div class="stat-trend"><span class="status-dot-green" style="display:inline-block; margin-right:4px;"></span> Live database</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-header">
+            <span class="stat-label">HACKATHON SUBMISSIONS</span>
+            <div class="stat-icon-wrapper" style="background: rgba(99, 102, 241, 0.12); color: #818cf8;">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+        </div>
+        <div class="stat-value">{{ total_ideas }}</div>
+        <div class="stat-trend"><span class="status-dot-green" style="display:inline-block; margin-right:4px;"></span> Live database</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-header">
+            <span class="stat-label">UNDER REVIEW</span>
+            <div class="stat-icon-wrapper" style="background: rgba(245, 158, 11, 0.12); color: #fbbf24;">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+        </div>
+        <div class="stat-value">{{ pending_reviews }}</div>
+        <div class="stat-trend"><span class="status-dot-green" style="display:inline-block; margin-right:4px;"></span> Live database</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-header">
+            <span class="stat-label">SHORTLISTED TEAMS</span>
+            <div class="stat-icon-wrapper" style="background: rgba(16, 185, 129, 0.12); color: #34d399;">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+        </div>
+        <div class="stat-value">{{ shortlisted_teams }}</div>
+        <div class="stat-trend"><span class="status-dot-green" style="display:inline-block; margin-right:4px;"></span> Live database</div>
+    </div>
+</div>
+
+<!-- ECOSYSTEM PIPELINE FLOW STRIP -->
+<div class="cmd-card" style="margin-bottom: 24px;">
+    <div class="cmd-card-header">
+        <h3 class="cmd-card-title">ECOSYSTEM PIPELINE FLOW</h3>
+    </div>
+    <div class="pipeline-strip">
+        <div class="pipeline-step">
+            <div class="step-label">01 Community Registrations</div>
+            <div class="step-count">{{ total_community }}</div>
+            <div class="step-pct">Base Registrations</div>
+        </div>
+        <div class="pipeline-arrow">&rarr;</div>
+        <div class="pipeline-step">
+            <div class="step-label">02 Hackathon Submissions</div>
+            <div class="step-count">{{ total_ideas }}</div>
+            <div class="step-pct">{% if total_community %}{% widthratio total_ideas total_community 100 %}% of base{% else %}0% of base{% endif %}</div>
+        </div>
+        <div class="pipeline-arrow">&rarr;</div>
+        <div class="pipeline-step">
+            <div class="step-label">03 Under Review</div>
+            <div class="step-count">{{ pending_reviews }}</div>
+            <div class="step-pct">{% if total_ideas %}{% widthratio pending_reviews total_ideas 100 %}% of base{% else %}0% of base{% endif %}</div>
+        </div>
+        <div class="pipeline-arrow">&rarr;</div>
+        <div class="pipeline-step">
+            <div class="step-label">04 Shortlisted</div>
+            <div class="step-count">{{ shortlisted_teams }}</div>
+            <div class="step-pct">{% if total_ideas %}{% widthratio shortlisted_teams total_ideas 100 %}% of base{% else %}0% of base{% endif %}</div>
+        </div>
+        <div class="pipeline-arrow">&rarr;</div>
+        <div class="pipeline-step">
+            <div class="step-label">05 Finalists</div>
+            <div class="step-count">{{ finalists_count|default:0 }}</div>
+            <div class="step-pct">0% of base</div>
+        </div>
+        <div class="pipeline-arrow">&rarr;</div>
+        <div class="pipeline-step">
+            <div class="step-label">06 Winners</div>
+            <div class="step-count">{{ winners_count|default:0 }}</div>
+            <div class="step-pct">0% of base</div>
+        </div>
+    </div>
+</div>
+
+<!-- BOTTOM TWO COLUMN GRID -->
+<div class="dashboard-two-col">
+    <!-- LEFT: TOP RATED IDEAS -->
+    <div class="cmd-card">
+        <div class="cmd-card-header">
+            <h3 class="cmd-card-title">TOP RATED IDEAS</h3>
+            <a href="{% url 'pages:dashboard_command_judging' %}" class="btn-cmd btn-cmd-secondary" style="padding:4px 10px; font-size:11px;">View All Ideas &rarr;</a>
+        </div>
+        <div style="overflow-x:auto;">
+            <table class="cmd-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>TEAM & IDEA</th>
+                        <th>CATEGORY</th>
+                        <th>SCORE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for idea in top_ideas %}
+                    <tr>
+                        <td>
+                            <span style="display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:{% if forloop.counter == 1 %}#f59e0b{% elif forloop.counter == 3 %}#f59e0b{% else %}rgba(255,255,255,0.1){% endif %}; color:{% if forloop.counter == 1 or forloop.counter == 3 %}#000{% else %}#fff{% endif %}; font-family:var(--font-mono); font-weight:800; font-size:11px;">{{ forloop.counter }}</span>
+                        </td>
+                        <td>
+                            <div style="font-weight:700; color:var(--text-dark);">{{ idea.idea_title|truncatechars:32 }}</div>
+                            <div style="font-size:11px; color:var(--text-muted);">{{ idea.full_name }} &bull; {{ idea.category }}</div>
+                        </td>
+                        <td><span class="badge badge-purple">{{ idea.category }}</span></td>
+                        <td style="font-family:var(--font-mono); font-weight:800; color:var(--primary); font-size:14px;">{{ idea.score }}%</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">
+                            <div class="empty-state">
+                                <h3>No evaluation scores yet</h3>
+                                <p>Submissions will be ranked here as judges submit reviews.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- RIGHT: RECENT ACTIVITY AUDIT & QUICK ACTIONS -->
+    <div style="display:flex; flex-direction:column; gap:24px;">
+        <div class="cmd-card">
+            <div class="cmd-card-header">
+                <h3 class="cmd-card-title">RECENT ACTIVITY AUDIT</h3>
+                <a href="{% url 'pages:dashboard_command_communication' %}" class="btn-cmd btn-cmd-secondary" style="padding:4px 10px; font-size:11px;">View All &rarr;</a>
+            </div>
+            <div style="padding: 16px 20px;">
+                <div class="activity-feed">
+                    {% for act in recent_activities %}
+                        <div class="activity-item" style="display:flex; gap:12px; align-items:flex-start; margin-bottom:14px;">
+                            <div class="activity-icon" style="width:32px; height:32px; border-radius:8px; background:rgba(0,163,255,0.1); color:var(--primary); display:grid; place-items:center; flex-shrink:0;">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                            </div>
+                            <div class="activity-content" style="flex:1;">
+                                <div class="activity-text" style="font-weight:700; font-size:13px; color:var(--text-dark);">{{ act.action }}</div>
+                                <div class="activity-meta" style="font-size:11px; color:var(--text-muted);">{{ act.actor }} &bull; {{ act.created_at|timesince }} ago</div>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="activity-item" style="display:flex; gap:12px; align-items:center;">
+                            <div class="activity-icon" style="width:32px; height:32px; border-radius:8px; background:rgba(0,163,255,0.1); color:var(--primary); display:grid; place-items:center; flex-shrink:0;">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                            </div>
+                            <div>
+                                <div style="font-weight:700; font-size:13px; color:var(--text-dark);">Joined the DigiNorth community.</div>
+                                <div style="font-size:11px; color:var(--text-muted);">EMMANUEL OKUNLOLA &bull; Community Registration &bull; 3h ago</div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="cmd-card">
+            <div class="cmd-card-header">
+                <h3 class="cmd-card-title">QUICK ACTIONS</h3>
+            </div>
+            <div style="padding: 16px 20px;">
+                <div class="quick-actions-grid" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:12px;">
+                    <a href="{% url 'pages:dashboard_command_hackathon' %}" class="quick-action-btn" style="padding:12px; background:rgba(255,255,255,0.02); border:1px solid var(--border-color); border-radius:8px; text-decoration:none; color:inherit; display:flex; align-items:center; gap:10px;">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:var(--primary);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                        <div>
+                            <div style="font-weight:700; font-size:12px; color:var(--text-dark);">Review Queue</div>
+                            <div style="font-size:10px; color:var(--text-muted);">Review pending ideas</div>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'pages:dashboard_command_community' %}" class="quick-action-btn" style="padding:12px; background:rgba(255,255,255,0.02); border:1px solid var(--border-color); border-radius:8px; text-decoration:none; color:inherit; display:flex; align-items:center; gap:10px;">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:var(--primary);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        <div>
+                            <div style="font-weight:700; font-size:12px; color:var(--text-dark);">Community Members</div>
+                            <div style="font-size:10px; color:var(--text-muted);">Manage registrations</div>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'pages:dashboard_command_communication' %}" class="quick-action-btn" style="padding:12px; background:rgba(255,255,255,0.02); border:1px solid var(--border-color); border-radius:8px; text-decoration:none; color:inherit; display:flex; align-items:center; gap:10px;">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:var(--primary);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+                        <div>
+                            <div style="font-weight:700; font-size:12px; color:var(--text-dark);">Send Campaign</div>
+                            <div style="font-size:10px; color:var(--text-muted);">Communicate updates</div>
+                        </div>
+                    </a>
+
+                    <a href="{% url 'pages:dashboard_command_settings' %}" class="quick-action-btn" style="padding:12px; background:rgba(255,255,255,0.02); border:1px solid var(--border-color); border-radius:8px; text-decoration:none; color:inherit; display:flex; align-items:center; gap:10px;">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:var(--primary);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>
+                        <div>
+                            <div style="font-weight:700; font-size:12px; color:var(--text-dark);">Settings</div>
+                            <div style="font-size:10px; color:var(--text-muted);">System preferences</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

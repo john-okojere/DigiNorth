@@ -110,41 +110,41 @@ export default function Navbar({ onOpenRegister, variant = "default" }) {
           {/* Right: Action CTA Button */}
           <div className="hidden sm:flex items-center">
             {isHackathonRoute ? (
-              <button
-                onClick={onOpenRegister}
+              <a
+                href="/hackathon/submit/"
                 onMouseEnter={registerBtn.startScramble}
-                className="button-enchanced is-primary text-xs !py-2.5 !px-6 font-bold cursor-pointer shadow-xl"
+                className="button-enchanced is-primary text-xs !py-2.5 !px-6 font-bold cursor-pointer shadow-xl inline-flex items-center justify-center"
               >
                 <span>{registerBtn.displayText}</span>
-              </button>
+              </a>
             ) : (
-              <Link
-                href="/join"
+              <a
+                href="/community/register/"
                 onMouseEnter={joinBtn.startScramble}
                 className="button-enchanced is-primary text-xs !py-2.5 !px-6 font-bold cursor-pointer shadow-xl flex items-center gap-1.5"
               >
                 <span>{joinBtn.displayText}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              </a>
             )}
           </div>
 
           {/* Mobile Menu Toggle & Action Button */}
           <div className="flex lg:hidden items-center gap-3">
             {isHackathonRoute ? (
-              <button
-                onClick={onOpenRegister}
-                className="button-enchanced is-primary text-xs !py-2 !px-3.5 sm:hidden font-bold cursor-pointer"
+              <a
+                href="/hackathon/submit/"
+                className="button-enchanced is-primary text-xs !py-2 !px-3.5 sm:hidden font-bold cursor-pointer inline-block"
               >
                 Register
-              </button>
+              </a>
             ) : (
-              <Link
-                href="/join"
-                className="button-enchanced is-primary text-xs !py-2 !px-3.5 sm:hidden font-bold cursor-pointer"
+              <a
+                href="/community/register/"
+                className="button-enchanced is-primary text-xs !py-2 !px-3.5 sm:hidden font-bold cursor-pointer inline-block"
               >
                 Join
-              </Link>
+              </a>
             )}
 
             <button
@@ -181,23 +181,21 @@ export default function Navbar({ onOpenRegister, variant = "default" }) {
 
             <div className="pt-4">
               {isHackathonRoute ? (
-                <button
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    onOpenRegister?.();
-                  }}
-                  className="button-enchanced is-primary w-full text-center text-sm !py-3.5 font-bold cursor-pointer"
+                <a
+                  href="/hackathon/submit/"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="button-enchanced is-primary w-full text-center text-sm !py-3.5 font-bold cursor-pointer block"
                 >
                   REGISTER NOW
-                </button>
+                </a>
               ) : (
-                <Link
-                  href="/join"
+                <a
+                  href="/community/register/"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="button-enchanced is-primary w-full text-center text-sm !py-3.5 font-bold cursor-pointer block"
                 >
                   JOIN DIGINORTH
-                </Link>
+                </a>
               )}
             </div>
           </div>
