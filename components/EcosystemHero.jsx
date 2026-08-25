@@ -1,8 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import * as THREE from "three";
-import ThreeGlobe from "three-globe";
 import { ArrowRight } from "lucide-react";
 import { ScrambleText, useScrambleText } from "./useScrambleText";
 
@@ -23,151 +21,176 @@ export default function EcosystemHero() {
   useEffect(() => {
     if (typeof window === "undefined" || !canvasRef.current) return;
 
+    let isMounted = true;
     let animationFrameId;
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(
-      45,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      2000
-    );
-    camera.position.set(0, 0, 290);
+    let renderer;
+    let scene;
+    let handleResize;
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas: canvasRef.current,
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
-    });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    async function initGlobe() {
+      try {
+        const THREE = await import("three");
+        const ThreeGlobeModule = await import("three-globe");
+        const ThreeGlobe = ThreeGlobeModule.default || ThreeGlobeModule;
 
-    // Monochromatic Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
-    scene.add(ambientLight);
+        if (!isMounted || !canvasRef.current) return;
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
-    keyLight.position.set(-180, 120, 160);
-    scene.add(keyLight);
+        scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(
+          45,
+          window.innerWidth / window.innerHeight,
+          0.1,
+          2000
+        );
+        camera.position.set(0, 0, 290);
 
-    const fillLight = new THREE.DirectionalLight(0xffffff, 1.5);
-    fillLight.position.set(200, -80, 120);
-    scene.add(fillLight);
+        renderer = new THREE.WebGLRenderer({
+          canvas: canvasRef.current,
+          alpha: true,
+          antialias: true,
+          powerPreference: "high-performance",
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    // ThreeGlobe setup
-    const globe = new ThreeGlobe()
-      .showAtmosphere(true)
-      .atmosphereColor("#ffffff")
-      .atmosphereAltitude(0.18);
+        // Monochromatic Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+        scene.add(ambientLight);
 
-    const globeMat = globe.globeMaterial();
-    globeMat.color = new THREE.Color("#050505");
-    globeMat.emissive = new THREE.Color("#000000");
-    globeMat.emissiveIntensity = 0.5;
-    globeMat.roughness = 0.8;
-    globeMat.metalness = 0.25;
+        const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+        keyLight.position.set(-180, 120, 160);
+        scene.add(keyLight);
 
-    scene.add(globe);
+        const fillLight = new THREE.DirectionalLight(0xffffff, 1.5);
+        fillLight.position.set(200, -80, 120);
+        scene.add(fillLight);
 
-    // Animated Arcs
-    const activeArcsData = GLOBAL_HUBS.map((hub) => ({
-      startLat: hub.lat,
-      startLng: hub.lng,
-      endLat: KADUNA.lat,
-      endLng: KADUNA.lng,
-      color: ["#ffffff", "#94a3b8"],
-    }));
+        // ThreeGlobe setup
+        const globe = new ThreeGlobe()
+          .showAtmosphere(true)
+          .atmosphereColor("#ffffff")
+          .atmosphereAltitude(0.18);
 
-    globe
-      .arcsData(activeArcsData)
-      .arcColor((d) => d.color)
-      .arcAltitude(0.32)
-      .arcStroke(1.8)
-      .arcDashLength(0.4)
-      .arcDashGap(3)
-      .arcDashInitialGap((d, i) => i * 1.2)
-      .arcDashAnimateTime(1800);
+        const globeMat = globe.globeMaterial();
+        globeMat.color = new THREE.Color("#050505");
+        globeMat.emissive = new THREE.Color("#000000");
+        globeMat.emissiveIntensity = 0.5;
+        globeMat.roughness = 0.8;
+        globeMat.metalness = 0.25;
 
-    // Pulsing Rings
-    const ringsData = [
-      {
-        lat: KADUNA.lat,
-        lng: KADUNA.lng,
-        maxR: 9,
-        propagationSpeed: 2.8,
-        repeatPeriod: 1000,
-        color: () => "#ffffff",
-      },
-      ...GLOBAL_HUBS.map((hub) => ({
-        lat: hub.lat,
-        lng: hub.lng,
-        maxR: 4.5,
-        propagationSpeed: 1.6,
-        repeatPeriod: 1400,
-        color: () => "#cbd5e1",
-      })),
-    ];
+        scene.add(globe);
 
-    globe
-      .ringsData(ringsData)
-      .ringColor((d) => d.color)
-      .ringMaxRadius((d) => d.maxR)
-      .ringPropagationSpeed((d) => d.propagationSpeed)
-      .ringRepeatPeriod((d) => d.repeatPeriod);
+        // Animated Arcs
+        const activeArcsData = GLOBAL_HUBS.map((hub) => ({
+          startLat: hub.lat,
+          startLng: hub.lng,
+          endLat: KADUNA.lat,
+          endLng: KADUNA.lng,
+          color: ["#ffffff", "#94a3b8"],
+        }));
 
-    // Country Polygons
-    fetch(LOCAL_GEOJSON_URL)
-      .then((res) => res.json())
-      .then((countries) => {
         globe
-          .polygonsData(countries.features)
-          .polygonAltitude((d) => {
-            const name = d.properties.ADMIN || d.properties.NAME || d.properties.name;
-            return name === "Nigeria" ? 0.06 : 0.01;
+          .arcsData(activeArcsData)
+          .arcColor((d) => d.color)
+          .arcAltitude(0.32)
+          .arcStroke(1.8)
+          .arcDashLength(0.4)
+          .arcDashGap(3)
+          .arcDashInitialGap((d, i) => i * 1.2)
+          .arcDashAnimateTime(1800);
+
+        // Pulsing Rings
+        const ringsData = [
+          {
+            lat: KADUNA.lat,
+            lng: KADUNA.lng,
+            maxR: 9,
+            propagationSpeed: 2.8,
+            repeatPeriod: 1000,
+            color: () => "#ffffff",
+          },
+          ...GLOBAL_HUBS.map((hub) => ({
+            lat: hub.lat,
+            lng: hub.lng,
+            maxR: 4.5,
+            propagationSpeed: 1.6,
+            repeatPeriod: 1400,
+            color: () => "#cbd5e1",
+          })),
+        ];
+
+        globe
+          .ringsData(ringsData)
+          .ringColor((d) => d.color)
+          .ringMaxRadius((d) => d.maxR)
+          .ringPropagationSpeed((d) => d.propagationSpeed)
+          .ringRepeatPeriod((d) => d.repeatPeriod);
+
+        // Country Polygons
+        fetch(LOCAL_GEOJSON_URL)
+          .then((res) => res.json())
+          .then((countries) => {
+            if (!isMounted) return;
+            globe
+              .polygonsData(countries.features)
+              .polygonAltitude((d) => {
+                const name = d.properties.ADMIN || d.properties.NAME || d.properties.name;
+                return name === "Nigeria" ? 0.06 : 0.01;
+              })
+              .polygonCapColor((d) => {
+                const name = d.properties.ADMIN || d.properties.NAME || d.properties.name;
+                return name === "Nigeria"
+                  ? "rgba(255, 255, 255, 0.45)"
+                  : "rgba(20, 20, 20, 0.9)";
+              })
+              .polygonSideColor(() => "rgba(40, 40, 40, 0.4)")
+              .polygonStrokeColor((d) => {
+                const name = d.properties.ADMIN || d.properties.NAME || d.properties.name;
+                return name === "Nigeria" ? "#ffffff" : "rgba(100, 100, 100, 0.35)";
+              });
           })
-          .polygonCapColor((d) => {
-            const name = d.properties.ADMIN || d.properties.NAME || d.properties.name;
-            return name === "Nigeria"
-              ? "rgba(255, 255, 255, 0.45)"
-              : "rgba(20, 20, 20, 0.9)";
-          })
-          .polygonSideColor(() => "rgba(40, 40, 40, 0.4)")
-          .polygonStrokeColor((d) => {
-            const name = d.properties.ADMIN || d.properties.NAME || d.properties.name;
-            return name === "Nigeria" ? "#ffffff" : "rgba(100, 100, 100, 0.35)";
-          });
-      })
-      .catch(() => {});
+          .catch(() => {});
 
-    // Initial globe orientation focused toward Nigeria/Africa
-    const kadunaRotX = -THREE.MathUtils.degToRad(KADUNA.lat);
-    const kadunaRotY = -THREE.MathUtils.degToRad(KADUNA.lng + 90);
-    globe.rotation.x = kadunaRotX;
-    globe.rotation.y = kadunaRotY;
+        // Initial globe orientation focused toward Nigeria/Africa
+        const kadunaRotX = -THREE.MathUtils.degToRad(KADUNA.lat);
+        const kadunaRotY = -THREE.MathUtils.degToRad(KADUNA.lng + 90);
+        globe.rotation.x = kadunaRotX;
+        globe.rotation.y = kadunaRotY;
 
-    // Smooth subtle rotation
-    let rot = kadunaRotY;
-    const animate = () => {
-      rot += 0.0018;
-      globe.rotation.y = rot;
-      renderer.render(scene, camera);
-      animationFrameId = requestAnimationFrame(animate);
-    };
-    animate();
+        // Smooth subtle rotation
+        let rot = kadunaRotY;
+        const animate = () => {
+          if (!isMounted) return;
+          rot += 0.0018;
+          globe.rotation.y = rot;
+          if (renderer && scene) {
+            renderer.render(scene, camera);
+          }
+          animationFrameId = requestAnimationFrame(animate);
+        };
+        animate();
 
-    const handleResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    };
-    window.addEventListener("resize", handleResize);
+        handleResize = () => {
+          if (!camera || !renderer) return;
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        };
+        window.addEventListener("resize", handleResize);
+      } catch (err) {
+        console.error("ThreeGlobe loading error:", err);
+      }
+    }
+
+    initGlobe();
 
     return () => {
+      isMounted = false;
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("resize", handleResize);
-      renderer.dispose();
-      scene.clear();
+      if (handleResize) window.removeEventListener("resize", handleResize);
+      if (renderer) renderer.dispose();
+      if (scene) scene.clear();
     };
   }, []);
 
@@ -217,7 +240,7 @@ export default function EcosystemHero() {
           </a>
 
           <a
-            href="#join-community"
+            href="/community/register/"
             className="button-enchanced is-outline text-xs sm:text-sm font-medium text-slate-300 hover:text-white cursor-pointer"
           >
             Join Community
