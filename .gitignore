@@ -33,3 +33,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Django
+*.pyc
+__pycache__/
+db.sqlite3
+db.sqlite3.*
+media/
+
+# Environment
+.env
+
+# Node
+node_modules/
+.next/

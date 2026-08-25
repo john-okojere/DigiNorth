@@ -1,17 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, ArrowRight, CheckCircle2, Compass, BookOpen, Hammer, Handshake, Send } from "lucide-react";
+import { Sparkles, ArrowRight, Compass, BookOpen, Hammer, Handshake } from "lucide-react";
 
 export default function JoinSection() {
   const [activePathway, setActivePathway] = useState("explore");
-  const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    location: "Kaduna",
-    skills: "",
-  });
 
   const pathways = [
     {
@@ -43,11 +36,6 @@ export default function JoinSection() {
       desc: "Bring mentorship, user problems, compute resources, or funding to power the ecosystem.",
     },
   ];
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
 
   return (
     <section
@@ -100,72 +88,28 @@ export default function JoinSection() {
           })}
         </div>
 
-        {/* Dynamic Application Card */}
-        <div className="max-w-2xl mx-auto bg-black border border-white/15 rounded-3xl p-8 sm:p-10 shadow-2xl">
-          {submitted ? (
-            <div className="py-8 text-center animate-in fade-in duration-300">
-              <div className="w-14 h-14 rounded-full bg-[#0052FF]/20 border border-[#0052FF]/40 text-[#38bdf8] flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-8 h-8" />
-              </div>
-              <h3 className="text-2xl font-bold text-white mb-2 uppercase">Welcome to DigiNorth!</h3>
-              <p className="text-slate-300 text-sm max-w-md mx-auto leading-relaxed font-light">
-                Your application for the <span className="text-[#38bdf8] font-semibold uppercase">"{activePathway}"</span> pathway has been received. Check your email for community onboarding details.
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="text-center pb-4 border-b border-white/10 mb-4">
-                <span className="text-xs font-mono text-slate-400 uppercase tracking-wider font-semibold">
-                  Pathway Selected: <span className="text-[#38bdf8] uppercase">{activePathway}</span>
-                </span>
-              </div>
+        {/* Dynamic Presentation & Action Card */}
+        <div className="max-w-2xl mx-auto bg-black border border-white/15 rounded-3xl p-8 sm:p-10 shadow-2xl text-center">
+          <div className="text-center pb-4 border-b border-white/10 mb-6">
+            <span className="text-xs font-mono text-slate-400 uppercase tracking-wider font-semibold">
+              Selected Pathway: <span className="text-[#38bdf8] uppercase font-bold">{activePathway}</span>
+            </span>
+          </div>
 
-              <div>
-                <label className="block text-xs font-mono uppercase text-slate-400 mb-1.5 font-semibold">Full Name</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Amina Bello"
-                  value={formData.fullName}
-                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                  className="w-full bg-transparent border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#38bdf8] transition"
-                />
-              </div>
+          <h3 className="text-2xl font-bold text-white mb-3 uppercase">Official DigiNorth Community Registration</h3>
+          <p className="text-slate-300 text-sm max-w-md mx-auto leading-relaxed font-light mb-8">
+            Complete the official DigiNorth community registration form to access the ecosystem, track your learning journey, and join technical squads across Northern Nigeria.
+          </p>
 
-              <div>
-                <label className="block text-xs font-mono uppercase text-slate-400 mb-1.5 font-semibold">Email Address</label>
-                <input
-                  type="email"
-                  required
-                  placeholder="amina@example.com"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-transparent border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#38bdf8] transition"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-mono uppercase text-slate-400 mb-1.5 font-semibold">Your Focus or Skills</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Python, UI Design, AI Research, Cyber, Beginner"
-                  value={formData.skills}
-                  onChange={(e) => setFormData({ ...formData, skills: e.target.value })}
-                  className="w-full bg-transparent border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-[#38bdf8] transition"
-                />
-              </div>
-
-              <div className="pt-4">
-                <button
-                  type="submit"
-                  className="button-enchanced is-primary w-full !py-3.5 text-center text-xs font-bold uppercase tracking-wider cursor-pointer shadow-2xl"
-                >
-                  <span>Submit Application</span>
-                  <Send className="ml-2 h-4 w-4 inline" />
-                </button>
-              </div>
-            </form>
-          )}
+          <div className="pt-2">
+            <a
+              href="/community/register/"
+              className="button-enchanced is-primary w-full !py-4 text-center text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer shadow-2xl inline-flex items-center justify-center gap-2"
+            >
+              <span>ENTER COMMUNITY REGISTRATION</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

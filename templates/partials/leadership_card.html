@@ -1,0 +1,25 @@
+{% load static %}
+<article class="leadership-card">
+  <div class="leadership-card__portrait">
+    {% if leader.portrait %}
+      <img src="{{ leader.portrait.url }}" alt="{{ leader.portrait_alt_text|default:leader.full_name }}" loading="lazy" width="700" height="700" style="object-position: {{ leader.portrait_focal_position }}">
+    {% elif leader.portrait_static_path %}
+      <img src="{% static leader.portrait_static_path %}" alt="{{ leader.portrait_alt_text|default:leader.full_name }}" loading="lazy" width="700" height="700" style="object-position: {{ leader.portrait_focal_position }}">
+    {% else %}
+      <div class="leadership-card__initials" aria-label="{{ leader.full_name }} portrait pending">{{ leader.initials }}</div>
+    {% endif %}
+  </div>
+  <div class="leadership-card__body">
+    <p class="eyebrow">{{ leader.ecosystem_area }}</p>
+    <h3>{{ leader.full_name }}</h3>
+    <p class="leadership-card__role">{{ leader.role }}</p>
+    {% if leader.short_bio %}<p>{{ leader.short_bio }}</p>{% endif %}
+    {% if leader.linkedin_url or leader.website_url %}
+      <p class="leadership-card__links">
+        {% if leader.linkedin_url %}<a href="{{ leader.linkedin_url }}" rel="noopener" target="_blank">LinkedIn</a>{% endif %}
+        {% if leader.website_url %}<a href="{{ leader.website_url }}" rel="noopener" target="_blank">Website</a>{% endif %}
+      </p>
+    {% endif %}
+  </div>
+</article>
+

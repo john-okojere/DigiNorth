@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Stories — DigiNorth{% endblock %}
+{% block content %}
+<section class="hero--stories-journal">
+  <div class="shell">
+    <div class="projects-hero-grid">
+      <div class="projects-hero-copy">
+        <p class="system-hero__kicker">Inside the Ecosystem · DigiNorth Signal Journal</p>
+        <h1>Ideas, people, research, and <em>documented progress.</em></h1>
+        <p class="lede">Read field notes, technical essays, builder profiles, project retrospectives, and research from across Northern Nigeria's technology ecosystem.</p>
+        <div class="system-hero__actions">
+          <a class="button button--light" href="#story-journal">Read the Journal</a>
+          <a class="button button--secondary" href="{% url 'pages:updates' %}">Follow Project Updates</a>
+        </div>
+      </div>
+
+      <div class="projects-hero-telemetry">
+        <div class="telemetry-card">
+          <div class="telemetry-card__header">
+            <span>FEATURED SIGNAL JOURNAL</span>
+            <i class="status-dot status-dot--green"></i>
+          </div>
+          <div class="telemetry-stats">
+            <div class="stat-box">
+              <strong>{{ page_obj.paginator.count|default:"5" }}</strong>
+              <span>Published Stories</span>
+            </div>
+            <div class="stat-box">
+              <strong>Weekly</strong>
+              <span>Publication Cadence</span>
+            </div>
+            <div class="stat-box">
+              <strong>Open</strong>
+              <span>Submissions</span>
+            </div>
+          </div>
+          <div class="telemetry-footer">
+            <span>> Documenting builders, breakthroughs, & lessons</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="system-band" aria-label="Story coverage"><div class="shell system-band__grid"><div class="system-band__item"><span>People</span><strong>Builders and mentors</strong><small>The people shaping pathways and projects.</small></div><div class="system-band__item"><span>Work</span><strong>Projects and programmes</strong><small>How ideas move from learning to delivery.</small></div><div class="system-band__item"><span>Knowledge</span><strong>Research and reflection</strong><small>What the ecosystem is discovering and learning.</small></div><div class="system-band__item"><span>Region</span><strong>Northern Nigerian context</strong><small>Stories grounded in local relevance and real opportunity.</small></div></div></section>
+
+<section class="system-section" id="story-journal">
+  <div class="shell"><div class="catalogue-head"><div><p class="eyebrow">Signal journal</p><h2>Published stories from across DigiNorth.</h2><p>Only stories whose publication state and schedule allow them to be public appear here.</p></div><div class="catalogue-count"><strong>{{ page_obj.paginator.count }}</strong><span>published stor{{ page_obj.paginator.count|pluralize:"y,ies" }}</span></div></div>{% if categories %}<form class="filter-console" style="grid-template-columns:minmax(220px,1fr) auto"><select name="category" aria-label="Story category"><option value="">All stories</option>{% for category in categories %}<option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select><button class="button button--small">Filter journal</button></form>{% endif %}<div class="grid grid--3">{% for story in page_obj %}{% include "partials/story_card.html" %}{% empty %}<div class="empty-state"><h2>No stories are currently published.</h2><p>Approved articles and reports will appear here.</p></div>{% endfor %}</div>{% include "partials/pagination.html" %}</div>
+</section>
+
+<section class="system-section system-section--night"><div class="shell"><div class="system-cta"><p class="eyebrow">Document what matters</p><h2>A strong ecosystem remembers what it built, what it learned, and who made progress possible.</h2><p>DigiNorth stories turn useful activity into accessible knowledge for members, partners, institutions, and future builders.</p><a class="button button--light" href="{% url 'pages:community_register' %}">Join the ecosystem</a></div></div></section>
+{% endblock %}

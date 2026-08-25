@@ -1,0 +1,163 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-theme-preference="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DigiNorth Command Center{% endblock %} | DigiNorth</title>
+    <link rel="icon" href="{% static 'images/digi.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/public-form-theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/command-centre.css' %}">
+    <script>
+    (() => {
+        try {
+            const saved = localStorage.getItem('diginorth-theme') || 'dark';
+            const safe = ['system', 'light', 'dark'].includes(saved) ? saved : 'dark';
+            const theme = (safe === 'dark' || safe === 'light') ? safe : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.dataset.themePreference = safe;
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+    })();
+    </script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="command-centre-body">
+
+    <div class="circuit-bg"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="cmd-sidebar" id="command-sidebar">
+        <div class="sidebar-brand">
+            <img src="{% static 'images/digi.png' %}" alt="DigiNorth Logo" class="brand-logo-img">
+            <div class="brand-name-group">
+                <div class="brand-name">DigiNorth</div>
+                <div class="brand-tagline">Code. Connect. Create.</div>
+            </div>
+        </div>
+
+        <div class="sidebar-section-title">NAVIGATION</div>
+        <nav class="sidebar-nav">
+            <a href="{% url 'pages:dashboard_command_overview' %}" class="nav-item {% if active_tab == 'overview' %}active{% endif %}">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                Overview
+            </a>
+            {% if user_role == "Super Admin" or user_role == "Event Manager" or user_role == "Communication Manager" %}
+            <a href="{% url 'pages:dashboard_command_community' %}" class="nav-item {% if active_tab == 'community' %}active{% endif %}">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                Community
+            </a>
+            {% endif %}
+            <a href="{% url 'pages:dashboard_command_hackathon' %}" class="nav-item {% if active_tab == 'hackathon' %}active{% endif %}">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                Hackathon
+            </a>
+            {% if user_role == "Super Admin" or user_role == "Event Manager" or user_role == "Judge / Reviewer" %}
+            <a href="{% url 'pages:dashboard_command_judging' %}" class="nav-item {% if active_tab == 'judging' %}active{% endif %}">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                Judging
+            </a>
+            {% endif %}
+            {% if user_role == "Super Admin" or user_role == "Communication Manager" %}
+            <a href="{% url 'pages:dashboard_command_communication' %}" class="nav-item {% if active_tab == 'communication' %}active{% endif %}">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                Communication
+            </a>
+            {% endif %}
+            {% if user_role == "Super Admin" or user_role == "Event Manager" %}
+            <a href="{% url 'pages:dashboard_command_analytics' %}" class="nav-item {% if active_tab == 'analytics' %}active{% endif %}">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+                Analytics
+            </a>
+            {% endif %}
+            <a href="{% url 'pages:dashboard_command_settings' %}" class="nav-item {% if active_tab == 'settings' %}active{% endif %}">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-system-card">
+            <div class="sidebar-status-header">
+                <span class="sidebar-status-label">SYSTEM STATUS</span>
+            </div>
+            <div class="sidebar-status-body">
+                <span class="status-dot-green"></span>
+                <div>
+                    <div class="status-online-text">SYSTEM ONLINE</div>
+                    <div class="status-sub-text">All systems operational</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-status">
+            <div class="sidebar-user-avatar" aria-hidden="true">{{ request.user.username|slice:":1"|upper }}</div>
+            <div class="sidebar-user-copy">
+                <div class="status-title">{{ user_full_name|default:request.user.username }}</div>
+                <div class="status-text"><span class="user-admin-id" style="color:var(--primary); font-family:var(--font-mono); font-weight:600;">{{ admin_id|default:"DN-ADM-0001" }}</span> &middot; {{ user_role|default:"Super Admin" }}</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="cmd-main">
+        <header class="cmd-header">
+            <button class="mobile-nav-toggle icon-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="command-sidebar">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+
+            <form class="header-search" method="get" action="{% url 'pages:dashboard_command_community' %}">
+                <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input type="search" name="q" placeholder="Search community, submissions, teams..." aria-label="Search community records">
+                <kbd>Ctrl+K</kbd>
+            </form>
+
+            <div class="header-middle-event">
+                <div class="event-tag-code">EVENT / WORKSPACE<span class="event-tag-name">{{ event_name|default:"DigiNorth Hackathon 2025" }}</span></div>
+            </div>
+
+            <div class="header-actions">
+                <div class="dn-theme-control" aria-label="Appearance settings">
+                    <button type="button" class="dn-theme-option" data-theme-option="system" title="Follow system theme">System</button>
+                    <button type="button" class="dn-theme-option" data-theme-option="light" title="Light theme">Light</button>
+                    <button type="button" class="dn-theme-option" data-theme-option="dark" title="Dark theme">Dark</button>
+                </div>
+
+                <a class="icon-btn header-notif-btn" href="{% url 'pages:dashboard_command_communication' %}" title="Notifications & Activity" aria-label="Notifications & Activity">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                </a>
+
+                <div class="profile-menu">
+                    <button type="button" class="user-profile" aria-haspopup="true" aria-expanded="false">
+                        <span class="avatar" aria-hidden="true">{{ request.user.username|slice:":1"|upper }}</span>
+                        <div class="user-info">
+                            <div class="user-name">{{ user_full_name|default:request.user.username }}</div>
+                            <div class="user-role"><span style="font-family:var(--font-mono); font-weight:600; color:var(--primary);">{{ admin_id }}</span> &middot; {{ user_role }}</div>
+                        </div>
+                        <svg class="profile-chevron" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="profile-dropdown" hidden>
+                        <div class="profile-dropdown-label">Signed in as<br><strong>{{ user_full_name }} ({{ admin_id }})</strong></div>
+                        <form method="post" action="{% url 'pages:dashboard_logout' %}">
+                            {% csrf_token %}
+                            <button type="submit">Sign out</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="cmd-body">
+            {% if messages %}<div class="command-messages" aria-live="polite">{% for message in messages %}<div class="command-message {% if message.tags %}is-{{ message.tags }}{% endif %}">{{ message }}</div>{% endfor %}</div>{% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <div class="sidebar-scrim" hidden></div>
+    <script src="{% static 'js/public-form-theme.js' %}"></script>
+    <script src="{% static 'js/command-centre.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

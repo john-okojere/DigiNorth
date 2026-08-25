@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Registration received — DigiNorth{% endblock %}
+{% block content %}
+<section class="success-console">
+  <div class="success-console__panel">
+    <div class="success-console__mark" aria-hidden="true">✓</div>
+    <p class="eyebrow">Registration received</p>
+    <h1>You're on the list.</h1>
+    <p>Your registration for <strong>{{ event.title }}</strong> was recorded successfully.</p>
+    <p class="success-console__reference">Reference: {{ reference }}</p>
+    <p>Keep this reference for your records. Published event updates will remain available on the event page.</p>
+    <div class="button-row" style="justify-content:center"><a class="button button--light" href="{% url 'pages:event_detail' event.slug %}">Return to event</a><a class="button button--secondary" style="color:white" href="{% url 'pages:events' %}">Explore events</a></div>
+  </div>
+</section>
+{% endblock %}

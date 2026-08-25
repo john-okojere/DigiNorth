@@ -1,0 +1,58 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}DigiNorth BuildLab — Pioneer Cohort{% endblock %}
+{% block content %}
+<section class="hero--buildlab-schematic">
+  <div class="shell system-hero__grid">
+    <div class="system-hero__copy">
+      <p class="system-hero__kicker">DigiNorth BuildLab · Pioneer Cohort</p>
+      <h1>Turn real problems into <em>useful technology.</em></h1>
+      <p class="lede">Multidisciplinary teams move from problem discovery through validation, design, prototyping, testing, demonstration, and continued incubation.</p>
+      <div class="system-hero__actions">
+        <a class="button button--light" href="{% url 'pages:enquiry' 'buildlab' %}">Apply to BuildLab</a>
+        <a class="button button--secondary" href="{% url 'pages:enquiry' 'mentor' %}">Become a mentor</a>
+      </div>
+    </div>
+    <div class="terminal-box" data-pipeline-box>
+      <div class="terminal-box__header">
+        <span class="terminal-box__dot terminal-box__dot--green"></span>
+        <span>DN // BUILDLAB PIPELINE SPEC</span>
+      </div>
+      <p style="color: #59a8ff; margin-bottom: 0.5rem; font-size: 0.8rem;">> SELECT STAGE NODE TO INSPECT EVIDENCE REQUIREMENTS:</p>
+      <div class="community-nodes" style="margin-top: 0.5rem;" aria-label="Pipeline Stages">
+        <button class="city-node-chip is-active" type="button" data-stage="discovery">1. Discovery</button>
+        <button class="city-node-chip" type="button" data-stage="research">2. Research</button>
+        <button class="city-node-chip" type="button" data-stage="prototype">3. Prototype</button>
+        <button class="city-node-chip" type="button" data-stage="deploy">4. Deploy</button>
+      </div>
+      <div class="community-hub-card" style="margin-top: 0.9rem; padding: 0.9rem;" data-stage-card>
+        <p style="color: #59a8ff; font-weight: 700; font-size: 0.82rem; margin-bottom: 0.25rem;" data-stage-title>> STAGE 1: Problem Discovery</p>
+        <p style="color: #c8dced; font-size: 0.78rem; margin-bottom: 0.4rem;" data-stage-desc>Conduct user interviews with at least 15 target users in Northern Nigeria to validate problem severity.</p>
+        <p style="color: #27c93f; font-size: 0.72rem; margin: 0;" data-stage-gate>Required Gate: Verified interview transcript & problem hypothesis document.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="system-band" aria-label="BuildLab standards">
+  <div class="shell system-band__grid">
+    <div class="system-band__item"><span>Problem</span><strong>Start with evidence</strong><small>Access real users before expanding scope.</small></div>
+    <div class="system-band__item"><span>Team</span><strong>Build across disciplines</strong><small>Engineering, design, research, product, and communication.</small></div>
+    <div class="system-band__item"><span>Progress</span><strong>Demonstrate weekly</strong><small>Show research, decisions, prototypes, tests, and resolved blockers.</small></div>
+    <div class="system-band__item"><span>Outcome</span><strong>Prepare for continued use</strong><small>Demo, incubation, pilot, or further validation.</small></div>
+  </div>
+</section>
+
+<section class="system-section">
+  <div class="shell"><div class="system-heading"><div><p class="eyebrow">The BuildLab pipeline</p><h2>Evidence is required before a project moves forward.</h2><p>The mini-hackathon is the final focused sprint for qualified teams—not the first day of idea generation.</p></div><span class="system-heading__code">DN // PIPELINE 08</span></div><ol class="system-rail"><li class="system-rail__step" data-step="01"><strong>Discover</strong><small>Source a real challenge.</small></li><li class="system-rail__step" data-step="02"><strong>Form teams</strong><small>Combine useful roles.</small></li><li class="system-rail__step" data-step="03"><strong>Research</strong><small>Interview users and gather evidence.</small></li><li class="system-rail__step" data-step="04"><strong>Design</strong><small>Define the core user journey.</small></li><li class="system-rail__step" data-step="05"><strong>Build</strong><small>Create the essential prototype.</small></li><li class="system-rail__step" data-step="06"><strong>Test</strong><small>Put it in front of users.</small></li><li class="system-rail__step" data-step="07"><strong>Demonstrate</strong><small>Explain evidence and progress.</small></li><li class="system-rail__step" data-step="08"><strong>Continue</strong><small>Incubate, pilot, or improve.</small></li></ol></div>
+</section>
+
+<section class="system-section system-section--surface"><div class="shell"><div class="system-split"><div class="system-copy"><p class="eyebrow">Operating standard</p><h2>A team advances through proof—not confidence alone.</h2><p>BuildLab keeps ambitious work manageable by using clear stage gates and visible responsibilities.</p><ul class="system-list"><li><span>01</span><div><strong>Problem intake</strong><small>Named problem owner, affected users, initial evidence, and access for research.</small></div></li><li><span>02</span><div><strong>Validation</strong><small>User interviews, refined problem statement, and explicit assumptions.</small></div></li><li><span>03</span><div><strong>Prototype and testing</strong><small>A demonstrable core journey, user feedback, and documented improvements.</small></div></li><li><span>04</span><div><strong>Demo and continuation</strong><small>Technical verification, presentation, and a realistic incubation or pilot plan.</small></div></li></ul></div><div class="system-media"><img src="{% static 'images/optimized/buildlab-team.webp' %}" alt="A small team collaborating on a DigiNorth BuildLab project" width="371" height="582" loading="lazy"><div class="system-media__readout"><span>BUILD SIGNAL</span><strong>Problem → evidence → prototype → user test → decision.</strong></div></div></div></div></section>
+
+<section class="system-section"><div class="shell"><div class="system-heading"><div><p class="eyebrow">Pioneer Cohort</p><h2>Published programme information.</h2><p>Only approved programme details and application status are shown.</p></div><span class="system-heading__code">COHORT // 2026</span></div>{% if programmes %}<div class="module-grid">{% for programme in programmes %}<article class="module-card"><div class="module-card__top"><span class="module-card__code">{{ programme.name }}</span><span class="status">{{ programme.get_status_display }}</span></div><h3>{{ programme.summary }}</h3>{% if programme.methodology %}<p>{{ programme.methodology }}</p>{% endif %}<ul class="data-list">{% if programme.duration %}<li><span>Duration</span><strong>{{ programme.duration }}</strong></li>{% endif %}{% if programme.level %}<li><span>Participant level</span><strong>{{ programme.level }}</strong></li>{% endif %}{% if programme.format %}<li><span>Format</span><strong>{{ programme.format }}</strong></li>{% endif %}</ul>{% if programme.applications_open %}<a class="button" href="{% url 'pages:enquiry' 'buildlab' %}">Apply to BuildLab</a>{% endif %}</article>{% endfor %}</div>{% else %}<div class="empty-state"><h3>Detailed cohort information is being prepared.</h3><p>The confirmed start date is Friday, 21 August 2026. Participant, team, location, and project information will appear only after approval.</p></div>{% endif %}</div></section>
+
+{% if projects %}<section class="system-section system-section--surface"><div class="shell"><div class="system-heading"><div><p class="eyebrow">BuildLab projects</p><h2>Approved active work.</h2><p>Progress shown here comes from reviewed project records—not estimates.</p></div><a class="button button--secondary" href="{% url 'pages:projects' %}">Explore all projects</a></div><div class="grid grid--3">{% for project in projects %}{% include "partials/project_card.html" %}{% endfor %}</div></div></section>{% endif %}
+
+<section class="system-section system-section--night"><div class="shell"><div class="module-grid module-grid--2"><div class="system-panel system-panel--night"><div class="system-panel__head"><div><p class="eyebrow">Weekly update standard</p><h2>Every commitment needs evidence.</h2></div><span class="system-panel__code">REVIEW FLOW</span></div><ul class="data-list"><li><span>Promise</span><strong>What the team committed to complete</strong></li><li><span>Delivery</span><strong>What was actually completed</strong></li><li><span>Evidence</span><strong>Research, design, code, test, or demonstration link</strong></li><li><span>Blocker</span><strong>Owner, support required, and expected resolution</strong></li><li><span>Next step</span><strong>A specific deliverable and expected date</strong></li></ul></div><div class="system-panel system-panel--night"><div class="system-panel__head"><div><p class="eyebrow">Publication control</p><h2>Private blockers stay private.</h2></div><span class="system-panel__code">MODERATED</span></div><p>Member submits → project lead or staff reviews → authorised staff approves → the published update appears in Inside DigiNorth.</p><p>Review notes, private evidence, sensitive details, and unapproved personal information must not appear publicly.</p><div class="button-row"><a class="button button--light" href="{% url 'pages:updates' %}">Inside DigiNorth</a>{% if request.user.is_authenticated %}<a class="button button--secondary" href="{% url 'pages:submit_update' %}">Submit an update</a>{% endif %}</div></div></div></div></section>
+{% endblock %}
