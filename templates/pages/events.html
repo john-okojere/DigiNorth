@@ -1,54 +1,8 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load static %}
 {% block title %}Events — DigiNorth{% endblock %}
 {% block content %}
-<section class="hero--events-radar">
-  <div class="shell">
-    <div class="projects-hero-grid">
-      <div class="projects-hero-copy">
-        <p class="system-hero__kicker">DigiNorth events · Confirmed Programme Information</p>
-        <h1>Meet. Learn. Build. <em>Demonstrate.</em></h1>
-        <p class="lede">Community meetups, technical masterclasses, BuildLab hackathons, and demo days across Northern Nigeria.</p>
-        <div class="system-hero__actions">
-          <a class="button button--light" href="#event-signal">Explore Event Calendar</a>
-          <a class="button button--secondary" href="{% url 'pages:community_register' %}">Join the Community</a>
-        </div>
-      </div>
-
-      <div class="projects-hero-telemetry">
-        <div class="telemetry-card">
-          <div class="telemetry-card__header">
-            <span>UPCOMING EVENT RADAR</span>
-            <i class="status-dot status-dot--green"></i>
-          </div>
-          <div class="telemetry-stats">
-            <div class="stat-box">
-              <strong>{{ event_items|length|default:"2" }}</strong>
-              <span>Upcoming Events</span>
-            </div>
-            <div class="stat-box">
-              <strong>Hybrid</strong>
-              <span>Physical & Virtual</span>
-            </div>
-            <div class="stat-box">
-              <strong>Open</strong>
-              <span>Registration</span>
-            </div>
-          </div>
-          <div class="telemetry-footer">
-            <span>> Next Major Event: DigiNorth Festival 2027</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="system-band" aria-label="Event standards"><div class="shell system-band__grid"><div class="system-band__item"><span>Date</span><strong>Only confirmed timing</strong><small>Month-only or TBA labels are used when exact dates are pending.</small></div><div class="system-band__item"><span>Format</span><strong>Physical, online, or hybrid</strong><small>Participants see the real delivery format.</small></div><div class="system-band__item"><span>Registration</span><strong>Capacity-aware workflow</strong><small>Registration and waitlist behaviour follow event settings.</small></div><div class="system-band__item"><span>Programme</span><strong>Published sections only</strong><small>Tracks, schedules, judges, FAQs, and rewards require approval.</small></div></div></section>
-
-<section class="system-section" id="event-signal">
-  <div class="shell"><div class="catalogue-head"><div><p class="eyebrow">Event signal</p><h2>Upcoming and published DigiNorth activity.</h2><p>Open an event to see its confirmed programme, registration status, format, and location.</p></div><div class="catalogue-count"><strong>{{ event_items|length }}</strong><span>published event{{ event_items|length|pluralize }}</span></div></div>{% if event_items %}<div class="grid grid--3">{% for event in event_items %}{% include "partials/event_card.html" %}{% endfor %}</div>{% else %}<div class="empty-state"><h2>No events are currently published.</h2><p>Confirmed event information will appear here when it is ready.</p></div>{% endif %}</div>
-</section>
-
-<section class="system-section system-section--night"><div class="shell"><div class="system-cta"><p class="eyebrow">October 2026</p><h2>Build for the North Mini-Hackathon.</h2><p>The three-day event will serve as a final sprint and public demonstration for qualified BuildLab teams. Exact dates, venue, and approved benefits will be published when confirmed.</p><div class="button-row"><a class="button button--light" href="{% url 'pages:buildlab' %}">Understand the BuildLab pathway</a><a class="button button--secondary" href="{% url 'pages:enquiry' 'partner' %}">Support the programme</a></div></div></div></section>
+<section class="dn-events-hero"><div class="dn-events-hero__copy"><p class="dn-label"><span></span> Events</p><h1>Meet. Learn. Build. <em>Demonstrate.</em></h1><p class="dn-lede">DigiNorth events bring people together to learn, build, and demonstrate solutions that solve real problems in the North.</p>{% if upcoming_events %}{% with first_event=upcoming_events.0 %}<div class="dn-programme-date"><span>Next published programme</span><strong>{{ first_event.date_label }}</strong><a href="{% url 'pages:event_detail' first_event.slug %}">{{ first_event.title }}</a></div>{% endwith %}{% endif %}</div><img src="{% static 'images/optimized/community-moment.webp' %}" width="568" height="395" fetchpriority="high" alt="A DigiNorth event audience gathering"></section>
+<section class="dn-events-list"><div class="shell"><p class="dn-label"><span></span> Upcoming events</p>{% if upcoming_events %}<div class="dn-event-rows">{% for event in upcoming_events %}<article class="dn-event-row"><time{% if event.start_date %} datetime="{{ event.start_date|date:'Y-m-d' }}"{% endif %}><strong>{{ event.date_label }}</strong></time><div><h2><a href="{% url 'pages:event_detail' event.slug %}">{{ event.title }}</a></h2><p class="dn-event-type">{{ event.event_type|default:"DigiNorth event" }}</p><ul><li>{{ event.get_format_display }}</li>{% if event.location %}<li>{{ event.location }}</li>{% elif event.city or event.state %}<li>{{ event.city }}{% if event.city and event.state %}, {% endif %}{{ event.state }}</li>{% endif %}</ul></div><p class="dn-status"><span></span>{% if event.registration_is_open %}Registration open{% else %}Registration closed{% endif %}</p><a class="button button--secondary" href="{% url 'pages:event_detail' event.slug %}">View details{% if event.registration_is_open %} & register{% endif %}</a></article>{% endfor %}</div>{% else %}<div class="dn-empty"><h2>No upcoming events at the moment.</h2><p>Check back soon for confirmed programme updates.</p></div>{% endif %}
+  <div class="dn-past-events"><p class="dn-label"><span></span> Past events</p>{% if past_events %}<div class="dn-event-rows">{% for event in past_events %}<article class="dn-event-row"><time datetime="{{ event.start_date|date:'Y-m-d' }}"><strong>{{ event.date_label }}</strong></time><div><h2><a href="{% url 'pages:event_detail' event.slug %}">{{ event.title }}</a></h2><p>{{ event.event_type }}</p></div><a class="dn-text-link" href="{% url 'pages:event_detail' event.slug %}">View event <span aria-hidden="true">→</span></a></article>{% endfor %}</div>{% else %}<div class="dn-empty dn-empty--compact"><h2>No past event records published yet.</h2><p>Past events will appear here when approved records are available.</p></div>{% endif %}</div>
+</div></section>
 {% endblock %}

@@ -3,7 +3,7 @@
   const toggle = document.querySelector('[data-menu-toggle]');
   const menu = document.querySelector('[data-menu]');
   const header = document.querySelector('[data-header]');
-  const icon = toggle?.querySelector('[aria-hidden="true"]');
+  const label = toggle?.querySelector('[data-menu-label]');
 
   if (toggle && menu) {
     const close = ({ restoreFocus = false } = {}) => {
@@ -12,7 +12,7 @@
       document.body.classList.remove('menu-is-open');
       document.body.style.overflow = '';
       toggle.setAttribute('aria-expanded', 'false');
-      if (icon) icon.textContent = '☰';
+      if (label) label.textContent = 'Menu';
       if (restoreFocus) toggle.focus();
     };
 
@@ -22,7 +22,7 @@
       document.body.classList.add('menu-is-open');
       document.body.style.overflow = 'hidden';
       toggle.setAttribute('aria-expanded', 'true');
-      if (icon) icon.textContent = '✕';
+      if (label) label.textContent = 'Close';
       menu.querySelector('a')?.focus();
     };
 
@@ -55,5 +55,14 @@
   });
 
   handleScroll();
-})();
 
+  document.querySelectorAll('.field').forEach((field) => {
+    const control = field.querySelector('input, select, textarea');
+    if (!control?.id) return;
+    const descriptions = [];
+    if (document.getElementById(`${control.id}_help`)) descriptions.push(`${control.id}_help`);
+    if (document.getElementById(`${control.id}_errors`)) descriptions.push(`${control.id}_errors`);
+    if (descriptions.length) control.setAttribute('aria-describedby', descriptions.join(' '));
+    if (field.classList.contains('field--error')) control.setAttribute('aria-invalid', 'true');
+  });
+})();

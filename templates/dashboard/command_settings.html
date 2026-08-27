@@ -31,7 +31,7 @@
         </div>
         <form method="post" action="{% url 'pages:dashboard_command_rbac_create_admin' %}" style="padding: 24px;">
             {% csrf_token %}
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
+            <div class="command-form-grid" style="margin-bottom: 20px;">
                 <div>
                     <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Username *</label>
                     <input type="text" name="username" class="form-input" placeholder="e.g. jdoe_admin" required style="width:100%; padding:10px 12px; background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; color:var(--text-dark); font-size:13px;">
@@ -57,7 +57,7 @@
                     </select>
                 </div>
             </div>
-            <div style="display:flex; justify-content:flex-end;">
+            <div class="command-form-actions">
                 <button type="submit" class="btn-cmd btn-cmd-primary">
                     <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     Create Admin Account

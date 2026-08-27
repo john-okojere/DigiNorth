@@ -167,6 +167,28 @@ class EventTests(TestCase):
         self.assertContains(response, "October 2026")
         self.assertNotContains(response, "1 October 2026")
 
+    def test_events_page_separates_upcoming_and_past_records(self):
+        upcoming = Event.objects.create(
+            title="Upcoming dated event",
+            summary="Upcoming summary",
+            start_date=timezone.localdate() + timedelta(days=2),
+            status="published",
+            is_published=True,
+        )
+        past = Event.objects.create(
+            title="Past dated event",
+            summary="Past summary",
+            start_date=timezone.localdate() - timedelta(days=2),
+            status="published",
+            is_published=True,
+        )
+        response = self.client.get(reverse("pages:events"))
+        self.assertIn(self.event, response.context["upcoming_events"])
+        self.assertIn(upcoming, response.context["upcoming_events"])
+        self.assertNotIn(past, response.context["upcoming_events"])
+        self.assertIn(past, response.context["past_events"])
+        self.assertNotIn(upcoming, response.context["past_events"])
+
     def test_only_published_event_sections_render(self):
         EventSection.objects.create(event=self.event, section_type="tracks", heading="Confirmed tracks", body="Approved programme", is_published=True)
         EventSection.objects.create(event=self.event, section_type="prizes", heading="Draft prizes", body="Unconfirmed information", is_published=False)
@@ -956,4 +978,3 @@ class ApiEndpointTests(TestCase):
         sub = HackathonIdeaSubmission.objects.get(email="builder@example.com")
         self.assertEqual(sub.idea_title, "AgriAI")
         self.assertEqual(sub.team_name, "North Coders")
-

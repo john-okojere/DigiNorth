@@ -839,6 +839,8 @@
 </head>
 <body class="community-form-page">
 
+<a class="dn-skip-link" href="#main-content">Skip to registration</a>
+
 <div class="bg-watermark"></div>
 
 <nav class="onboarding-nav">
@@ -858,7 +860,7 @@
     </div>
 </nav>
 
-<div class="onboarding-page-container">
+<main class="onboarding-page-container" id="main-content" tabindex="-1">
     <div class="onboarding-grid">
         
         <!-- LEFT SIDE: Desktop Identity Panel -->
@@ -1275,9 +1277,9 @@
                 <!-- Success Screen -->
                 <div class="success-screen" id="success-screen">
                     <img src="{% static 'images/digi.png' %}" alt="DigiNorth Logo" class="success-logo">
-                    <div class="success-icon">✓</div>
+                    <div class="success-icon" aria-hidden="true">DN</div>
                     <h2>Registration Successful</h2>
-                    <p class="success-runtime"><span>community.submit()</span><strong>✓ Registration completed successfully</strong></p>
+                    <p class="success-runtime"><span>community.submit()</span><strong>Registration completed successfully</strong></p>
                     <p>Your DigiNorth Community registration has been submitted successfully.</p>
                     <div style="margin-top: 2rem; display: flex; flex-direction: column; align-items: center; gap: 1rem;">
                         <a href="{% url 'pages:hackathon_submit' %}" class="btn btn-primary" id="btn-register-hackathon" style="font-size: 1.05rem; padding: 1rem 2.25rem;">
@@ -1291,7 +1293,7 @@
             </div>
         </div>
     </div>
-</div>
+</main>
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {

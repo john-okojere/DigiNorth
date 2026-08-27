@@ -1,114 +1,35 @@
-{% extends "base.html" %}
-{% load static %}
+{% extends "base.html" %}{% load static %}
 {% block title %}The DigiNorth Ecosystem{% endblock %}
 {% block content %}
-<section class="hero--map" data-map-storyteller>
-  <div class="shell">
-    <div class="map-storyteller">
-      <div class="map-storyteller__main">
-        <div class="map-storyteller__badge">
-          <i></i> Spatial Journey · Global → Africa → Nigeria → Kaduna → Mando → The Hub
-        </div>
-        <h1>Connecting Northern Nigeria to <span>the Global Tech World.</span></h1>
-        <p class="lede">From local community hubs to global technology networks—DigiNorth connects talent, practical skills, products, and investment across every level of scale.</p>
-
-        <ul class="map-stepper" data-map-stepper aria-label="Location focus selector">
-          <li><button class="map-step-btn is-active" type="button" data-step="0">01 · Global Hubs</button></li>
-          <li><button class="map-step-btn" type="button" data-step="1">02 · Africa</button></li>
-          <li><button class="map-step-btn" type="button" data-step="2">03 · Nigeria</button></li>
-          <li><button class="map-step-btn" type="button" data-step="3">04 · Kaduna</button></li>
-          <li><button class="map-step-btn" type="button" data-step="4">05 · Mando</button></li>
-          <li><button class="map-step-btn" type="button" data-step="5">06 · The Hub</button></li>
-        </ul>
-
-        <div class="map-journey-controls" aria-label="Spatial journey controls">
-          <button type="button" data-map-previous aria-label="Previous location">Previous</button>
-          <button class="map-journey-play" type="button" data-map-play aria-pressed="false"><span data-map-play-label>Play spatial journey</span></button>
-          <button type="button" data-map-next aria-label="Next location">Next</button>
-          <div class="map-journey-progress" aria-live="polite">
-            <span data-map-progress-label>01 / 06</span>
-            <progress data-map-progress max="6" value="1">1 of 6</progress>
-          </div>
-        </div>
-
-        <div class="map-narrative-box" data-narrative-box aria-live="polite">
-          <h3 data-narrative-title>Global Technology Context</h3>
-          <p data-narrative-text>Connecting builders in Northern Nigeria directly to global open-source ecosystems, remote employment, and international technology partners in Silicon Valley, London, Tallinn, and Tokyo.</p>
-          <div class="map-narrative-meta">
-            <span>Focus: <strong data-narrative-focus>Worldwide Networks</strong></span>
-            <span>Capacity: <strong data-narrative-capacity>Unlimited Scale</strong></span>
-          </div>
-        </div>
-
-        <div class="system-hero__actions">
-          <a class="button button--light" href="{% url 'pages:community_register' %}">Enter the ecosystem</a>
-          <a class="button button--secondary" href="{% url 'pages:projects' %}">Explore active work</a>
-        </div>
-      </div>
-
-      <div class="map-zoom-card" data-map-card>
-        <div class="map-zoom-card__frame">
-          <div class="radar-sweep"></div>
-          <img class="map-zoom-card__img--world" src="{% static 'images/ecosystem_world_map.jpg' %}" alt="Global tech world map" data-map-world>
-          <img class="map-zoom-card__img--zoom" src="{% static 'images/ecosystem_kaduna_map.jpg' %}" alt="Kaduna & Mando regional map zoom" data-map-zoom>
-          <div class="radar-target" data-radar-target>
-            <div class="radar-target__core"></div>
-            <div class="radar-target__ring radar-target__ring--one"></div>
-            <div class="radar-target__ring radar-target__ring--two"></div>
-          </div>
-        </div>
-        <div class="map-telemetry">
-          <div><span>Location Focus</span><strong data-telemetry-loc>Global Hubs</strong></div>
-          <div><span>Coordinates</span><strong data-telemetry-coords>0.00° N, 0.00° E</strong></div>
-          <div><span>Ecosystem Core</span><strong data-telemetry-region>Worldwide Networks</strong></div>
-          <div><span>Status</span><strong data-telemetry-status>Connected</strong></div>
-        </div>
-      </div>
+<section class="dn-hero dn-hero--ecosystem">
+  <div class="shell dn-ecosystem-hero">
+    <div class="dn-hero__copy">
+      <p class="dn-label"><span></span> DN&nbsp; // &nbsp;ECOSYSTEM · CONNECTED PATHWAYS</p>
+      <h1>One system for people to <em>learn, connect, build,</em> and <em>launch.</em></h1>
+      <p class="dn-lede">DigiNorth connects people to community, practical learning, product development, and opportunities—so talent from the North can solve local problems and compete globally.</p>
+    </div>
+    <div class="dn-network" aria-label="Community, Academy, BuildLab, Projects, and Opportunities are connected pathways with multiple entry points.">
+      <p class="dn-network__verb">Discover</p>
+      <ol>
+        <li><a href="{% url 'pages:community' %}"><b>01</b><strong>Community</strong><small>Discover & connect</small></a></li>
+        <li><a href="{% url 'pages:academy' %}"><b>02</b><strong>Academy</strong><small>Learn & practise</small></a></li>
+        <li><a href="{% url 'pages:buildlab' %}"><b>03</b><strong>BuildLab</strong><small>Build & launch</small></a></li>
+        <li><a href="{% url 'pages:projects' %}"><b>04</b><strong>Projects</strong><small>Solve real problems</small></a></li>
+        <li><a href="{% url 'pages:events' %}"><b>05</b><strong>Opportunities</strong><small>Grow & return</small></a></li>
+      </ol>
+      <div class="dn-network__loop"><span>Learn</span><span>Build</span><span>Contribute</span><span>Return</span></div>
     </div>
   </div>
 </section>
-
-
-
-<section class="system-band" aria-label="Ecosystem pathway">
-  <div class="shell system-band__grid">
-    <div class="system-band__item"><span>01 · Discover</span><strong>Find people and possibilities</strong><small>Community exposure and belonging.</small></div>
-    <div class="system-band__item"><span>02 · Learn</span><strong>Develop practical capability</strong><small>Project-based Academy pathways.</small></div>
-    <div class="system-band__item"><span>03 · Build</span><strong>Turn problems into products</strong><small>Evidence-driven BuildLab teams.</small></div>
-    <div class="system-band__item"><span>04 · Return</span><strong>Launch, mentor, and multiply</strong><small>Progress that strengthens the next cycle.</small></div>
-  </div>
-</section>
-
-{% if metrics %}<section class="metric-strip" aria-label="Verified ecosystem metrics">{% for metric in metrics %}<div class="metric"><strong>{{ metric.value }}</strong><span>{{ metric.label }}</span>{% if metric.description %}<small>{{ metric.description }}</small>{% endif %}</div>{% endfor %}</section>{% endif %}
-
-<section class="system-section">
+<section class="dn-pathways" aria-labelledby="ecosystem-pathways-title">
   <div class="shell">
-    <div class="system-heading"><div><p class="eyebrow">Participant journey</p><h2>A pathway designed for momentum—not isolated activity.</h2><p>Each stage has a clear purpose. People can enter at the level that matches their experience and move forward as their capability grows.</p></div><span class="system-heading__code">DN // PATHWAY 01</span></div>
-    <ol class="system-rail">
-      <li class="system-rail__step" data-step="01"><strong>Discover</strong><small>Understand technology and opportunity.</small></li>
-      <li class="system-rail__step" data-step="02"><strong>Learn</strong><small>Build practical foundations.</small></li>
-      <li class="system-rail__step" data-step="03"><strong>Join</strong><small>Enter the right community lane.</small></li>
-      <li class="system-rail__step" data-step="04"><strong>Collaborate</strong><small>Form useful multidisciplinary teams.</small></li>
-      <li class="system-rail__step" data-step="05"><strong>Build</strong><small>Create evidence and prototypes.</small></li>
-      <li class="system-rail__step" data-step="06"><strong>Demonstrate</strong><small>Show verified progress publicly.</small></li>
-      <li class="system-rail__step" data-step="07"><strong>Launch</strong><small>Move toward pilots and products.</small></li>
-      <li class="system-rail__step" data-step="08"><strong>Mentor</strong><small>Help the next group move faster.</small></li>
-    </ol>
-  </div>
-</section>
-
-<section class="system-section system-section--surface">
-  <div class="shell">
-    <div class="system-heading"><div><p class="eyebrow">Three connected engines</p><h2>Different functions. One regional mission.</h2></div><span class="system-heading__code">DN // CORE 03</span></div>
-    <div class="module-grid">
-      <a class="module-card" href="{% url 'pages:community' %}"><div class="module-card__top"><span class="module-card__code">01 · Community</span><i class="module-card__signal"></i></div><h3>Where people belong, discover, and collaborate.</h3><p>Builders, beginners, learners, mentors, founders, researchers, and partners meet, share knowledge, identify problems, and form teams.</p><span class="text-link">Enter Community →</span></a>
-      <a class="module-card" href="{% url 'pages:academy' %}"><div class="module-card__top"><span class="module-card__code">02 · Academy</span><i class="module-card__signal"></i></div><h3>Where practical technology capability is developed.</h3><p>Structured, project-based learning helps participants move beyond course completion into credible work and collaborative building.</p><span class="text-link">Explore Academy →</span></a>
-      <a class="module-card" href="{% url 'pages:buildlab' %}"><div class="module-card__top"><span class="module-card__code">03 · BuildLab</span><i class="module-card__signal"></i></div><h3>Where validated problems become working solutions.</h3><p>Multidisciplinary teams research users, define scope, build prototypes, test assumptions, document progress, and prepare for pilots.</p><span class="text-link">Explore BuildLab →</span></a>
+    <div class="dn-section-intro"><p class="dn-label"><span></span> Connected pathways</p><h2 id="ecosystem-pathways-title">Enter where you are. Move in more than one direction.</h2><p>Community, Academy, and BuildLab reinforce one another. People can discover, learn, build, contribute, and return as mentors or collaborators without following a mandatory funnel.</p></div>
+    <div class="dn-pathway-list">
+      <article class="dn-pathway-chapter"><div class="dn-pathway-chapter__copy"><p class="dn-label"><span></span> Community</p><h3>Discover & connect</h3><p>Find people, events, ideas, and opportunities that match your interests and goals.</p><a class="dn-text-link" href="{% url 'pages:community' %}">Explore Community <span aria-hidden="true">→</span></a></div><img src="{% static 'images/optimized/ecosystem-kaduna-map.webp' %}" width="1200" height="896" loading="lazy" alt="Northern Nigeria ecosystem map signal"></article>
+      <article class="dn-pathway-chapter"><div class="dn-pathway-chapter__copy"><p class="dn-label"><span></span> Academy</p><h3>Learn & practise</h3><p>Strengthen practical skills through guided work, consistent practice, and learning with peers.</p><a class="dn-text-link" href="{% url 'pages:academy' %}">Explore Academy <span aria-hidden="true">→</span></a></div><img src="{% static 'images/diginorth-circuit-field.webp' %}" width="1200" height="900" loading="lazy" alt="DigiNorth technical learning circuit motif"></article>
+      <article class="dn-pathway-chapter"><div class="dn-pathway-chapter__copy"><p class="dn-label"><span></span> BuildLab</p><h3>Build & launch</h3><p>Turn validated problems into working products with focused teams, evidence, testing, and public demonstration.</p><a class="dn-text-link" href="{% url 'pages:buildlab' %}">Explore BuildLab <span aria-hidden="true">→</span></a></div><img src="{% static 'images/optimized/ecosystem-map.webp' %}" width="1376" height="768" loading="lazy" alt="Connected global technology ecosystem map"></article>
     </div>
   </div>
 </section>
-
-{% if programmes %}<section class="system-section"><div class="shell"><div class="system-heading"><div><p class="eyebrow">Current programmes</p><h2>What the ecosystem is operating now.</h2><p>Application buttons appear only for published programmes whose applications are genuinely open.</p></div><span class="system-heading__code">LIVE PROGRAMMES</span></div><div class="module-grid">{% for programme in programmes %}<article class="module-card module-card--compact"><div class="module-card__top"><span class="module-card__code">{{ programme.get_programme_type_display }}</span><span class="status">{{ programme.get_status_display }}</span></div><h3>{{ programme.name }}</h3><p>{{ programme.summary }}</p>{% if programme.applications_open %}{% if programme.programme_type == 'community' %}<a class="text-link" href="{% url 'pages:community_register' %}">Applications open →</a>{% else %}<a class="text-link" href="{% url 'pages:enquiry' programme.programme_type %}">Applications open →</a>{% endif %}{% else %}<span class="text-link" aria-label="Applications are not currently open">Programme information →</span>{% endif %}</article>{% endfor %}</div></div></section>{% endif %}
-
-<section class="system-section system-section--night"><div class="shell"><div class="system-cta"><p class="eyebrow">The regional ambition</p><h2>Build a concentration of skills, research, ambitious projects, companies, mentors, investment, and opportunity.</h2><p>DigiNorth is designed to help Northern Nigeria research, design, build, and export technology—not only consume it.</p><div class="button-row"><a class="button button--light" href="{% url 'pages:community_register' %}">Join DigiNorth</a><a class="button button--secondary" href="{% url 'pages:enquiry' 'partner' %}">Partner with the ecosystem</a></div></div></div></section>
+<section class="dn-closing"><div class="shell"><h2>Find your place in the ecosystem.</h2><a class="button button--light" href="{% url 'pages:community_register' %}">Join DigiNorth</a></div></section>
 {% endblock %}

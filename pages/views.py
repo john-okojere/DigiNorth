@@ -270,7 +270,7 @@ def buildlab(request):
 
 
 def about(request):
-    return render(request, "pages/about.html", _base_context("about", digi02_url=settings.PARTNER_URL_DIGI02, nethawk_url=settings.PARTNER_URL_NETHAWK, leaders=_public_leaders()[:3]))
+    return render(request, "pages/about.html", _base_context("about", digi02_url=settings.PARTNER_URL_DIGI02, nethawk_url=settings.PARTNER_URL_NETHAWK, leaders=_public_leaders()))
 
 
 def leadership(request):
@@ -324,7 +324,19 @@ def submit_update(request):
 
 def events(request):
     queryset = _public_events().order_by("start_date", "title")
-    return render(request, "pages/events.html", _base_context("events", event_items=queryset))
+    today = timezone.localdate()
+    upcoming_events = queryset.filter(Q(start_date__gte=today) | Q(start_date__isnull=True))
+    past_events = queryset.filter(start_date__lt=today).order_by("-start_date", "title")
+    return render(
+        request,
+        "pages/events.html",
+        _base_context(
+            "events",
+            event_items=queryset,
+            upcoming_events=upcoming_events,
+            past_events=past_events,
+        ),
+    )
 
 
 def event_detail(request, slug):
@@ -1066,6 +1078,8 @@ def dashboard_command_overview(request):
         total_ideas=total_ideas,
         pending_reviews=pending_reviews,
         shortlisted_teams=shortlisted_teams,
+        finalists_count=finalists_count,
+        winners_count=winners_count,
         active_judges=active_judges,
         pipeline=pipeline,
         categories=categories,
@@ -1079,14 +1093,20 @@ def dashboard_command_overview(request):
 def dashboard_command_community(request):
     q = request.GET.get("q", "").strip()
     status_filter = request.GET.get("status", "").strip()
+    tech_track = request.GET.get("tech_track", "").strip()
 
-    members_qs = CommunityRegistration.objects.all()
+    members_qs = CommunityRegistration.objects.all().order_by("-created_at")
     if q:
         members_qs = members_qs.filter(
             Q(full_name__icontains=q) | Q(email__icontains=q) | Q(tech_areas__icontains=q) | Q(location__icontains=q)
         )
+    if tech_track:
+        members_qs = members_qs.filter(tech_areas__icontains=tech_track)
 
-    submissions_by_email = {s.email.lower(): s for s in HackathonIdeaSubmission.objects.all()}
+    submissions_by_email = {
+        submission.email.lower(): submission
+        for submission in HackathonIdeaSubmission.objects.order_by("-created_at")
+    }
 
     members = list(members_qs)
     for m in members:
@@ -1106,7 +1126,7 @@ def dashboard_command_community(request):
         selected_member = members[0]
 
     total_members = CommunityRegistration.objects.count()
-    hackathon_submitted_count = len(submissions_by_email)
+    hackathon_submitted_count = HackathonIdeaSubmission.objects.count()
     new_this_week = CommunityRegistration.objects.filter(created_at__gte=timezone.now() - timedelta(days=7)).count()
 
     from django.core.paginator import Paginator
@@ -1122,7 +1142,7 @@ def dashboard_command_community(request):
         total_members=total_members,
         hackathon_submitted_count=hackathon_submitted_count,
         new_this_week=new_this_week,
-        filters={"q": q, "status": status_filter},
+        filters={"q": q, "status": status_filter, "tech_track": tech_track},
     )
     return render(request, "dashboard/command_community.html", context)
 

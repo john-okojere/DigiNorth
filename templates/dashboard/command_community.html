@@ -19,7 +19,7 @@
             </div>
         </div>
         <div class="stat-value">{{ total_members }}</div>
-        <div class="stat-trend" style="color:var(--success); font-weight:600;">&uarr; 126 this week</div>
+        <div class="stat-trend"><span class="live-indicator-dot"></span> Live database total</div>
     </div>
     
     <div class="stat-card">
@@ -30,7 +30,7 @@
             </div>
         </div>
         <div class="stat-value">{{ hackathon_submitted_count }}</div>
-        <div class="stat-trend" style="color:var(--success); font-weight:600;">&uarr; 38 this week</div>
+        <div class="stat-trend"><span class="live-indicator-dot"></span> Linked submissions</div>
     </div>
     
     <div class="stat-card">
@@ -41,7 +41,7 @@
             </div>
         </div>
         <div class="stat-value">{{ new_this_week }}</div>
-        <div class="stat-trend" style="color:var(--success); font-weight:600;">&uarr; 12% vs last week</div>
+        <div class="stat-trend">{{ new_this_week }} registration{{ new_this_week|pluralize }} in the last 7 days</div>
     </div>
 </div>
 
@@ -114,7 +114,7 @@
             </thead>
             <tbody>
                 {% for item in items %}
-                <tr style="cursor:pointer;" onclick="openDrawer('{{ item.id }}', '{{ item.full_name|escapejs }}', '{{ item.email|escapejs }}', '{{ item.location|escapejs }}', '{{ item.created_at|date:'Aug d, Y' }}', '{{ item.tech_areas|escapejs }}', '{% if item.hackathon_sub %}{{ item.hackathon_sub.get_status_display|escapejs }}{% else %}No Submission{% endif %}', '{% if item.hackathon_sub %}{{ item.hackathon_sub.id }}{% endif %}', '{{ item.goals|escapejs }}', 'DN-COMM-{% if item.id < 1000 %}000{% endif %}{{ item.id }}')">
+                <tr style="cursor:pointer;" onclick="openDrawer('{{ item.id }}', '{{ item.full_name|escapejs }}', '{{ item.email|escapejs }}', '{{ item.location|escapejs }}', '{{ item.created_at|date:'M d, Y' }}', '{{ item.tech_areas|escapejs }}', '{% if item.hackathon_sub %}{{ item.hackathon_sub.get_status_display|escapejs }}{% else %}No Submission{% endif %}', '{% if item.hackathon_sub %}{{ item.hackathon_sub.id }}{% endif %}', '{{ item.goals|escapejs }}', 'DN-COMM-{% if item.id < 1000 %}000{% endif %}{{ item.id }}')">
                     <td><input type="checkbox" class="community-select" name="selected_ids" value="{{ item.pk }}" form="community-email-selection" onclick="event.stopPropagation()" aria-label="Select {{ item.full_name }}"></td>
                     <td>
                         <div style="display:flex; align-items:center; gap:12px;">
@@ -123,10 +123,10 @@
                         </div>
                     </td>
                     <td><span style="font-family:var(--font-mono); font-size:12px; color:var(--text-body);">{{ item.email }}</span></td>
-                    <td>{{ item.location|default:"Lagos, Nigeria" }}</td>
+                    <td>{{ item.location|default:"—" }}</td>
                     <td>
                         {% if item.tech_areas %}
-                            <span class="badge badge-purple">{{ item.tech_areas|truncatechars:22 }}</span>
+                            <span class="badge badge-purple command-chip" title="{{ item.tech_areas }}">{{ item.tech_areas }}</span>
                         {% else %}
                             <span class="badge badge-gray">General</span>
                         {% endif %}
@@ -150,10 +150,10 @@
                             <span class="badge badge-gray">No Submission</span>
                         {% endif %}
                     </td>
-                    <td style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">{{ item.created_at|date:"Aug d, Y" }}</td>
+                    <td style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">{{ item.created_at|date:"M d, Y" }}</td>
                     <td style="text-align:right;">
                         <div style="display:flex; justify-content:flex-end; gap:6px;">
-                            <button type="button" class="icon-btn" aria-label="View details for {{ item.full_name }}" onclick="event.stopPropagation(); openDrawer('{{ item.id }}', '{{ item.full_name|escapejs }}', '{{ item.email|escapejs }}', '{{ item.location|escapejs }}', '{{ item.created_at|date:'Aug d, Y' }}', '{{ item.tech_areas|escapejs }}', '{% if item.hackathon_sub %}{{ item.hackathon_sub.get_status_display|escapejs }}{% else %}No Submission{% endif %}', '{% if item.hackathon_sub %}{{ item.hackathon_sub.id }}{% endif %}', '{{ item.goals|escapejs }}', 'DN-COMM-{% if item.id < 1000 %}000{% endif %}{{ item.id }}')">
+                            <button type="button" class="icon-btn" aria-label="View details for {{ item.full_name }}" onclick="event.stopPropagation(); openDrawer('{{ item.id }}', '{{ item.full_name|escapejs }}', '{{ item.email|escapejs }}', '{{ item.location|escapejs }}', '{{ item.created_at|date:'M d, Y' }}', '{{ item.tech_areas|escapejs }}', '{% if item.hackathon_sub %}{{ item.hackathon_sub.get_status_display|escapejs }}{% else %}No Submission{% endif %}', '{% if item.hackathon_sub %}{{ item.hackathon_sub.id }}{% endif %}', '{{ item.goals|escapejs }}', 'DN-COMM-{% if item.id < 1000 %}000{% endif %}{{ item.id }}')">
                                 <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </button>
                             <button type="button" class="icon-btn" aria-label="More actions">
@@ -176,16 +176,9 @@
         </table>
     </div>
 
-    <div style="padding:14px 20px; font-size:12px; color:var(--text-muted); border-top:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono);">
-        <span>Showing {{ items.start_index|default:1 }} to {{ items.end_index|default:items|length }} of {{ items.paginator.count|default:items|length }} members</span>
-        <div style="display:flex; gap:4px;">
-            <button class="btn-cmd btn-cmd-secondary" style="padding:4px 8px; font-size:11px;" disabled>&lt;</button>
-            <button class="btn-cmd btn-cmd-primary" style="padding:4px 8px; font-size:11px;">1</button>
-            <button class="btn-cmd btn-cmd-secondary" style="padding:4px 8px; font-size:11px;">2</button>
-            <button class="btn-cmd btn-cmd-secondary" style="padding:4px 8px; font-size:11px;">3</button>
-            <span style="padding:4px 8px;">...</span>
-            <button class="btn-cmd btn-cmd-secondary" style="padding:4px 8px; font-size:11px;">&gt;</button>
-        </div>
+    <div class="command-pagination">
+        <span>{% if items.paginator.count %}Showing {{ items.start_index }}–{{ items.end_index }} of {{ items.paginator.count }} members{% else %}0 members{% endif %}</span>
+        {% if items.paginator.num_pages > 1 %}<nav aria-label="Community member pages">{% if items.has_previous %}<a class="btn-cmd btn-cmd-secondary" href="?page={{ items.previous_page_number }}&q={{ filters.q|urlencode }}&tech_track={{ filters.tech_track|urlencode }}&status={{ filters.status|urlencode }}">Previous</a>{% endif %}{% for page in items.paginator.page_range %}<a class="btn-cmd {% if page == items.number %}btn-cmd-primary{% else %}btn-cmd-secondary{% endif %}" href="?page={{ page }}&q={{ filters.q|urlencode }}&tech_track={{ filters.tech_track|urlencode }}&status={{ filters.status|urlencode }}">{{ page }}</a>{% endfor %}{% if items.has_next %}<a class="btn-cmd btn-cmd-secondary" href="?page={{ items.next_page_number }}&q={{ filters.q|urlencode }}&tech_track={{ filters.tech_track|urlencode }}&status={{ filters.status|urlencode }}">Next</a>{% endif %}</nav>{% endif %}
     </div>
 </div>
 
@@ -286,10 +279,10 @@ function openDrawer(id, name, email, location, date, tech, hStatus, subId, goals
     document.getElementById('dr-name').textContent = name;
     document.getElementById('dr-avatar').textContent = name.charAt(0).toUpperCase() + (name.split(' ')[1] ? name.split(' ')[1].charAt(0).toUpperCase() : '');
     document.getElementById('dr-email').textContent = email;
-    document.getElementById('dr-location').textContent = location || 'Lagos, Nigeria';
+    document.getElementById('dr-location').textContent = location || '—';
     document.getElementById('dr-date').textContent = 'Registered ' + date;
-    document.getElementById('dr-tech').textContent = tech || 'Climate / Sustainability';
-    document.getElementById('dr-goals').textContent = goals || 'Build scalable climate solutions that drive real impact in communities through data and innovation.';
+    document.getElementById('dr-tech').textContent = tech || 'Not specified';
+    document.getElementById('dr-goals').textContent = goals || 'No goals provided.';
     document.getElementById('dr-hackathon-status').textContent = hStatus;
     document.getElementById('dr-member-id').textContent = memberId || ('DN-COMM-' + id.padStart(7, '0'));
     

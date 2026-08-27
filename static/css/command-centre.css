@@ -688,6 +688,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .pipeline-scroll {
     overflow-x: auto;
+    max-width: 100%;
     padding-bottom: 4px;
 }
 
@@ -1024,6 +1025,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     .header-middle-event { display: none; }
 }
 
+/* Page-specific controls inherit the active command-centre theme. */
+.filters-bar, .search-input-wrapper input, .filter-select { background-color: var(--bg-card) !important; color: var(--text-dark) !important; }
+.filters-bar { border-color: var(--border-color) !important; border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important; }
+.filter-select { border-color: var(--border-color) !important; }
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1242,3 +1248,57 @@ select option {
     padding: 8px;
 }
 
+/* Shared command-centre layout refinements */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+.cmd-body > *, .dashboard-two-col > *, .split-view > *, .composer-layout > *, .audit-grid > * { min-width: 0; }
+.cmd-body { max-width: 1440px; }
+.cmd-card-header { gap: var(--space-3); flex-wrap: wrap; }
+.table-shell, .cmd-card > div[style*="overflow-x:auto"], .pane-list { max-width: 100%; }
+.cmd-table { min-width: 680px; }
+.cmd-table th:first-child, .cmd-table td:first-child { white-space: nowrap; }
+.cmd-table td { overflow-wrap: anywhere; }
+.command-chip { max-width: 220px; white-space: normal; line-height: 1.35; text-align: left; }
+.command-pagination { padding: 14px 20px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font: 11px var(--font-mono); color: var(--text-muted); }
+.command-pagination nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.command-pagination .btn-cmd { padding: 5px 9px; font-size: 11px; }
+.btn-cmd:disabled, .icon-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.form-input, .input-field, .composer-fields input, .composer-fields select, .composer-fields textarea { width: 100%; min-width: 0; }
+.command-form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.command-form-actions { display: flex; justify-content: flex-end; padding-top: 16px; border-top: 1px solid var(--border-color); }
+.usage-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.usage-card { padding: 14px; }
+.usage-period { margin-bottom: 8px; }
+.usage-values { gap: 6px 10px; }
+.provider-card { margin-bottom: 12px; }
+.audit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+
+@media (max-width: 1240px) {
+    .cmd-body { padding: 24px; }
+    .hackathon-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .split-view { flex-direction: column; }
+    .pane-list, .pane-detail { width: 100% !important; }
+    .pane-detail { max-height: none; }
+}
+@media (max-width: 920px) {
+    .header-actions { gap: 8px; }
+    .dn-theme-control, .user-info, .profile-chevron { display: none; }
+    .cmd-body { padding: 20px; }
+    .cmd-table { min-width: 620px; }
+    .command-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    .cmd-header { height: 58px; gap: 10px; padding: 0 14px; }
+    .header-search { min-width: 0; }
+    .header-search kbd { display: none; }
+    .header-search input { padding-right: 12px; }
+    .cmd-body { padding: 16px 14px 32px; }
+    .page-subtitle { font-size: 13px; }
+    .stat-card { padding: 16px; }
+    .hackathon-stats { grid-template-columns: 1fr !important; }
+    .composer-fields, .command-form-grid, .audit-grid { grid-template-columns: 1fr; }
+    .usage-grid { grid-template-columns: 1fr; }
+    .provider-card { align-items: flex-start; gap: 10px; flex-direction: column; }
+    .slide-over { width: min(100%, 460px) !important; }
+    .command-pagination { align-items: flex-start; }
+}

@@ -1,65 +1,11 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load static %}
 {% block title %}Projects — DigiNorth{% endblock %}
 {% block content %}
-<section class="hero--projects-showcase">
-  <div class="shell">
-    <div class="projects-hero-grid">
-      <div class="projects-hero-copy">
-        <p class="system-hero__kicker">DigiNorth projects · Public Build Record</p>
-        <h1>Technology being <em>built in public.</em></h1>
-        <p class="lede">Explore validated software, open-source tools, and products designed, prototyped, and deployed by multidisciplinary teams in Northern Nigeria.</p>
-        <div class="system-hero__actions">
-          <a class="button button--light" href="#project-catalogue">Explore Project Catalogue</a>
-          <a class="button button--secondary" href="{% url 'pages:enquiry' 'buildlab' %}">Submit a Project into BuildLab</a>
-        </div>
-      </div>
-      
-      <div class="projects-hero-telemetry">
-        <div class="telemetry-card">
-          <div class="telemetry-card__header">
-            <span>LIVE SYSTEM TELEMETRY</span>
-            <i class="status-dot status-dot--green"></i>
-          </div>
-          <div class="telemetry-stats">
-            <div class="stat-box">
-              <strong>{{ page_obj.paginator.count|default:"12" }}</strong>
-              <span>Published Builds</span>
-            </div>
-            <div class="stat-box">
-              <strong>4</strong>
-              <span>Active Stages</span>
-            </div>
-            <div class="stat-box">
-              <strong>Open</strong>
-              <span>Contributor Roles</span>
-            </div>
-          </div>
-          <div class="telemetry-footer">
-            <span>> All projects validated against real user problems</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="system-band" aria-label="Project catalogue principles"><div class="shell system-band__grid"><div class="system-band__item"><span>Problem</span><strong>Why the project exists</strong><small>Public projects begin with a clear challenge.</small></div><div class="system-band__item"><span>Stage</span><strong>Where the work stands</strong><small>Discovery through deployment and scaling.</small></div><div class="system-band__item"><span>Evidence</span><strong>What has been completed</strong><small>Progress is reviewed before it is published.</small></div><div class="system-band__item"><span>Contribution</span><strong>Where help is useful</strong><small>Open roles appear only when teams request them.</small></div></div></section>
-
-<section class="system-section" id="project-catalogue">
-  <div class="shell">
-    <div class="catalogue-head"><div><p class="eyebrow">Project catalogue</p><h2>Search the ecosystem's approved work.</h2><p>Use filters to find projects by stage, category, technology, or contribution status.</p></div><div class="catalogue-count"><strong>{{ page_obj.paginator.count }}</strong><span>published project{{ page_obj.paginator.count|pluralize }}</span></div></div>
-    <form class="filter-console" method="get" aria-label="Filter projects">
-      <input name="q" value="{{ filters.q }}" placeholder="Search projects or technologies" aria-label="Search projects">
-      <select name="stage" aria-label="Project stage"><option value="">All stages</option>{% for value,label in stages %}<option value="{{ value }}" {% if filters.stage == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
-      <select name="category" aria-label="Project category"><option value="">All categories</option>{% for item in categories %}<option value="{{ item }}" {% if filters.category == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select>
-      <select name="contribution" aria-label="Contribution status"><option value="">Any contribution status</option><option value="open" {% if filters.contribution == 'open' %}selected{% endif %}>Contributors welcome</option></select>
-      <button class="button button--small" type="submit">Apply filters</button>
-    </form>
-    <div class="grid grid--3">{% for project in page_obj %}{% include "partials/project_card.html" %}{% empty %}<div class="empty-state"><h2>No projects match these filters.</h2><p>Try a broader search or return when more approved work is published.</p></div>{% endfor %}</div>
-    {% include "partials/pagination.html" %}
-  </div>
-</section>
-
-<section class="system-section system-section--night"><div class="shell"><div class="system-cta"><p class="eyebrow">Have the right skill for a team?</p><h2>Contribute to work that has a real user, a clear problem, and a visible next step.</h2><p>Beginners can also contribute through research, user interviews, testing, documentation, design support, data collection, and community engagement.</p><div class="button-row"><a class="button button--light" href="{% url 'pages:community_register' %}">Join DigiNorth</a><a class="button button--secondary" href="{% url 'pages:buildlab' %}">Understand BuildLab</a></div></div></div></section>
+<section class="dn-projects-hero"><div class="dn-projects-hero__copy"><p class="dn-label"><span></span> DN&nbsp; // &nbsp;PROJECTS&nbsp; // &nbsp;PUBLIC</p><h1>Technology being <em>built in public.</em></h1><p class="dn-lede">Public projects have a clear problem, reviewed progress, and open contribution—only where approved.</p><ol aria-label="Project progression"><li><b>01</b><span>Discovery</span></li><li><b>02</b><span>Prototype</span></li><li><b>03</b><span>Deployed</span></li></ol></div><img src="{% static 'images/optimized/projects-hackathon.webp' %}" width="709" height="948" fetchpriority="high" alt="DigiNorth hackathon materials for public project work"></section>
+<section class="dn-catalogue" id="project-catalogue"><div class="shell"><p class="dn-label"><span></span> Projects catalogue</p>
+  {% if page_obj.paginator.count %}
+    <form class="dn-filter" method="get" aria-label="Filter projects"><label><span>Search</span><input name="q" value="{{ filters.q }}" placeholder="Search approved projects"></label><label><span>Stage</span><select name="stage"><option value="">All stages</option>{% for value,label in stages %}<option value="{{ value }}" {% if filters.stage == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label><label><span>Category</span><select name="category"><option value="">All categories</option>{% for item in categories %}<option value="{{ item }}" {% if filters.category == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label><button class="button" type="submit">Apply filters</button></form>
+    <div class="dn-record-grid">{% for project in page_obj %}{% include "partials/project_card.html" %}{% empty %}<div class="dn-empty dn-empty--light"><h2>No approved projects match these filters.</h2><p>Try a broader search.</p></div>{% endfor %}</div>{% include "partials/pagination.html" %}
+  {% else %}<div class="dn-empty dn-empty--project"><div class="dn-empty__mark" aria-hidden="true"><span></span><b>DN</b></div><p class="dn-label"><span></span> Publication control</p><h2>No approved project records yet.</h2><p>Published records will appear here after review and approval. Meanwhile, the BuildLab pathway explains how work becomes public.</p><div class="dn-actions"><a class="button button--light" href="{% url 'pages:buildlab' %}">Explore BuildLab</a><a class="button button--secondary" href="{% url 'pages:community_register' %}">Join DigiNorth</a></div></div>{% endif %}
+</div></section>
 {% endblock %}

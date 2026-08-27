@@ -93,6 +93,20 @@ body {
     scrollbar-color: var(--dn-border-strong) var(--dn-bg-page);
 }
 
+.dn-skip-link {
+    position: fixed;
+    z-index: 1000;
+    top: 1rem;
+    left: 1rem;
+    padding: .7rem 1rem;
+    border-radius: 6px;
+    background: var(--dn-surface-primary);
+    color: var(--dn-text-primary);
+    transform: translateY(-200%);
+}
+
+.dn-skip-link:focus { transform: none; }
+
 ::selection {
     background: var(--dn-primary-soft);
     color: var(--dn-text-primary);
