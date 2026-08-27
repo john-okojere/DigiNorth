@@ -17,10 +17,39 @@ class HubHomeTests(TestCase):
             last_name="Yusuf",
         )
 
-    def test_home_requires_authentication(self):
+    def test_home_requires_member_authentication(self):
         response = self.client.get(reverse("hub:home"))
         self.assertEqual(response.status_code, 302)
-        self.assertIn("login", response.url)
+        self.assertTrue(response.url.startswith(reverse("hub:login")))
+        self.assertIn("next=", response.url)
+
+    def test_member_login_page_is_not_staff_login(self):
+        response = self.client.get(reverse("hub:login"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Sign in to DigiNorth Hub")
+        self.assertContains(response, "Email or username")
+        self.assertNotContains(response, "Staff sign in")
+        self.assertNotContains(response, "Ecosystem Command")
+
+    def test_member_can_login_with_email(self):
+        response = self.client.post(
+            reverse("hub:login"),
+            {
+                "identifier": "member@example.com",
+                "password": "safe-test-password-123",
+            },
+        )
+        self.assertRedirects(response, reverse("hub:home"))
+
+    def test_member_can_login_with_username(self):
+        response = self.client.post(
+            reverse("hub:login"),
+            {
+                "identifier": "member",
+                "password": "safe-test-password-123",
+            },
+        )
+        self.assertRedirects(response, reverse("hub:home"))
 
     def test_authenticated_member_can_open_home_without_optional_data(self):
         self.client.force_login(self.user)
@@ -35,9 +64,10 @@ class HubHomeTests(TestCase):
         self.assertEqual(response.status_code, 405)
         self.assertEqual(DailyClockIn.objects.count(), 0)
 
-    def test_clock_in_requires_authentication(self):
+    def test_clock_in_requires_member_authentication(self):
         response = self.client.post(reverse("hub:clock_in"))
         self.assertEqual(response.status_code, 302)
+        self.assertTrue(response.url.startswith(reverse("hub:login")))
         self.assertEqual(DailyClockIn.objects.count(), 0)
 
     def test_clock_in_creates_one_record_per_day(self):
