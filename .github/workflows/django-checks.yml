@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - agent/diginorth-blue-digital-core
+      - feature/member-hub
 
 permissions:
   contents: read
@@ -32,7 +33,7 @@ jobs:
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
 
       - name: Check frontend JavaScript syntax
-        run: node --check static/js/site.js && node --check static/js/motion.js && node --check static/js/digital-core.js && node --check static/js/system-pages.js
+        run: node --check static/js/site.js && node --check static/js/motion.js && node --check static/js/digital-core.js && node --check static/js/system-pages.js && node --check static/js/member-hub.js
 
       - name: Run Django system checks
         run: python manage.py check
