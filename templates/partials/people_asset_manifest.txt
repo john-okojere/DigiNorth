@@ -1,0 +1,8 @@
+DigiNorth supplied portrait assets
+team-01.webp
+team-02.webp
+team-03.webp
+team-04.webp
+team-05.webp
+team-06.webp
+team-07.webp
