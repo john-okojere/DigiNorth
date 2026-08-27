@@ -1,16 +1,18 @@
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
-from django.contrib.auth import logout
+from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from pages.models import Event, ProjectUpdate
 
+from .forms import HubLoginForm
 from .models import DailyClockIn
 
 
@@ -39,7 +41,35 @@ def _greeting_for(hour):
     return "Good evening"
 
 
-@login_required
+def hub_login(request):
+    """Dedicated Member Hub login; staff/admin login remains separate."""
+    if request.user.is_authenticated:
+        return redirect("hub:home")
+
+    next_url = request.POST.get("next") or request.GET.get("next") or ""
+    form = HubLoginForm(request=request, data=request.POST or None)
+
+    if request.method == "POST" and form.is_valid():
+        login(request, form.get_user())
+        if next_url and url_has_allowed_host_and_scheme(
+            next_url,
+            allowed_hosts={request.get_host()},
+            require_https=request.is_secure(),
+        ):
+            return redirect(next_url)
+        return redirect("hub:home")
+
+    return render(
+        request,
+        "hub/login.html",
+        {
+            "form": form,
+            "next": next_url,
+        },
+    )
+
+
+@login_required(login_url="hub:login")
 def home(request):
     local_now = _hub_local_now()
     now = timezone.now()
@@ -98,7 +128,7 @@ def home(request):
     )
 
 
-@login_required
+@login_required(login_url="hub:login")
 @require_POST
 def clock_in(request):
     local_now = _hub_local_now()
@@ -132,8 +162,8 @@ def clock_in(request):
     return redirect("hub:home")
 
 
-@login_required
+@login_required(login_url="hub:login")
 @require_POST
 def hub_logout(request):
     logout(request)
-    return redirect("pages:home")
+    return redirect("hub:login")
