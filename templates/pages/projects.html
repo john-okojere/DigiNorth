@@ -11,7 +11,21 @@
   <form class="dn-filter" method="get" aria-label="Filter projects"><label><span>Search</span><input name="q" value="{{ filters.q }}" placeholder="Search approved projects"></label><label><span>Stage</span><select name="stage"><option value="">All stages</option>{% for value,label in stages %}<option value="{{ value }}" {% if filters.stage == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label><label><span>Category</span><select name="category"><option value="">All categories</option>{% for item in categories %}<option value="{{ item }}" {% if filters.category == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label><button class="button" type="submit">Apply filters</button></form>
   <div class="dn-record-grid">{% for project in page_obj %}{% include "partials/project_card.html" %}{% empty %}<div class="dn-empty"><h2>No approved projects match these filters.</h2><p>Try a broader search.</p></div>{% endfor %}</div>{% include "partials/pagination.html" %}
 {% else %}
-  <div class="ref-projects-empty"><div class="ref-projects-empty__icon">◇</div><h2>No approved project records yet.</h2><p>Published records will appear here after review and approval. Meanwhile, explore how work moves from evidence to public demonstration.</p><div class="dn-actions"><a class="button button--light" href="{% url 'pages:buildlab' %}">Explore BuildLab</a><a class="button button--secondary" href="{% url 'pages:community_register' %}">Join DigiNorth</a></div><div class="ref-project-fields"><span>Problem</span><span>Stage</span><span>Evidence</span><span>Contribution</span></div></div>
+  <div class="projects-zero">
+    <div class="projects-zero__intro"><div><span class="projects-zero__icon">◇</span><p class="ref-label">Public catalogue status</p><h2>No approved project records yet.</h2></div><div><p>Published records will appear here after review and approval. Until then, this page explains exactly what a DigiNorth public project record is designed to expose—without inventing placeholder projects.</p><div class="dn-actions"><a class="button button--light" href="{% url 'pages:buildlab' %}">Explore BuildLab</a><a class="button button--secondary" href="{% url 'pages:community_register' %}">Join DigiNorth</a></div></div></div>
+
+    <div class="projects-zero__anatomy">
+      <article><span>01 · Problem</span><h3>What is being solved?</h3><p>The public record can carry the problem statement, why it matters, target users, and the context behind the work.</p></article>
+      <article><span>02 · Build state</span><h3>Where is the work now?</h3><p>Stage, progress, technologies, programme context, and milestones show the current state instead of presenting unfinished work as complete.</p></article>
+      <article><span>03 · Evidence</span><h3>What supports the claim?</h3><p>Published milestones and project updates can show work completed, learning, blockers, and the next step as the record develops.</p></article>
+      <article><span>04 · Contribution</span><h3>Can someone help?</h3><p>A record can state whether contribution is open and describe the specific support needed instead of using a generic “join us” message.</p></article>
+    </div>
+
+    <div class="projects-zero__gate">
+      <div><p class="ref-label">Publication gate</p><h3>A project becomes useful when another person can inspect it.</h3><p>The catalogue is intentionally record-led. The website already supports fields for problem definition, proposed solution, why it matters, target users, stage, progress, technologies, milestones, contribution details, repository/demo links, and published updates.</p></div>
+      <ol><li><b>01</b><span><strong>Define</strong> the problem and context.</span></li><li><b>02</b><span><strong>State</strong> the current stage and progress.</span></li><li><b>03</b><span><strong>Attach</strong> milestones or reviewed updates as evidence.</span></li><li><b>04</b><span><strong>Expose</strong> contribution status only when it is real.</span></li></ol>
+    </div>
+  </div>
 {% endif %}
 </div></section>
 </div>
