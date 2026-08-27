@@ -11,6 +11,36 @@
   <div class="ref-academy-principle__media"><img class="ref-img" src="https://images.pexels.com/photos/19805876/pexels-photo-19805876/free-photo-of-man-working-on-computer-in-an-office.jpeg?auto=compress&dpr=1&h=1200&w=1800" alt="African software developer practising code on multiple screens" loading="lazy" style="object-position:center 48%"></div>
   <div><h2>The goal is capability—<em>not attendance or certificates alone.</em></h2><p>We focus on what you can do and the value you create with others. Learning is social, practice is public, and solutions are built together.</p><div class="ref-academy-actions"><a href="{% url 'pages:enquiry' 'academy' %}"><span>Academy applications</span><strong>Join the Academy →</strong></a><a href="{% url 'pages:community' %}"><span>Bridge to Community</span><strong>Connect and collaborate →</strong></a></div></div>
 </section>
-{% if programmes %}<section class="dn-records"><div class="shell"><div class="dn-section-intro"><p class="dn-label"><span></span> Published programmes</p><h2>Current Academy information.</h2></div><div class="dn-record-grid">{% for programme in programmes %}<article class="dn-record"><p class="dn-label">{{ programme.get_status_display }}</p><h3>{{ programme.name }}</h3><p>{{ programme.summary }}</p><dl>{% if programme.duration %}<div><dt>Duration</dt><dd>{{ programme.duration }}</dd></div>{% endif %}{% if programme.level %}<div><dt>Level</dt><dd>{{ programme.level }}</dd></div>{% endif %}{% if programme.format %}<div><dt>Format</dt><dd>{{ programme.format }}</dd></div>{% endif %}</dl>{% if programme.applications_open %}<a class="dn-text-link" href="{% url 'pages:enquiry' 'academy' %}">Apply <span aria-hidden="true">→</span></a>{% endif %}</article>{% endfor %}</div></div></section>{% endif %}
+{% if programmes %}
+<section class="academy-live">
+  <div class="ref-shell">
+    <div class="academy-live__head"><div><p class="ref-label">Published Academy records</p><h2>Current Academy information.</h2></div><p>Everything in this section comes from the live DigiNorth programme records. When programme details change, this section changes with them.</p></div>
+    <div class="academy-live__layout">
+      <div class="academy-live__programmes">
+        {% for programme in programmes %}
+        <article class="academy-programme-card">
+          <div class="academy-programme-card__top"><div><p class="academy-programme-card__status">{{ programme.get_status_display }}</p><h3>{{ programme.name }}</h3></div>{% if programme.applications_open %}<a class="button button--small" href="{% url 'pages:enquiry' 'academy' %}">Enquire / apply</a>{% endif %}</div>
+          <p class="academy-programme-card__summary">{{ programme.summary }}</p>
+          <dl class="academy-programme-card__facts">{% if programme.duration %}<div><dt>Duration</dt><dd>{{ programme.duration }}</dd></div>{% endif %}{% if programme.level %}<div><dt>Level</dt><dd>{{ programme.level }}</dd></div>{% endif %}{% if programme.format %}<div><dt>Format</dt><dd>{{ programme.format }}</dd></div>{% endif %}</dl>
+          {% if programme.methodology %}<div class="academy-programme-card__method"><span>Learning approach</span><p>{{ programme.methodology }}</p></div>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+      <aside class="academy-live__side">
+        <div class="academy-live__media"><img src="https://images.pexels.com/photos/33920044/pexels-photo-33920044.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="African students learning coding in an IT workshop" loading="lazy"></div>
+        <div class="academy-live__panel">
+          <p class="ref-label">Connected public work</p>
+          {% if projects %}
+            <div class="academy-linked-projects">{% for project in projects %}<a href="{% url 'pages:project_detail' project.slug %}"><span>{{ project.stage }}</span><strong>{{ project.title }}</strong><small>{{ project.summary|truncatewords:16 }}</small></a>{% endfor %}</div>
+          {% else %}
+            <h3>No approved Academy project records yet.</h3><p>When reviewed public work is linked to the Academy, it will appear here automatically.</p><a class="dn-text-link" href="{% url 'pages:projects' %}">Explore public projects <span>→</span></a>
+          {% endif %}
+        </div>
+        <div class="academy-live__panel academy-live__panel--route"><p class="ref-label">Need a route in?</p><p>Ask about an Academy programme when you are ready for structured learning, or enter through Community first if you want to meet people and explore the ecosystem.</p><div><a href="{% url 'pages:enquiry' 'academy' %}">Academy enquiry →</a><a href="{% url 'pages:community' %}">Explore Community →</a></div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endif %}
 </div>
 {% endblock %}
