@@ -85,6 +85,7 @@ INSTALLED_APPS = [
     'storages',
     'accounts',
     'pages',
+    'hub',
 ]
 
 MIDDLEWARE = [
@@ -178,6 +179,10 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 
 USE_TZ = True
+
+# The Hub uses an explicit local day for one-time daily clock-ins without
+# changing the wider project's existing UTC timezone behaviour.
+HUB_TIME_ZONE = os.getenv('HUB_TIME_ZONE', 'Africa/Lagos')
 
 
 # Static files (CSS, JavaScript, Images)
