@@ -1,7 +1,7 @@
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
-from django.contrib.auth import login, logout
+from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
 from django.http import JsonResponse
@@ -10,7 +10,7 @@ from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from pages.models import Event, ProjectUpdate
+from pages.models import Event, Programme, ProjectUpdate
 
 from .forms import HubLoginForm
 from .models import DailyClockIn
@@ -109,6 +109,22 @@ def home(request):
         .order_by("-published_at", "-created_at")[:8]
     )
 
+    active_space = current_update.programme if current_update and current_update.programme else (
+        Programme.objects.filter(
+            is_published=True,
+            status__in=("active", "open"),
+        )
+        .order_by("programme_type", "name")
+        .first()
+    )
+
+    User = get_user_model()
+    suggested_people = list(
+        User.objects.filter(is_active=True)
+        .exclude(pk=request.user.pk)
+        .order_by("-last_login", "first_name", "username")[:3]
+    )
+
     return render(
         request,
         "hub/home.html",
@@ -123,6 +139,8 @@ def home(request):
             "current_update": current_update,
             "current_project": current_project,
             "next_event": next_event,
+            "active_space": active_space,
+            "suggested_people": suggested_people,
             "feed_updates": feed_updates,
         },
     )
