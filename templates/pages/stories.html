@@ -1,7 +1,25 @@
 {% extends "base.html" %}{% load static %}
 {% block title %}Stories — DigiNorth{% endblock %}
 {% block content %}
-<section class="dn-stories-hero"><div class="dn-stories-hero__copy"><p class="dn-label"><span></span> Stories</p><h1>Ideas, people, research, and <em>documented progress.</em></h1><p class="dn-lede">Field notes and signals from across the DigiNorth ecosystem.</p></div><img src="{% static 'images/optimized/stories-podium.webp' %}" width="1200" height="760" fetchpriority="high" alt="DigiNorth editorial presentation and field-note signal"></section>
+<section class="dn-stories-hero">
+  <div class="dn-stories-hero__copy">
+    <p class="dn-label"><span></span> Stories</p>
+    <h1>Ideas, people, research, and <em>documented progress.</em></h1>
+    <p class="dn-lede">Field notes and signals from across the DigiNorth ecosystem.</p>
+  </div>
+  <div class="dn-stories-hero__visual" aria-hidden="true">
+    <article class="dn-story-document">
+      <div class="dn-story-document__top"><span>Field note / editorial record</span><strong>DN—SIGNAL</strong></div>
+      <div class="dn-story-document__body"><span>Document what matters</span><h2>Observe. Record. Share.</h2><p>Stories should preserve useful context around people, ideas, research, experiments, and the work happening across the ecosystem.</p></div>
+      <div class="dn-story-document__meta"><div><span>Source</span><strong>People + work</strong></div><div><span>Format</span><strong>Field note</strong></div><div><span>Purpose</span><strong>Shared learning</strong></div></div>
+    </article>
+    <div class="dn-story-signal">
+      <article><b>01</b><span><strong>Observe</strong><small>Notice the people, problem, or learning worth documenting.</small></span></article>
+      <article><b>02</b><span><strong>Context</strong><small>Capture what happened and why it matters.</small></span></article>
+      <article><b>03</b><span><strong>Share</strong><small>Publish only approved stories and useful signals.</small></span></article>
+    </div>
+  </div>
+</section>
 <section class="dn-journal"><div class="shell"><p class="dn-label"><span></span> Featured signal</p>{% if page_obj and page_obj.paginator.count %}{% with story=page_obj.0 %}<div class="dn-featured-story"><article><p class="dn-label">{{ story.category|default:"Story" }}</p><h2><a href="{% url 'pages:story_detail' story.slug %}">{{ story.title }}</a></h2><p class="dn-story-meta"><span>{{ story.reading_time }} min read</span><time datetime="{{ story.published_at|date:'c' }}">{{ story.published_at|date:"j M Y" }}</time>{% if story.author %}<span>{{ story.author.get_full_name|default:story.author.username }}</span>{% endif %}</p>{% if story.excerpt %}<p class="dn-featured-story__excerpt">{{ story.excerpt }}</p>{% endif %}<a class="button" href="{% url 'pages:story_detail' story.slug %}">Read the full signal</a></article><aside><p class="dn-label"><span></span> More field notes</p>{% for item in page_obj|slice:"1:" %}<a class="dn-supporting-story" href="{% url 'pages:story_detail' item.slug %}"><span>{{ item.category|default:"Story" }}</span><strong>{{ item.title }}</strong><small>{{ item.published_at|date:"j M Y" }}</small></a>{% empty %}<div class="dn-editorial-note"><h3>More field notes will appear as they are published.</h3></div>{% endfor %}</aside></div>{% endwith %}{% else %}<div class="dn-empty dn-empty--light"><h2>No stories are currently published.</h2><p>Approved articles and field notes will appear here when published.</p></div>{% endif %}
 {% if categories %}<form class="dn-story-filter" method="get"><label><span>Editorial coverage</span><select name="category"><option value="">All stories</option>{% for category in categories %}<option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select></label><button class="button button--small" type="submit">Filter</button></form>{% endif %}{% include "partials/pagination.html" %}</div></section>
 {% endblock %}
