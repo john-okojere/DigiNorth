@@ -1,210 +1,45 @@
-/* Homepage leadership showcase — asymmetrical editorial composition */
-.leadership-home{
-  background:#fff;
-}
-.leadership-home__head{
-  margin-bottom:36px!important;
-}
-.leadership-home__head h2{
-  max-width:820px;
-}
-.leadership-home__head>p{
-  max-width:520px;
-  justify-self:end;
-}
-.leadership-showcase{
-  display:grid;
-  grid-template-columns:minmax(0,1.42fr) minmax(360px,.82fr);
-  gap:14px;
-  min-height:660px;
-}
-.leadership-showcase__stack{
-  display:grid;
-  grid-template-rows:1fr 1fr;
-  gap:14px;
-  min-height:0;
-}
-.leadership-showcase__person{
-  position:relative;
-  min-width:0;
-  min-height:0;
-  margin:0;
-  overflow:hidden;
-  isolation:isolate;
-  background:#071a38;
-  border:1px solid #cbd8e7;
-}
-.leadership-showcase__person::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:1;
-  background:
-    linear-gradient(180deg,rgba(3,19,38,.02) 30%,rgba(2,16,34,.18) 56%,rgba(2,16,34,.92) 100%);
-  pointer-events:none;
-}
-.leadership-showcase__person::after{
-  content:"";
-  position:absolute;
-  z-index:2;
-  top:18px;
-  left:18px;
-  width:34px;
-  height:1px;
-  background:#79b7ff;
-  box-shadow:42px 0 0 rgba(121,183,255,.36);
-}
-.leadership-showcase__person img{
-  width:100%;
-  height:100%;
-  display:block;
-  object-fit:cover;
-  transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .35s ease;
-}
-.leadership-showcase__person--founder img{
-  object-position:center 24%;
-}
-.leadership-showcase__person--olamide img{
-  object-position:center 23%;
-}
-.leadership-showcase__person--ovidi img{
-  object-position:center 22%;
-}
-.leadership-showcase__person:hover img,
-.leadership-showcase__person:focus-within img{
-  transform:scale(1.025);
-}
-.leadership-showcase__identity{
-  position:absolute;
-  z-index:3;
-  left:clamp(20px,2.5vw,34px);
-  right:clamp(20px,2.5vw,34px);
-  bottom:clamp(20px,2.5vw,30px);
-  color:#fff;
-}
-.leadership-showcase__index{
-  display:block;
-  margin-bottom:8px;
-  color:#91c4ff;
-  font:700 9px/1 "Space Grotesk",sans-serif;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-}
-.leadership-showcase__identity h3{
-  margin:0;
-  color:#fff;
-  font:600 clamp(28px,3.2vw,48px)/.98 "Space Grotesk",sans-serif;
-  letter-spacing:-.04em;
-}
-.leadership-showcase__stack .leadership-showcase__identity h3{
-  font-size:clamp(23px,2vw,32px);
-}
-.leadership-showcase__identity p{
-  margin:9px 0 0;
-  color:#d9e5f0;
-  font-size:13px;
-  line-height:1.4;
-}
-.leadership-showcase__identity p span{
-  padding:0 5px;
-  color:#79b7ff;
-}
-.leadership-home__rail{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  margin-top:16px;
-  border-top:1px solid #d4dee9;
-  border-bottom:1px solid #d4dee9;
-}
-.leadership-home__rail span{
-  min-height:58px;
-  display:flex;
-  align-items:center;
-  gap:9px;
-  padding:12px 16px;
-  border-left:1px solid #dbe3ec;
-  color:#5a6a7c;
-  font:600 9px/1.25 "Space Grotesk",sans-serif;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-}
-.leadership-home__rail span:first-child{
-  border-left:0;
-  padding-left:0;
-}
-.leadership-home__rail b{
-  color:#1767e8;
-  font-size:9px;
-}
-.leadership-home__footer{
-  margin-top:22px!important;
-}
-.leadership-home__footer p{
-  max-width:760px!important;
-}
+/* Homepage leadership showcase — compact VibePrompts-inspired editorial composition */
+.leadership-home{background:#fff;padding:72px 0 68px}
+.leadership-home__head{grid-template-columns:minmax(0,.9fr) minmax(320px,.55fr);gap:54px;align-items:end;margin-bottom:28px!important}
+.leadership-home__head h2{max-width:690px;font-size:clamp(38px,4.15vw,58px)!important;line-height:.98!important}
+.leadership-home__head>p{max-width:500px;justify-self:end;margin-bottom:2px}
+.leadership-home .people-editorial__meta{margin-top:15px}
+
+.leadership-showcase{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);gap:12px;height:460px;min-height:0}
+.leadership-showcase__stack{display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+.leadership-showcase__person{position:relative;min-width:0;min-height:0;margin:0;overflow:hidden;isolation:isolate;background:#071a38;border:1px solid #cbd8e7;border-radius:12px}
+.leadership-showcase__person::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(3,19,38,0) 38%,rgba(2,16,34,.16) 58%,rgba(2,16,34,.92) 100%);pointer-events:none}
+.leadership-showcase__person::after{content:"";position:absolute;z-index:2;top:15px;left:16px;width:27px;height:1px;background:#79b7ff;box-shadow:34px 0 0 rgba(121,183,255,.32)}
+.leadership-showcase__person img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.leadership-showcase__person--founder img{object-position:center 25%}
+.leadership-showcase__person--olamide img{object-position:center 23%}
+.leadership-showcase__person--ovidi img{object-position:center 24%}
+.leadership-showcase__person:hover img{transform:scale(1.018)}
+.leadership-showcase__identity{position:absolute;z-index:3;left:22px;right:22px;bottom:20px;color:#fff}
+.leadership-showcase__index{display:block;margin-bottom:6px;color:#91c4ff;font:700 8px/1 "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.leadership-showcase__identity h3{margin:0;color:#fff;font:600 clamp(27px,2.4vw,38px)/1 "Space Grotesk",sans-serif;letter-spacing:-.035em}
+.leadership-showcase__stack .leadership-showcase__identity{left:18px;right:18px;bottom:16px}
+.leadership-showcase__stack .leadership-showcase__identity h3{font-size:clamp(21px,1.7vw,27px)}
+.leadership-showcase__identity p{margin:6px 0 0;color:#d9e5f0;font-size:11px;line-height:1.35}
+.leadership-showcase__identity p span{padding:0 4px;color:#79b7ff}
+
+/* The old four-step rail added height without adding useful leadership information. */
+.leadership-home__rail{display:none}
+.leadership-home__footer{margin-top:18px!important;padding-top:18px!important}
+.leadership-home__footer p{max-width:680px!important;font-size:12px}
 
 @media(max-width:1050px){
-  .leadership-showcase{
-    grid-template-columns:1.08fr .92fr;
-    min-height:560px;
-  }
-  .leadership-home__head>p{
-    justify-self:start;
-  }
-  .leadership-home__rail{
-    grid-template-columns:1fr 1fr;
-  }
-  .leadership-home__rail span:nth-child(3){
-    border-left:0;
-    border-top:1px solid #dbe3ec;
-  }
-  .leadership-home__rail span:nth-child(4){
-    border-top:1px solid #dbe3ec;
-  }
+  .leadership-home__head{grid-template-columns:1fr;gap:14px}.leadership-home__head>p{justify-self:start}
+  .leadership-showcase{grid-template-columns:1.05fr .95fr;height:420px}
 }
-
 @media(max-width:760px){
-  .leadership-home{
-    padding-top:68px;
-    padding-bottom:68px;
-  }
-  .leadership-home__head{
-    margin-bottom:26px!important;
-  }
-  .leadership-showcase{
-    display:grid;
-    grid-template-columns:1fr;
-    min-height:0;
-  }
-  .leadership-showcase__person--founder{
-    height:min(112vw,560px);
-  }
-  .leadership-showcase__stack{
-    grid-template-rows:none;
-    gap:14px;
-  }
-  .leadership-showcase__stack .leadership-showcase__person{
-    height:min(100vw,480px);
-  }
-  .leadership-showcase__identity h3,
-  .leadership-showcase__stack .leadership-showcase__identity h3{
-    font-size:clamp(28px,9vw,40px);
-  }
-  .leadership-showcase__identity p{
-    font-size:12px;
-  }
-  .leadership-home__rail{
-    grid-template-columns:1fr;
-  }
-  .leadership-home__rail span,
-  .leadership-home__rail span:first-child,
-  .leadership-home__rail span:nth-child(3){
-    min-height:48px;
-    padding:11px 0;
-    border-left:0;
-    border-top:1px solid #dbe3ec;
-  }
-  .leadership-home__rail span:first-child{
-    border-top:0;
-  }
+  .leadership-home{padding:56px 0}
+  .leadership-home__head{margin-bottom:22px!important}
+  .leadership-home__head h2{font-size:clamp(36px,11vw,50px)!important}
+  .leadership-showcase{display:grid;grid-template-columns:1fr;height:auto;gap:10px}
+  .leadership-showcase__person--founder{height:min(108vw,430px)}
+  .leadership-showcase__stack{grid-template-rows:none;gap:10px}
+  .leadership-showcase__stack .leadership-showcase__person{height:min(78vw,330px)}
+  .leadership-showcase__identity h3,.leadership-showcase__stack .leadership-showcase__identity h3{font-size:clamp(25px,8vw,34px)}
+  .leadership-home__footer{align-items:flex-start;flex-direction:column}
 }
