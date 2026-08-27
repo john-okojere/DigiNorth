@@ -53,6 +53,9 @@ class Migration(migrations.Migration):
         ),
         migrations.AddIndex(
             model_name="dailyclockin",
-            index=models.Index(fields=["date", "user"], name="hub_dailycl_date_76b5f4_idx"),
+            index=models.Index(
+                fields=["date", "user"],
+                name="hub_clock_date_user_idx",
+            ),
         ),
     ]
