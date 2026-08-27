@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="{% static 'css/system-pages.css' %}">
   <link rel="stylesheet" href="{% static 'css/public-redesign.css' %}">
   <link rel="stylesheet" href="{% static 'css/public-art-direction.css' %}">
+  <link rel="stylesheet" href="{% static 'css/public-visual-corrections.css' %}">
   <script src="{% static 'js/site.js' %}" defer></script>
   <script src="{% static 'js/motion.js' %}" defer></script>
   <script src="{% static 'js/system-pages.js' %}" defer></script>
@@ -53,7 +54,6 @@
         <a {% if page_name == 'events' %}aria-current="page"{% endif %} href="{% url 'pages:events' %}">Events</a>
         <a {% if page_name == 'stories' %}aria-current="page"{% endif %} href="{% url 'pages:stories' %}">Stories</a>
         <a {% if page_name == 'about' %}aria-current="page"{% endif %} href="{% url 'pages:about' %}">About</a>
-        {% if request.user.is_staff %}<a href="{% url 'pages:dashboard_home' %}">Dashboard</a>{% endif %}
         <a class="button button--small nav-join{% if page_name == 'join' %} is-current{% endif %}" {% if page_name == 'join' %}aria-current="page"{% endif %} href="{% url 'pages:community_register' %}">Join DigiNorth</a>
       </nav>
     </div>
