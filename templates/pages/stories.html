@@ -2,9 +2,29 @@
 {% block title %}Stories — DigiNorth{% endblock %}
 {% block content %}
 <div class="ref-stories">
-<section class="ref-stories-hero">
-  <div class="ref-stories-copy"><p class="ref-label">Stories</p><h1 class="ref-display">Ideas, people, research, and <em>documented progress.</em></h1><p class="ref-copy">Field notes and signals from across the DigiNorth ecosystem.</p></div>
-  <div class="ref-stories-media"><img class="ref-img" src="https://images.unsplash.com/photo-1634937734976-7b0432527d5d?auto=format&fit=crop&fm=jpg&q=88&w=2400" alt="Nigerian technology community gathered at an event in Lagos" fetchpriority="high" style="object-position:center 43%"></div>
+<section class="vibe-story-hero">
+  <div class="ref-shell vibe-story-hero__inner">
+    <div class="vibe-editorial-meta" aria-label="Stories publication information">
+      <span>DN // FIELD JOURNAL</span>
+      {% if page_obj and page_obj.paginator.count %}<time datetime="{{ page_obj.0.published_at|date:'c' }}">Latest · {{ page_obj.0.published_at|date:"j M Y" }}</time><span>{{ page_obj.paginator.count }} published signal{{ page_obj.paginator.count|pluralize }}</span>{% else %}<span>Northern Nigeria</span><span>Published records only</span>{% endif %}
+    </div>
+    <div class="vibe-editorial-rule"></div>
+    <div class="vibe-story-hero__copy">
+      <p class="ref-label">Stories</p>
+      <h1>Ideas, people, research, and <em>documented progress.</em></h1>
+      <p class="vibe-story-deck">Field notes from the DigiNorth ecosystem—capturing useful context, decisions, lessons, and work that is ready to be understood beyond the room where it happened.</p>
+    </div>
+    <div class="vibe-editorial-rule"></div>
+    <div class="vibe-story-standfirsts" aria-label="What DigiNorth Stories documents">
+      <article><span>01</span><strong>Field notes</strong><p>Document activity while the people, context, and decisions around it are still visible.</p></article>
+      <article><span>02</span><strong>Research</strong><p>Turn observations and practical learning into knowledge another builder can reference.</p></article>
+      <article><span>03</span><strong>Progress</strong><p>Show what changed, what was learned, and what becomes useful to do next.</p></article>
+    </div>
+    <div class="vibe-story-hero__footer">
+      {% if page_obj and page_obj.paginator.count %}<a class="button button--light" href="{% url 'pages:story_detail' page_obj.0.slug %}">Read latest signal →</a><span>{{ page_obj.0.reading_time }} min read · {{ page_obj.0.category|default:"Field note" }}</span>{% else %}<a class="button button--light" href="{% url 'pages:ecosystem' %}">Explore the ecosystem →</a><span>New field notes appear only when published.</span>{% endif %}
+    </div>
+    <div class="vibe-editorial-rule"></div>
+  </div>
 </section>
 <section class="ref-stories-journal"><div class="ref-shell"><p class="ref-label" style="color:#254c79">Featured signal</p>{% if page_obj and page_obj.paginator.count %}{% with story=page_obj.0 %}<div class="ref-stories-feature"><article><p class="ref-label" style="color:#1767e8">{{ story.category|default:"Community" }}</p><h2><a href="{% url 'pages:story_detail' story.slug %}">{{ story.title }}</a></h2><p class="ref-story-meta"><span>{{ story.reading_time }} min read</span> · <time datetime="{{ story.published_at|date:'c' }}">{{ story.published_at|date:"j M Y" }}</time>{% if story.author %} · <span>{{ story.author.get_full_name|default:story.author.username }}</span>{% endif %}</p>{% if story.excerpt %}<p class="ref-story-excerpt">{{ story.excerpt }}</p>{% endif %}<a class="button" href="{% url 'pages:story_detail' story.slug %}">Read the full signal →</a></article><aside class="ref-stories-aside"><p class="ref-label" style="color:#254c79">More field notes</p>{% for item in page_obj|slice:"1:" %}<a class="dn-supporting-story" href="{% url 'pages:story_detail' item.slug %}"><span>{{ item.category|default:"Story" }}</span><strong>{{ item.title }}</strong><small>{{ item.published_at|date:"j M Y" }}</small></a>{% empty %}<h3>More field notes will appear as they are published.</h3><p>Nothing is fabricated to fill this column; it grows only from published story records.</p>{% endfor %}</aside></div>{% endwith %}{% else %}<div class="dn-empty dn-empty--light"><h2>No stories are currently published.</h2><p>Approved articles and field notes will appear here when published.</p></div>{% endif %}
 
