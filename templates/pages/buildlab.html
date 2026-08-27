@@ -8,6 +8,31 @@
   <div class="ref-buildlab-rail" aria-label="BuildLab pathway"><article><b>01</b><span><strong>Problem</strong><small>We start with real needs from our communities.</small></span></article><article><b>02</b><span><strong>Research</strong><small>We investigate, interview, and map the landscape.</small></span></article><article><b>03</b><span><strong>Prototype</strong><small>We build small, usable prototypes to test ideas.</small></span></article><article><b>04</b><span><strong>Test</strong><small>We test with users, measure, and iterate.</small></span></article><article><b>05</b><span><strong>Demonstrate</strong><small>We share results and learning.</small></span></article></div>
 </section>
 <section class="ref-buildlab-proof"><div class="ref-shell ref-buildlab-proof__grid"><div class="ref-buildlab-proof__intro"><h2>Teams advance by proof, <em>not by plan.</em></h2><p>Ideas are welcome, but only evidence moves work forward. Each stage has clear expectations and must be validated before progressing to the next.</p></div><ol><li><b>01</b><strong>Define the need</strong><p>Work starts with a clearly defined problem and community context.</p></li><li><b>02</b><strong>Gather and validate</strong><p>Research must be documented and show what is already known—or unknown.</p></li><li><b>03</b><strong>Build with purpose</strong><p>Prototypes should be small, focused, and designed to learn.</p></li><li><b>04</b><strong>Test and learn</strong><p>User feedback and data determine what works and what does not.</p></li><li><b>05</b><strong>Demonstrate value</strong><p>Results are documented and shared to inform what comes next.</p></li></ol></div></section>
+
+<section class="buildlab-records">
+  <div class="ref-shell">
+    <div class="buildlab-records__head"><div><p class="ref-label">Evidence architecture</p><h2>What gets captured before work moves forward.</h2></div><p>BuildLab is not only a sequence of stages. Each stage should leave behind a useful record that another person can inspect, challenge, or continue from.</p></div>
+    <div class="buildlab-records__grid">
+      <article><span>Input</span><h3>Problem brief</h3><p>The problem statement, target users, context, and constraints establish what is actually being solved.</p></article>
+      <article><span>Evidence</span><h3>Research record</h3><p>Notes, observations, existing knowledge, and unanswered questions show why a direction is worth testing.</p></article>
+      <article><span>Artifact</span><h3>Prototype decision</h3><p>A prototype is treated as a learning instrument: what was built, why it was built, and what assumption it is meant to test.</p></article>
+      <article><span>Result</span><h3>Test outcome</h3><p>Feedback, measurements, failures, and useful surprises become evidence for the next decision rather than being hidden.</p></article>
+      <article><span>Handoff</span><h3>Demonstration note</h3><p>When work is ready to move outward, the result, learning, current stage, and next step are documented for public understanding.</p></article>
+    </div>
+
+    <div class="buildlab-live">
+      <div class="buildlab-live__programmes">
+        <p class="ref-label">Published BuildLab pathways</p>
+        {% if programmes %}{% for programme in programmes %}<article class="buildlab-live__programme"><div><span>{{ programme.get_status_display }}</span><h3>{{ programme.name }}</h3></div><p>{{ programme.summary }}</p><dl>{% if programme.duration %}<div><dt>Duration</dt><dd>{{ programme.duration }}</dd></div>{% endif %}{% if programme.level %}<div><dt>Level</dt><dd>{{ programme.level }}</dd></div>{% endif %}{% if programme.format %}<div><dt>Format</dt><dd>{{ programme.format }}</dd></div>{% endif %}</dl>{% if programme.methodology %}<p class="buildlab-live__method">{{ programme.methodology }}</p>{% endif %}{% if programme.applications_open %}<a class="dn-text-link" href="{% url 'pages:enquiry' 'buildlab' %}">Apply to BuildLab <span>→</span></a>{% endif %}</article>{% endfor %}{% else %}<div class="buildlab-live__empty"><strong>No published BuildLab programme record is available yet.</strong><span>The process above remains the public explanation until a programme is published from Django.</span></div>{% endif %}
+      </div>
+      <div class="buildlab-live__signals">
+        <p class="ref-label">Published BuildLab signals</p>
+        {% if updates %}<div>{% for update in updates %}<article><span>{{ update.published_at|date:"j M Y" }}</span><h3>{{ update.title }}</h3><p>{{ update.summary }}</p>{% if update.learning %}<small><b>Learning:</b> {{ update.learning|truncatewords:24 }}</small>{% endif %}{% if update.next_step %}<small><b>Next:</b> {{ update.next_step|truncatewords:20 }}</small>{% endif %}</article>{% endfor %}</div>{% else %}<div class="buildlab-live__empty"><strong>No reviewed BuildLab updates are public yet.</strong><span>Published progress notes will appear here only after they exist in the live records.</span></div>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="ref-buildlab-empty">{% if projects %}<div class="ref-shell"><div class="dn-record-grid">{% for project in projects %}{% include "partials/project_card.html" %}{% endfor %}</div></div>{% else %}<div class="ref-buildlab-empty__icon">▱</div><h2>Published project work will appear here when approved.</h2><p>All project work is reviewed to ensure evidence, ethics, and impact standards are met before it is published.</p><div class="dn-actions"><a class="button button--light" href="{% url 'pages:projects' %}">Explore Projects</a><a class="dn-text-link" href="{% url 'pages:ecosystem' %}">Understand the BuildLab pathway <span>→</span></a></div>{% endif %}</section>
 </div>
 {% endblock %}
