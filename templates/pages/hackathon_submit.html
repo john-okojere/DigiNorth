@@ -1237,17 +1237,53 @@
 
         .submission-id-pill {
             display: inline-flex;
-            align-items: center;
+            flex-direction: column;
+            align-items: flex-start;
             gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            background: var(--brand-blue-light);
-            color: var(--brand-blue);
+            min-width: 250px;
+            padding: 1rem 1.15rem;
+            background: var(--white);
+            color: var(--navy-dark);
             border: 1px solid var(--brand-blue-border);
             border-radius: 6px;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 500;
-            font-size: 0.875rem;
+            font-family: var(--font-mono, 'JetBrains Mono', monospace);
             margin-bottom: 2.5rem;
+            text-align: left;
+        }
+
+        .submission-id-pill span {
+            color: var(--gray-500);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .submission-id-pill strong {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: var(--navy-dark);
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .submission-id-pill i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+
+        .success-reassurance {
+            max-width: 510px !important;
+            font-size: 0.95rem !important;
+        }
+
+        .success-screen .success-steps-grid,
+        .success-screen .terminal-footer,
+        .success-screen .bottom-privacy-notice,
+        .success-screen .success-redirect-note {
+            display: none;
         }
 
         .success-steps-header {
@@ -1596,7 +1632,7 @@
                 </div>
 
                 <form id="hackathon-form" method="post"
-                    action="{% if token %}{% url 'pages:hackathon_submit_token' token=token %}{% else %}{% url 'pages:hackathon_submit' %}{% endif %}"
+                    action="{% if token %}{% url 'pages:hackathon_submit_token' token=token %}{% elif is_standalone_registration %}{% url 'pages:hackathon_register' %}{% else %}{% url 'pages:hackathon_submit' %}{% endif %}"
                     enctype="multipart/form-data">
                     {% csrf_token %}
                     <div class="validation-summary" id="hackathon-validation-summary" role="alert" aria-live="polite">
@@ -2178,24 +2214,16 @@
                         </div>
                     </div>
 
-                    <h2>Submission Received</h2>
-                    <p class="success-runtime"><span>hackathon.submit()</span><strong>✓ Submission received
-                            successfully</strong></p>
-                    <p><strong>Your hackathon idea has been submitted successfully.</strong><br>The DigiNorth team will review your submission.</p>
+                    <h2>Registration submitted successfully</h2>
+                    <p>Thank you for registering for the DigiNorth Hackathon. We have received your details and will review your registration. The DigiNorth team will contact you using the information you provided with the next steps.</p>
 
-                    <div style="text-align: center;">
-                        <div class="submission-id-pill">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                            </svg>
-                            Submission ID: <span id="display_sub_id"></span>
-                        </div>
+                    <div class="submission-id-pill" aria-label="Registration status: Received">
+                        <span>REGISTRATION STATUS</span>
+                        <strong><i aria-hidden="true"></i>Received</strong>
                     </div>
 
                     <div class="success-steps-header">
-                        <span>What Happens Next?</span>
+                        <span>You do not need to submit this form again. Please keep an eye on the email address and phone number you provided.</span>
                     </div>
 
                     <div class="success-steps-grid">
@@ -2253,7 +2281,7 @@
                         <a href="{% url 'pages:home' %}" class="btn btn-primary"
                             style="padding: 0.875rem 2.5rem;">Return to DigiNorth →</a>
                     </div>
-                    <p class="success-redirect-note" role="status">Returning you to the DigiNorth website…</p>
+                    <p class="success-redirect-note" role="status">Your registration remains received for review.</p>
 
                     <div class="bottom-privacy-notice"
                         style="justify-content: center; background: transparent; border: none; padding: 0;">
@@ -2285,6 +2313,7 @@
             const validationSummary = document.getElementById('hackathon-validation-summary');
             const nextLabel = document.getElementById('hackathon-next-label');
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const successStorageKey = `diginorth:hackathon-registration-success:${window.location.pathname}`;
             const nextLabels = [
                 'Continue to Skills & Team →',
                 'Continue to Idea →',
@@ -2294,6 +2323,29 @@
 
             let currentStep = 0;
             const totalSteps = steps.length;
+
+            const showSuccessState = ({ persist = false, scroll = false } = {}) => {
+                form.style.display = 'none';
+                document.querySelector('.progress-wrapper').style.display = 'none';
+                document.querySelector('.floating-dev-label').style.display = 'none';
+
+                const topPill = document.getElementById('top-status-badge');
+                if (topPill) {
+                    topPill.style.color = 'var(--success)';
+                    topPill.style.borderColor = 'var(--success-light)';
+                    topPill.querySelector('span').textContent = 'Registration Received';
+                }
+
+                successScreen.style.display = 'block';
+                if (persist) {
+                    try { window.sessionStorage.setItem(successStorageKey, 'received'); } catch (error) { /* Storage is optional. */ }
+                }
+                if (scroll) successScreen.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            };
+
+            try {
+                if (window.sessionStorage.getItem(successStorageKey) === 'received') showSuccessState();
+            } catch (error) { /* Storage is optional. */ }
 
             // Team member cards dynamic system
             const submissionTypeTeam = document.querySelector('input[name="submission_type"][value="Team"]');
@@ -2826,6 +2878,7 @@
                         method: 'POST',
                         body: formData,
                         headers: {
+                            'Accept': 'application/json',
                             'X-Requested-With': 'XMLHttpRequest'
                         }
                     })
@@ -2833,25 +2886,7 @@
                             const payload = await response.json().catch(() => ({ success: false, message: 'The server returned an invalid response.' }));
                             if (response.ok && payload.success) {
                                 document.dispatchEvent(new CustomEvent('diginorth:form-success', { detail: { scope: 'hackathon' } }));
-                                form.style.display = 'none';
-                                document.querySelector('.progress-wrapper').style.display = 'none';
-                                document.querySelector('.floating-dev-label').style.display = 'none';
-                                document.getElementById('display_sub_id').innerText = payload.submission_id;
-                                document.getElementById('time_stamp').innerText = new Date(payload.created_at).toLocaleString();
-
-                                // Change top pill to Submission Successful
-                                const topPill = document.getElementById('top-status-badge');
-                                if (topPill) {
-                                    topPill.style.color = 'var(--success)';
-                                    topPill.style.borderColor = 'var(--success-light)';
-                                    topPill.querySelector('span').textContent = 'Submission Successful';
-                                }
-
-                                successScreen.style.display = 'block';
-                                successScreen.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-                                window.setTimeout(() => {
-                                    window.location.assign("{% url 'pages:home' %}");
-                                }, reduceMotion ? 1200 : 2600);
+                                showSuccessState({ persist: true, scroll: true });
                             } else {
                                 const error = new Error(payload.message || 'We could not submit your idea. Please review the form and try again.');
                                 error.payload = payload;
