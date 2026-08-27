@@ -1,35 +1,32 @@
 {% extends "base.html" %}{% load static %}
 {% block title %}The DigiNorth Ecosystem{% endblock %}
 {% block content %}
-<section class="dn-hero dn-hero--ecosystem">
-  <div class="shell dn-ecosystem-hero">
-    <div class="dn-hero__copy">
-      <p class="dn-label"><span></span> DN&nbsp; // &nbsp;ECOSYSTEM · CONNECTED PATHWAYS</p>
-      <h1>One system for people to <em>learn, connect, build,</em> and <em>launch.</em></h1>
-      <p class="dn-lede">DigiNorth connects people to community, practical learning, product development, and opportunities—so talent from the North can solve local problems and compete globally.</p>
+<section class="ref-eco-hero">
+  <div class="ref-eco-copy">
+    <p class="ref-label">DN // ECOSYSTEM · CONNECTED PATHWAYS</p>
+    <h1 class="ref-display">One system for people to <em>learn, connect, build,</em> and <em>launch.</em></h1>
+    <p class="ref-copy">DigiNorth connects people to community, practical learning, product development, and opportunities—so talent from the North can solve local problems and compete globally.</p>
+  </div>
+  <div class="ref-eco-map ref-grid-bg" aria-label="Connected DigiNorth ecosystem pathway">
+    <div class="ref-eco-nodes">
+      <div class="ref-eco-node"><a href="{% url 'pages:community' %}"><span class="ref-eco-node__icon">01</span><strong>Community</strong><small>Discover & connect</small></a></div>
+      <div class="ref-eco-node"><a href="{% url 'pages:academy' %}"><span class="ref-eco-node__icon">02</span><strong>Academy</strong><small>Learn & practise</small></a></div>
+      <div class="ref-eco-node"><a href="{% url 'pages:buildlab' %}"><span class="ref-eco-node__icon">03</span><strong>BuildLab</strong><small>Build & launch</small></a></div>
+      <div class="ref-eco-node"><a href="{% url 'pages:projects' %}"><span class="ref-eco-node__icon">04</span><strong>Projects</strong><small>Solve real problems</small></a></div>
+      <div class="ref-eco-node"><a href="{% url 'pages:events' %}"><span class="ref-eco-node__icon">05</span><strong>Opportunities</strong><small>Grow your career</small></a></div>
     </div>
-    <div class="dn-network" aria-label="Community, Academy, BuildLab, Projects, and Opportunities are connected pathways with multiple entry points.">
-      <p class="dn-network__verb">Discover</p>
-      <ol>
-        <li><a href="{% url 'pages:community' %}"><b>01</b><strong>Community</strong><small>Discover & connect</small></a></li>
-        <li><a href="{% url 'pages:academy' %}"><b>02</b><strong>Academy</strong><small>Learn & practise</small></a></li>
-        <li><a href="{% url 'pages:buildlab' %}"><b>03</b><strong>BuildLab</strong><small>Build & launch</small></a></li>
-        <li><a href="{% url 'pages:projects' %}"><b>04</b><strong>Projects</strong><small>Solve real problems</small></a></li>
-        <li><a href="{% url 'pages:events' %}"><b>05</b><strong>Opportunities</strong><small>Grow & return</small></a></li>
-      </ol>
-      <div class="dn-network__loop"><span>Learn</span><span>Build</span><span>Contribute</span><span>Return</span></div>
+    <div class="ref-eco-loop"><span>Learn</span><span>Build</span><span>Contribute</span><span>Return</span></div>
+  </div>
+</section>
+<section class="ref-eco-cards">
+  <div class="ref-shell">
+    <div class="ref-eco-cards__rail" aria-hidden="true"></div>
+    <div class="ref-eco-cards__grid">
+      <article class="ref-eco-card"><div class="ref-eco-card__copy"><p class="ref-label">Community</p><h3>Discover & connect</h3><p>Find people, events, and opportunities that match your interests and goals.</p></div><div class="ref-eco-card__media"><img class="ref-img" src="{% static 'images/optimized/ecosystem-kaduna-map.webp' %}" alt="Northern Nigeria ecosystem map signal" loading="lazy"></div></article>
+      <article class="ref-eco-card"><div class="ref-eco-card__copy"><p class="ref-label">Academy</p><h3>Learn & practise</h3><p>Strengthen your skills through hands-on learning, mentorship, and peer practice.</p></div><div class="ref-eco-card__media"><img class="ref-img" src="{% static 'images/diginorth-circuit-field.webp' %}" alt="DigiNorth technical learning circuit" loading="lazy"></div></article>
+      <article class="ref-eco-card"><div class="ref-eco-card__copy"><p class="ref-label">BuildLab</p><h3>Build & launch</h3><p>Turn ideas into working products with tools, guidance, evidence, and a supportive environment.</p></div><div class="ref-eco-card__media"><img class="ref-img" src="{% static 'images/optimized/ecosystem-map.webp' %}" alt="Connected technology ecosystem map" loading="lazy"></div></article>
     </div>
   </div>
 </section>
-<section class="dn-pathways" aria-labelledby="ecosystem-pathways-title">
-  <div class="shell">
-    <div class="dn-section-intro"><p class="dn-label"><span></span> Connected pathways</p><h2 id="ecosystem-pathways-title">Enter where you are. Move in more than one direction.</h2><p>Community, Academy, and BuildLab reinforce one another. People can discover, learn, build, contribute, and return as mentors or collaborators without following a mandatory funnel.</p></div>
-    <div class="dn-pathway-list">
-      <article class="dn-pathway-chapter"><div class="dn-pathway-chapter__copy"><p class="dn-label"><span></span> Community</p><h3>Discover & connect</h3><p>Find people, events, ideas, and opportunities that match your interests and goals.</p><a class="dn-text-link" href="{% url 'pages:community' %}">Explore Community <span aria-hidden="true">→</span></a></div><img src="{% static 'images/optimized/ecosystem-kaduna-map.webp' %}" width="1200" height="896" loading="lazy" alt="Northern Nigeria ecosystem map signal"></article>
-      <article class="dn-pathway-chapter"><div class="dn-pathway-chapter__copy"><p class="dn-label"><span></span> Academy</p><h3>Learn & practise</h3><p>Strengthen practical skills through guided work, consistent practice, and learning with peers.</p><a class="dn-text-link" href="{% url 'pages:academy' %}">Explore Academy <span aria-hidden="true">→</span></a></div><img src="{% static 'images/diginorth-circuit-field.webp' %}" width="1200" height="900" loading="lazy" alt="DigiNorth technical learning circuit motif"></article>
-      <article class="dn-pathway-chapter"><div class="dn-pathway-chapter__copy"><p class="dn-label"><span></span> BuildLab</p><h3>Build & launch</h3><p>Turn validated problems into working products with focused teams, evidence, testing, and public demonstration.</p><a class="dn-text-link" href="{% url 'pages:buildlab' %}">Explore BuildLab <span aria-hidden="true">→</span></a></div><img src="{% static 'images/optimized/ecosystem-map.webp' %}" width="1376" height="768" loading="lazy" alt="Connected global technology ecosystem map"></article>
-    </div>
-  </div>
-</section>
-<section class="dn-closing"><div class="shell"><h2>Find your place in the ecosystem.</h2><a class="button button--light" href="{% url 'pages:community_register' %}">Join DigiNorth</a></div></section>
+<section class="ref-eco-cta"><h2>Find your place in the ecosystem</h2><a class="button button--light" href="{% url 'pages:community_register' %}">Join DigiNorth</a><a class="dn-text-link" href="{% url 'pages:community_register' %}">Create your free account <span>→</span></a></section>
 {% endblock %}
