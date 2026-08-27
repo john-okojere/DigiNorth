@@ -633,11 +633,10 @@ class CommunityHackathonFlowTests(TestCase):
         self.assertContains(community, "Register for Hackathon")
         self.assertNotContains(community, "Preferred communication channel")
         self.assertContains(community, "community.submit()")
-        self.assertContains(hackathon, "Submission Received")
-        self.assertContains(hackathon, "Your hackathon idea has been submitted successfully.")
-        self.assertContains(hackathon, "The DigiNorth team will review your submission.")
-        self.assertContains(hackathon, "hackathon.submit()")
-        self.assertContains(hackathon, "window.location.assign")
+        self.assertContains(hackathon, "Registration submitted successfully")
+        self.assertContains(hackathon, "We have received your details and will review your registration.")
+        self.assertContains(hackathon, "You do not need to submit this form again.")
+        self.assertNotContains(hackathon, "window.location.assign")
 
     def test_community_field_mapping_hackathon_interest_and_invalid_response(self):
         response = self.client.post(reverse("pages:community_register"), self.community_payload())
@@ -725,6 +724,60 @@ class CommunityHackathonFlowTests(TestCase):
         submission = HackathonIdeaSubmission.objects.get(email="ada.flow@example.com")
         self.assertIsNone(submission.invitation)
         self.assertEqual(result["submission_id"], submission.submission_id)
+
+    def test_standalone_hackathon_registration_persists_and_reaches_command_centre(self):
+        registration_url = reverse("pages:hackathon_register")
+        form_response = self.client.get(registration_url)
+        self.assertEqual(form_response.status_code, 200)
+        self.assertContains(form_response, 'action="/hackathon/register/"')
+
+        response = self.client.post(registration_url, self.hackathon_payload(email="standalone@example.com"))
+        submission = HackathonIdeaSubmission.objects.get(email="standalone@example.com")
+        success_url = reverse(
+            "pages:hackathon_registration_success",
+            kwargs={"submission_id": submission.submission_id},
+        )
+        self.assertRedirects(response, success_url)
+        success = self.client.get(success_url)
+        self.assertContains(success, "Registration submitted successfully")
+        self.assertContains(success, "SUBMISSION STATUS")
+        self.assertContains(success, "Received")
+        self.assertContains(success, "You do not need to submit this form again.")
+        self.assertEqual(submission.status, "submitted")
+
+        staff = get_user_model().objects.create_user("standalone-staff", password="Password123!", is_staff=True)
+        self.client.force_login(staff)
+        command_centre = self.client.get(
+            reverse("pages:dashboard_command_hackathon"),
+            {"q": submission.submission_id, "sub_id": submission.pk},
+        )
+        self.assertEqual(command_centre.status_code, 200)
+        self.assertContains(command_centre, "Farm Insight")
+        self.assertContains(command_centre, "standalone@example.com")
+
+        update_status = self.client.post(
+            reverse("pages:dashboard_command_update_submission_status", kwargs={"pk": submission.pk}),
+            {"status": "under_review", "assigned_judge": "", "admin_notes": ""},
+        )
+        self.assertEqual(update_status.status_code, 302)
+        submission.refresh_from_db()
+        self.assertEqual(submission.status, "under_review")
+
+        form_source = form_response.content.decode()
+        self.assertIn("sessionStorage", form_source)
+        self.assertIn("showSuccessState({ persist: true, scroll: true })", form_source)
+        self.assertNotIn("window.location.assign(payload.success_url)", form_source)
+
+    def test_standalone_hackathon_registration_validation_stays_in_existing_form(self):
+        response = self.client.post(
+            reverse("pages:hackathon_register"),
+            self.hackathon_payload(email="invalid@example.com", agree_rules=""),
+            HTTP_X_REQUESTED_WITH="XMLHttpRequest",
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(response.json()["success"])
+        self.assertIn("agree_rules", response.json()["errors"])
+        self.assertFalse(HackathonIdeaSubmission.objects.filter(email="invalid@example.com").exists())
 
     def test_hackathon_team_submission_preserves_team_fields(self):
         invitation = HackathonInvitation.objects.create(full_name="Team Lead", email="team.lead@example.com")

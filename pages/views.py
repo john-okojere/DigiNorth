@@ -593,6 +593,7 @@ HACKATHON_SUBMISSION_OPTIONS = {
 
 
 def hackathon_submit(request, token=None):
+    is_standalone_registration = request.resolver_match.url_name == "hackathon_register"
     invitation = None
     if token:
         try:
@@ -620,12 +621,27 @@ def hackathon_submit(request, token=None):
             logger.exception("Hackathon submission could not be saved")
             return JsonResponse({"success": False, "message": "We could not save your submission. Please try again."}, status=500)
         _queue_transactional("hackathon_submission_received", message_type="hackathon_submission_confirmation", recipient_email=submission.email, recipient_name=submission.full_name, subject="We received your DigiNorth Hackathon idea", source_type="submission", source_object_id=submission.pk, idempotency_key=f"hackathon-submission-confirmation/{submission.pk}", context={"full_name": submission.full_name, "idea_title": submission.idea_title, "submission_id": submission.submission_id, "submitted_at": submission.created_at.strftime("%B %d, %Y %H:%M UTC")})
-        return JsonResponse({"success": True, "submission_id": submission.submission_id, "status": submission.status, "created_at": submission.created_at.isoformat()})
+        success_url = reverse("pages:hackathon_registration_success", kwargs={"submission_id": submission.submission_id})
+        if request.headers.get("Accept") == "application/json" or request.headers.get("X-Requested-With") == "XMLHttpRequest":
+            return JsonResponse({"success": True, "submission_id": submission.submission_id, "status": submission.status, "created_at": submission.created_at.isoformat(), "success_url": success_url})
+        if is_standalone_registration:
+            return redirect(success_url)
+        return JsonResponse({"success": True, "submission_id": submission.submission_id, "status": submission.status, "created_at": submission.created_at.isoformat(), "success_url": success_url})
 
     context = _base_context("events", **HACKATHON_SUBMISSION_OPTIONS)
     context["invitation"] = invitation
     context["token"] = token
+    context["is_standalone_registration"] = is_standalone_registration
     return render(request, "pages/hackathon_submit.html", context)
+
+
+def hackathon_registration_success(request, submission_id):
+    submission = get_object_or_404(HackathonIdeaSubmission, submission_id=submission_id)
+    return render(
+        request,
+        "pages/hackathon_registration_success.html",
+        _base_context("events", submission=submission),
+    )
 
 
 ENQUIRY_LABELS = dict(Enquiry.TYPE_CHOICES)
