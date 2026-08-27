@@ -1,8 +1,35 @@
 {% extends "base.html" %}{% load static %}
 {% block title %}Emerging Tech Academy — DigiNorth{% endblock %}
 {% block content %}
-<section class="dn-academy-hero"><div class="dn-academy-hero__copy"><p class="dn-label"><span></span> DIGINORTH EMERGING TECHNOLOGIES ACADEMY</p><h1>Learn practical skills. <em>Become capable of building.</em></h1><p class="dn-lede">The Academy connects learning to practice, public work, Community collaboration, and BuildLab.</p></div><img src="{% static 'images/optimized/academy-collaboration.webp' %}" width="1080" height="737" fetchpriority="high" alt="People collaborating in a DigiNorth learning environment"></section>
+<section class="dn-academy-hero">
+  <div class="dn-academy-hero__copy">
+    <p class="dn-label"><span></span> DIGINORTH EMERGING TECHNOLOGIES ACADEMY</p>
+    <h1>Learn practical skills. <em>Become capable of building.</em></h1>
+    <p class="dn-lede">The Academy connects learning to practice, public work, Community collaboration, and BuildLab.</p>
+  </div>
+  <div class="dn-academy-hero__visual" aria-hidden="true">
+    <div class="dn-learning-blueprint">
+      <div class="dn-learning-blueprint__top"><span>Learning path / practical progression</span><strong>01 → 04</strong></div>
+      <div class="dn-learning-blueprint__track">
+        <article class="dn-learning-blueprint__step"><b>01</b><span><strong>Learn</strong><small>Guided foundations and shared context</small></span><span>Foundation</span></article>
+        <article class="dn-learning-blueprint__step"><b>02</b><span><strong>Practise</strong><small>Apply knowledge to real tasks</small></span><span>Applied</span></article>
+        <article class="dn-learning-blueprint__step"><b>03</b><span><strong>Build</strong><small>Create working solutions with others</small></span><span>Working</span></article>
+        <article class="dn-learning-blueprint__step"><b>04</b><span><strong>Demonstrate</strong><small>Explain and show what was built</small></span><span>Visible</span></article>
+      </div>
+      <div class="dn-learning-blueprint__output"><span>Capability output</span><strong>Working knowledge becomes demonstrable work.</strong></div>
+    </div>
+  </div>
+</section>
 <section class="dn-progression" aria-labelledby="academy-path-title"><div class="shell"><h2 class="sr-only" id="academy-path-title">Academy progression</h2><ol><li><b>01</b><div><strong>Learn</strong><p>Build foundational skills through guided, practical learning.</p></div></li><li><b>02</b><div><strong>Practise</strong><p>Apply what you learn to real tasks and strengthen by doing.</p></div></li><li><b>03</b><div><strong>Build</strong><p>Create working solutions with others in BuildLab.</p></div></li><li><b>04</b><div><strong>Demonstrate</strong><p>Share your work through public projects and collaboration.</p></div></li></ol></div></section>
-<section class="dn-academy-principle"><div class="shell dn-academy-principle__grid"><img src="{% static 'images/optimized/academy-practical.webp' %}" width="1082" height="738" loading="lazy" alt="A practical DigiNorth Academy workshop with laptops"><div><h2>The goal is capability—<em>not attendance or certificates alone.</em></h2><p>We focus on what you can do and the value you create with others. Learning is social, practice is public, and solutions are built together.</p><div class="dn-action-list"><a href="{% url 'pages:enquiry' 'academy' %}"><span>Academy enquiry</span><strong>Register interest in Academy</strong></a><a href="{% url 'pages:community' %}"><span>Bridge to Community</span><strong>Connect and collaborate</strong></a></div></div></div></section>
+<section class="dn-academy-principle"><div class="shell dn-academy-principle__grid">
+  <div class="dn-capability-board" aria-label="How DigiNorth thinks about practical capability">
+    <p>Capability check</p>
+    <article><b>01</b><span><strong>Can explain it</strong><small>Understand the idea well enough to communicate it clearly.</small></span></article>
+    <article><b>02</b><span><strong>Can apply it</strong><small>Use the idea in a practical task rather than only recalling theory.</small></span></article>
+    <article><b>03</b><span><strong>Can build with it</strong><small>Turn knowledge into something that works with other people.</small></span></article>
+    <article><b>04</b><span><strong>Can demonstrate it</strong><small>Show the work, explain decisions, and make learning visible.</small></span></article>
+  </div>
+  <div><h2>The goal is capability—<em>not attendance or certificates alone.</em></h2><p>We focus on what you can do and the value you create with others. Learning is social, practice is public, and solutions are built together.</p><div class="dn-action-list"><a href="{% url 'pages:enquiry' 'academy' %}"><span>Academy enquiry</span><strong>Register interest in Academy</strong></a><a href="{% url 'pages:community' %}"><span>Bridge to Community</span><strong>Connect and collaborate</strong></a></div></div>
+</div></section>
 {% if programmes %}<section class="dn-records"><div class="shell"><div class="dn-section-intro"><p class="dn-label"><span></span> Published programmes</p><h2>Current Academy information.</h2></div><div class="dn-record-grid">{% for programme in programmes %}<article class="dn-record"><p class="dn-label">{{ programme.get_status_display }}</p><h3>{{ programme.name }}</h3><p>{{ programme.summary }}</p><dl>{% if programme.duration %}<div><dt>Duration</dt><dd>{{ programme.duration }}</dd></div>{% endif %}{% if programme.level %}<div><dt>Level</dt><dd>{{ programme.level }}</dd></div>{% endif %}{% if programme.format %}<div><dt>Format</dt><dd>{{ programme.format }}</dd></div>{% endif %}</dl>{% if programme.applications_open %}<a class="dn-text-link" href="{% url 'pages:enquiry' 'academy' %}">Apply <span aria-hidden="true">→</span></a>{% endif %}</article>{% endfor %}</div></div></section>{% endif %}
 {% endblock %}
