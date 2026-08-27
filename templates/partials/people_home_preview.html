@@ -1,33 +1,61 @@
 {% load static %}
-<section class="section people-editorial people-home-preview" aria-labelledby="people-home-title">
+<link rel="stylesheet" href="{% static 'css/public-leadership-home.css' %}">
+<section class="section people-editorial people-home-preview leadership-home" aria-labelledby="people-home-title">
   <div class="shell">
-    <div class="people-editorial__head">
+    <div class="people-editorial__head leadership-home__head">
       <div>
-        <p class="eyebrow">People // DigiNorth</p>
-        <h2 id="people-home-title">Technology ecosystems are built by <span>people.</span></h2>
-        <div class="people-editorial__meta"><span>Shared direction</span><span>Practical contribution</span><span>Visible responsibility</span></div>
+        <p class="eyebrow">People // Leadership</p>
+        <h2 id="people-home-title">The people helping shape <span>DigiNorth's direction.</span></h2>
+        <div class="people-editorial__meta">
+          <span>Leadership</span>
+          <span>Technology capability</span>
+          <span>Partnerships</span>
+        </div>
       </div>
-      <p>DigiNorth is not only a collection of programmes. It is people coordinating community, learning, technology, projects, partnerships, and the everyday work required to make opportunity easier to reach.</p>
+      <p>DigiNorth is strengthened by leaders building technology capability, partnerships, and long-term institutional direction across the ecosystem.</p>
     </div>
 
-    <div class="people-mosaic" aria-label="DigiNorth people preview">
-      <figure class="people-mosaic__item people-mosaic__item--tight">
-        <img src="{% static 'images/people/team-01.webp' %}" alt="DigiNorth team portrait" width="900" height="1200" loading="lazy">
-        <figcaption class="people-mosaic__label"><span><b>01 / People</b><strong>Different perspectives.</strong></span><small>One connected ecosystem.</small></figcaption>
+    <div class="leadership-showcase" aria-label="DigiNorth leadership">
+      <figure class="leadership-showcase__person leadership-showcase__person--founder">
+        <img src="{% static 'images/people/home-doyin.webp' %}" alt="Doyin Akerele" width="900" height="1125" loading="lazy">
+        <figcaption class="leadership-showcase__identity">
+          <span class="leadership-showcase__index">01 / Founder</span>
+          <h3>Doyin Akerele</h3>
+          <p>Founder <span aria-hidden="true">·</span> Nethawk Solutions</p>
+        </figcaption>
       </figure>
-      <figure class="people-mosaic__item people-mosaic__item--chest">
-        <img src="{% static 'images/people/team-02.webp' %}" alt="DigiNorth team portrait" width="900" height="1200" loading="lazy">
-        <figcaption class="people-mosaic__label"><span><b>02 / People</b><strong>Shared direction.</strong></span><small>Build with intention.</small></figcaption>
-      </figure>
-      <figure class="people-mosaic__item people-mosaic__item--head">
-        <img src="{% static 'images/people/team-03.webp' %}" alt="DigiNorth team portrait" width="900" height="1200" loading="lazy">
-        <figcaption class="people-mosaic__label"><span><b>03 / People</b><strong>Practical contribution.</strong></span><small>Move useful work forward.</small></figcaption>
-      </figure>
+
+      <div class="leadership-showcase__stack">
+        <figure class="leadership-showcase__person leadership-showcase__person--olamide">
+          <img src="{% static 'images/people/home-olamide.webp' %}" alt="Olamide" width="900" height="1125" loading="lazy">
+          <figcaption class="leadership-showcase__identity">
+            <span class="leadership-showcase__index">02 / Leadership</span>
+            <h3>Olamide</h3>
+            <p>Managing Director <span aria-hidden="true">·</span> Nethawk Solutions</p>
+          </figcaption>
+        </figure>
+
+        <figure class="leadership-showcase__person leadership-showcase__person--ovidi">
+          <img src="{% static 'images/people/home-ovidi.webp' %}" alt="Ovidi" width="900" height="1125" loading="lazy">
+          <figcaption class="leadership-showcase__identity">
+            <span class="leadership-showcase__index">03 / Leadership</span>
+            <h3>Ovidi</h3>
+            <p>Chief Executive Officer <span aria-hidden="true">·</span> Digi02 Tech Systems</p>
+          </figcaption>
+        </figure>
+      </div>
     </div>
 
-    <div class="people-home-preview__footer">
-      <p>The portraits introduce the human layer of the ecosystem. Published names, roles, biographies, and public links remain sourced from the approved leadership records rather than being invented in the layout.</p>
-      <a class="button button--secondary" href="{% url 'pages:leadership' %}">Meet the team →</a>
+    <div class="leadership-home__rail" aria-label="Leadership structure">
+      <span><b>01</b> Founding</span>
+      <span><b>02</b> Executive leadership</span>
+      <span><b>03</b> Technology leadership</span>
+      <span><b>04</b> Partnerships</span>
+    </div>
+
+    <div class="people-home-preview__footer leadership-home__footer">
+      <p>Leadership is one layer of a wider network of builders, programme teams, mentors, partners, and contributors shaping DigiNorth.</p>
+      <a class="button button--secondary" href="{% url 'pages:leadership' %}">See the full team →</a>
     </div>
   </div>
 </section>
