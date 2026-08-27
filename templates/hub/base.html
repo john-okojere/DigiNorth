@@ -1,0 +1,101 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>{% block title %}DigiNorth Hub{% endblock %}</title>
+  <meta name="theme-color" content="#0B1220">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/member-hub.css' %}">
+  <script src="{% static 'js/member-hub.js' %}" defer></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="hub-page">
+  <a class="hub-skip" href="#hub-main">Skip to main content</a>
+
+  <div class="hub-shell">
+    <aside class="hub-sidebar" aria-label="Member Hub navigation">
+      <div class="hub-sidebar__top">
+        <a class="hub-brand" href="{% url 'hub:home' %}" aria-label="DigiNorth Hub home">
+          <img src="{% static 'images/digi.png' %}" width="38" height="38" alt="">
+          <span class="hub-brand__text">Digi<span>North</span></span>
+        </a>
+        <p class="hub-brand__sub">MEMBER HUB</p>
+      </div>
+
+      <nav class="hub-nav">
+        <section class="hub-nav__group" aria-labelledby="hub-nav-main">
+          <h2 id="hub-nav-main">01 // HUB</h2>
+          <a class="hub-nav__item hub-nav__item--active" href="{% url 'hub:home' %}" aria-current="page">
+            <span class="hub-nav__index">01</span><span>Home</span>
+          </a>
+          <span class="hub-nav__item hub-nav__item--future"><span class="hub-nav__index">02</span><span>Community</span></span>
+          <span class="hub-nav__item hub-nav__item--future"><span class="hub-nav__index">03</span><span>Messages</span></span>
+          <span class="hub-nav__item hub-nav__item--future"><span class="hub-nav__index">04</span><span>Projects</span></span>
+          <span class="hub-nav__item hub-nav__item--future"><span class="hub-nav__index">05</span><span>Spaces</span></span>
+        </section>
+
+        <section class="hub-nav__group" aria-labelledby="hub-nav-discover">
+          <h2 id="hub-nav-discover">02 // DISCOVER</h2>
+          <a class="hub-nav__item" href="{% url 'pages:events' %}"><span class="hub-nav__index">06</span><span>Events</span></a>
+          <span class="hub-nav__item hub-nav__item--future"><span class="hub-nav__index">07</span><span>Opportunities</span></span>
+        </section>
+
+        <section class="hub-nav__group" aria-labelledby="hub-nav-programmes">
+          <h2 id="hub-nav-programmes">03 // PROGRAMMES</h2>
+          <a class="hub-nav__item" href="{% url 'pages:academy' %}"><span class="hub-nav__index">08</span><span>Academy</span></a>
+          <a class="hub-nav__item" href="{% url 'pages:buildlab' %}"><span class="hub-nav__index">09</span><span>BuildLab</span></a>
+        </section>
+      </nav>
+
+      <div class="hub-sidebar__footer">
+        <div class="hub-member-chip">
+          <span class="hub-avatar" aria-hidden="true">{{ member_initials }}</span>
+          <span><strong>{{ member_name }}</strong><small>Member</small></span>
+        </div>
+        <form method="post" action="{% url 'hub:logout' %}">
+          {% csrf_token %}
+          <button class="hub-signout" type="submit">Sign out</button>
+        </form>
+      </div>
+    </aside>
+
+    <div class="hub-app">
+      <header class="hub-topbar">
+        <div class="hub-topbar__identity">
+          <span class="hub-kicker">DN // MEMBER HUB</span>
+        </div>
+
+        <form class="hub-search" action="{% url 'pages:projects' %}" method="get" role="search">
+          <label class="hub-sr-only" for="hub-search-input">Search DigiNorth projects</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+          <input id="hub-search-input" name="q" type="search" placeholder="Search DigiNorth projects..." autocomplete="off">
+          <kbd>Ctrl K</kbd>
+        </form>
+
+        <div class="hub-topbar__actions">
+          <a class="hub-create" href="{% url 'pages:submit_update' %}"><span aria-hidden="true">+</span> Create</a>
+          <a class="hub-top-avatar" href="{% url 'pages:home' %}" aria-label="Open DigiNorth public website">{{ member_initials }}</a>
+        </div>
+      </header>
+
+      <main id="hub-main" class="hub-main" tabindex="-1">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <nav class="hub-mobile-nav" aria-label="Mobile Member Hub navigation">
+    <a class="is-active" href="{% url 'hub:home' %}" aria-current="page"><span>Home</span></a>
+    <span aria-disabled="true">Community</span>
+    <a class="hub-mobile-create" href="{% url 'pages:submit_update' %}" aria-label="Create update">+</a>
+    <span aria-disabled="true">Messages</span>
+    <span aria-disabled="true">Me</span>
+  </nav>
+
+  <div class="hub-toast" data-hub-toast role="status" aria-live="polite" hidden></div>
+</body>
+</html>
