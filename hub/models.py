@@ -26,7 +26,12 @@ class DailyClockIn(models.Model):
                 name="unique_hub_clock_in_per_user_day",
             )
         ]
-        indexes = [models.Index(fields=["date", "user"])]
+        indexes = [
+            models.Index(
+                fields=["date", "user"],
+                name="hub_clock_date_user_idx",
+            )
+        ]
 
     def __str__(self):
         return f"{self.user} — {self.date} @ {self.clocked_in_at:%H:%M}"
