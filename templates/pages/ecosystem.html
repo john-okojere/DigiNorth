@@ -1,24 +1,30 @@
 {% extends "base.html" %}{% load static %}
 {% block title %}The DigiNorth Ecosystem{% endblock %}
 {% block content %}
-<section class="ref-eco-hero">
-  <div class="ref-eco-copy">
-    <p class="ref-label">DN // ECOSYSTEM · CONNECTED PATHWAYS</p>
-    <h1 class="ref-display">One system for people to <em>learn, connect, build,</em> and <em>launch.</em></h1>
-    <p class="ref-copy">DigiNorth connects people to community, practical learning, product development, and opportunities—so talent from the North can solve local problems and compete globally.</p>
-  </div>
-  <div class="ref-eco-map ref-grid-bg" aria-label="Connected DigiNorth ecosystem pathway">
-    <div class="ref-eco-nodes">
-      <div class="ref-eco-node"><a href="{% url 'pages:community' %}"><span class="ref-eco-node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm7-1a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.5 20v-1.5A4.5 4.5 0 0 1 7 14h3a4.5 4.5 0 0 1 4.5 4.5V20m1-6h1.5a4.5 4.5 0 0 1 4.5 4.5V20"/></svg></span><strong>Community</strong><small>Discover & connect</small></a></div>
-      <div class="ref-eco-node"><a href="{% url 'pages:academy' %}"><span class="ref-eco-node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m3 9 9-5 9 5-9 5-9-5Zm4 3.2V17c2.9 2.1 7.1 2.1 10 0v-4.8M21 9v6"/></svg></span><strong>Academy</strong><small>Learn & practise</small></a></div>
-      <div class="ref-eco-node"><a href="{% url 'pages:buildlab' %}"><span class="ref-eco-node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14.5 5.5a5 5 0 0 0-6.6 6.6L3 17l4 4 4.9-4.9a5 5 0 0 0 6.6-6.6l-3 3-4-4 3-3Z"/></svg></span><strong>BuildLab</strong><small>Build & launch</small></a></div>
-      <div class="ref-eco-node"><a href="{% url 'pages:projects' %}"><span class="ref-eco-node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m8.5 7-5 5 5 5m7-10 5 5-5 5M14 4l-4 16"/></svg></span><strong>Projects</strong><small>Solve real problems</small></a></div>
-      <div class="ref-eco-node"><a href="{% url 'pages:events' %}"><span class="ref-eco-node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8h16v11H4V8Zm4 0V5h8v3M3 12h18M9 12v2h6v-2"/></svg></span><strong>Opportunities</strong><small>Grow your career</small></a></div>
+<section class="vibe-eco-hero ref-grid-bg">
+  <div class="vibe-eco-glow" aria-hidden="true"></div>
+  <div class="ref-shell vibe-eco-hero__grid">
+    <div class="vibe-eco-copy">
+      <span class="vibe-hero-pill">DN // CONNECTED ECOSYSTEM</span>
+      <h1>One system for people to <em>learn, connect, build,</em> and launch.</h1>
+      <p>DigiNorth connects community, practical learning, problem validation, public work, and opportunities so each part of the ecosystem can hand useful progress to the next.</p>
+      <div class="vibe-eco-actions"><a class="button button--light" href="#ecosystem-entry">Find your place</a><a class="dn-text-link" href="{% url 'pages:community_register' %}">Join DigiNorth <span>→</span></a></div>
+      <div class="vibe-eco-principles" aria-label="Ecosystem principles"><span>Open entry</span><span>Connected pathways</span><span>Return loop</span></div>
     </div>
-    <div class="ref-eco-loop"><span>Learn</span><span>Build</span><span>Contribute</span><span>Return</span></div>
+    <div class="vibe-eco-architecture" aria-label="Connected DigiNorth ecosystem pathway">
+      <div class="vibe-eco-architecture__label">Discover</div>
+      <div class="vibe-eco-node-row">
+        <a class="vibe-eco-node" href="{% url 'pages:community' %}"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm7-1a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.5 20v-1.5A4.5 4.5 0 0 1 7 14h3a4.5 4.5 0 0 1 4.5 4.5V20m1-6h1.5a4.5 4.5 0 0 1 4.5 4.5V20"/></svg></span><strong>Community</strong><small>Discover & connect</small></a>
+        <a class="vibe-eco-node" href="{% url 'pages:academy' %}"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m3 9 9-5 9 5-9 5-9-5Zm4 3.2V17c2.9 2.1 7.1 2.1 10 0v-4.8M21 9v6"/></svg></span><strong>Academy</strong><small>Learn & practise</small></a>
+        <a class="vibe-eco-node" href="{% url 'pages:buildlab' %}"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14.5 5.5a5 5 0 0 0-6.6 6.6L3 17l4 4 4.9-4.9a5 5 0 0 0 6.6-6.6l-3 3-4-4 3-3Z"/></svg></span><strong>BuildLab</strong><small>Validate & build</small></a>
+        <a class="vibe-eco-node" href="{% url 'pages:projects' %}"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m8.5 7-5 5 5 5m7-10 5 5-5 5M14 4l-4 16"/></svg></span><strong>Projects</strong><small>Publish approved work</small></a>
+        <a class="vibe-eco-node" href="{% url 'pages:events' %}"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8h16v11H4V8Zm4 0V5h8v3M3 12h18M9 12v2h6v-2"/></svg></span><strong>Opportunities</strong><small>Meet, show & connect</small></a>
+      </div>
+      <div class="vibe-eco-loop" aria-label="Ecosystem return loop"><span>Learn</span><span>Build</span><span>Contribute</span><span>Return</span></div>
+    </div>
   </div>
 </section>
-<section class="ref-eco-cards">
+<section class="ref-eco-cards" id="ecosystem-pathways">
   <div class="ref-shell">
     <div class="ref-eco-cards__rail" aria-hidden="true"></div>
     <div class="ref-eco-cards__grid">
@@ -28,7 +34,7 @@
     </div>
   </div>
 </section>
-<section class="eco-entry ref-grid-bg">
+<section class="eco-entry ref-grid-bg" id="ecosystem-entry">
   <div class="ref-shell">
     <div class="eco-entry__head"><div><p class="ref-label">Find your place in the ecosystem</p><h2>Start with what you need <em>right now.</em></h2></div><p>You do not have to move through DigiNorth in one fixed order. Choose the part of the ecosystem that matches your next useful step, then move across the system as your needs change.</p></div>
     <div class="eco-entry__grid">
