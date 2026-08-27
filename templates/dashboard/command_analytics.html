@@ -1,53 +1,53 @@
 {% extends 'dashboard/command_base.html' %}
 {% load static %}
 {% block title %}Analytics & Insights | Command Centre{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/command-centre-insights.css' %}">{% endblock %}
 
 {% block content %}
-<div class="page-header">
+<div class="page-header analytics-header">
     <span class="page-eyebrow">System / analytics</span>
-    <h1 class="page-title">Analytics <span class="page-title-dot"></span></h1>
-    <p class="page-subtitle">Ecosystem metrics, hackathon submissions, and real judging insights.</p>
+    <h1 class="page-title">Analytics</h1>
+    <p class="page-subtitle">Track ecosystem reach, submission conversion and judging outcomes using live operational records.</p>
 </div>
 
-<!-- 1. STATS OVERVIEW (4 KEY METRICS) -->
-<div class="stat-grid" style="margin-bottom: 24px;">
-    <div class="stat-card">
+<div class="stat-grid analytics-kpis">
+    <article class="stat-card">
         <div class="stat-header">
             <div class="stat-icon-wrapper" style="background:rgba(0,163,255,0.12); color:var(--primary);">
                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
             </div>
             <div class="stat-info">
                 <div class="stat-value">{{ total_community }}</div>
-                <div class="stat-label">Total Community Members</div>
+                <div class="stat-label">Community members</div>
             </div>
         </div>
-    </div>
+    </article>
 
-    <div class="stat-card">
+    <article class="stat-card">
         <div class="stat-header">
             <div class="stat-icon-wrapper" style="background:rgba(99,102,241,0.12); color:#818cf8;">
                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
             <div class="stat-info">
                 <div class="stat-value">{{ total_ideas }}</div>
-                <div class="stat-label">Hackathon Submissions</div>
+                <div class="stat-label">Submissions</div>
             </div>
         </div>
-    </div>
-    
-    <div class="stat-card">
+    </article>
+
+    <article class="stat-card">
         <div class="stat-header">
             <div class="stat-icon-wrapper" style="background:rgba(245,158,11,0.12); color:#fbbf24;">
                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
             <div class="stat-info">
                 <div class="stat-value">{{ under_review_count }}</div>
-                <div class="stat-label">Under Review</div>
+                <div class="stat-label">Under review</div>
             </div>
         </div>
-    </div>
-    
-    <div class="stat-card">
+    </article>
+
+    <article class="stat-card">
         <div class="stat-header">
             <div class="stat-icon-wrapper" style="background:rgba(16,185,129,0.12); color:#34d399;">
                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -57,60 +57,63 @@
                 <div class="stat-label">Shortlisted</div>
             </div>
         </div>
-    </div>
+    </article>
 </div>
 
-<!-- 2. SUBMISSION PIPELINE STRIP -->
-<div class="cmd-card" style="margin-bottom: 24px;">
+<section class="cmd-card analytics-pipeline" style="margin-bottom: 24px;">
     <div class="cmd-card-header">
-        <h3 class="cmd-card-title">Submission Pipeline Flow</h3>
+        <div>
+            <h2 class="cmd-card-title">Submission conversion</h2>
+            <p class="field-help" style="margin:3px 0 0;">How current submissions are progressing through selection.</p>
+        </div>
+        <span class="badge badge-gray">Live pipeline</span>
     </div>
-    <div class="pipeline-scroll"><div class="pipeline-strip">
-        <div class="pipeline-step">
-            <div class="step-label">Submitted</div>
-            <div class="step-count">{{ total_ideas }}</div>
-            <div class="step-pct">{% if total_ideas %}100%{% else %}No submissions yet{% endif %}</div>
+    <div class="pipeline-scroll">
+        <div class="pipeline-strip">
+            <div class="pipeline-step">
+                <div class="step-label">Submitted</div>
+                <div class="step-count">{{ total_ideas }}</div>
+                <div class="step-pct">{% if total_ideas %}100%{% else %}No submissions yet{% endif %}</div>
+            </div>
+            <div class="pipeline-arrow">&rarr;</div>
+            <div class="pipeline-step">
+                <div class="step-label">Under Review</div>
+                <div class="step-count">{{ under_review_count }}</div>
+                <div class="step-pct">{% if total_ideas %}{% widthratio under_review_count total_ideas 100 %}%{% else %}0%{% endif %}</div>
+            </div>
+            <div class="pipeline-arrow">&rarr;</div>
+            <div class="pipeline-step">
+                <div class="step-label">Shortlisted</div>
+                <div class="step-count">{{ shortlisted_count }}</div>
+                <div class="step-pct">{% if total_ideas %}{% widthratio shortlisted_count total_ideas 100 %}%{% else %}0%{% endif %}</div>
+            </div>
+            <div class="pipeline-arrow">&rarr;</div>
+            <div class="pipeline-step">
+                <div class="step-label">Finalist</div>
+                <div class="step-count">{{ finalists_count }}</div>
+                <div class="step-pct">{% if total_ideas %}{% widthratio finalists_count total_ideas 100 %}%{% else %}0%{% endif %}</div>
+            </div>
+            <div class="pipeline-arrow">&rarr;</div>
+            <div class="pipeline-step">
+                <div class="step-label">Winner</div>
+                <div class="step-count">{{ winners_count }}</div>
+                <div class="step-pct">{% if total_ideas %}{% widthratio winners_count total_ideas 100 %}%{% else %}0%{% endif %}</div>
+            </div>
         </div>
-        <div class="pipeline-arrow">&rarr;</div>
-        <div class="pipeline-step">
-            <div class="step-label">Under Review</div>
-            <div class="step-count">{{ under_review_count }}</div>
-            <div class="step-pct">{% if total_ideas %}{% widthratio under_review_count total_ideas 100 %}%{% else %}0%{% endif %}</div>
-        </div>
-        <div class="pipeline-arrow">&rarr;</div>
-        <div class="pipeline-step">
-            <div class="step-label">Shortlisted</div>
-            <div class="step-count">{{ shortlisted_count }}</div>
-            <div class="step-pct">{% if total_ideas %}{% widthratio shortlisted_count total_ideas 100 %}%{% else %}0%{% endif %}</div>
-        </div>
-        <div class="pipeline-arrow">&rarr;</div>
-        <div class="pipeline-step">
-            <div class="step-label">Finalist</div>
-            <div class="step-count">{{ finalists_count }}</div>
-            <div class="step-pct">{% if total_ideas %}{% widthratio finalists_count total_ideas 100 %}%{% else %}0%{% endif %}</div>
-        </div>
-        <div class="pipeline-arrow">&rarr;</div>
-        <div class="pipeline-step">
-            <div class="step-label">Winner</div>
-            <div class="step-count">{{ winners_count }}</div>
-            <div class="step-pct">{% if total_ideas %}{% widthratio winners_count total_ideas 100 %}%{% else %}0%{% endif %}</div>
-        </div>
-    </div></div>
-</div>
+    </div>
+</section>
 
-<!-- 3. TOP IDEAS & REGIONAL REACH GRID -->
-<div class="dashboard-two-col" style="margin-bottom: 24px;">
-    <!-- TOP IDEAS -->
-    <div class="cmd-card">
+<div class="analytics-insight-grid">
+    <section class="cmd-card">
         <div class="cmd-card-header">
             <div>
-                <h3 class="cmd-card-title">Top Ideas</h3>
-                <p class="field-help" style="margin:2px 0 0;">Ranked from real judging scores</p>
+                <h2 class="cmd-card-title">Leading ideas</h2>
+                <p class="field-help" style="margin:3px 0 0;">Ranked only from saved judging scores.</p>
             </div>
-            <a href="{% url 'pages:dashboard_command_judging' %}" class="btn-cmd btn-cmd-secondary" style="padding:4px 10px; font-size:11px;">Leaderboard &rarr;</a>
+            <a href="{% url 'pages:dashboard_command_judging' %}" class="btn-cmd btn-cmd-secondary">Open leaderboard &rarr;</a>
         </div>
-        <div style="overflow-x:auto;">
-            <table class="cmd-table">
+        <div class="table-shell">
+            <table class="cmd-table analytics-top-table">
                 <thead>
                     <tr>
                         <th>Rank</th>
@@ -122,58 +125,53 @@
                 <tbody>
                     {% for idea in top_ideas %}
                     <tr>
-                        <td><span style="font-family:var(--font-mono); font-weight:800; color:var(--primary);">#{{ forloop.counter }}</span></td>
+                        <td><span class="analytics-rank">#{{ forloop.counter }}</span></td>
                         <td>
-                            <a href="{% url 'pages:dashboard_command_judging' %}?submission_id={{ idea.pk }}" style="font-weight:700; color:var(--text-dark); text-decoration:none;">{{ idea.idea_title|truncatechars:35 }}</a>
-                            <div style="font-size:11px; color:var(--text-muted);">{{ idea.full_name }}</div>
+                            <a href="{% url 'pages:dashboard_command_judging' %}?submission_id={{ idea.pk }}" class="analytics-idea-link">{{ idea.idea_title|truncatechars:35 }}</a>
+                            <div class="field-help">{{ idea.full_name }}</div>
                         </td>
                         <td><span class="badge badge-purple">{{ idea.category }}</span></td>
-                        <td style="font-family:var(--font-mono); font-weight:800; color:var(--primary);">{{ idea.score }}/100</td>
+                        <td><strong class="analytics-score">{{ idea.score }}/100</strong></td>
                     </tr>
                     {% empty %}
-                    <tr>
-                        <td colspan="4"><div class="empty-state"><h3>No scored ideas yet</h3><p>Evaluations submitted by reviewers will generate scores here.</p></div></td>
-                    </tr>
+                    <tr><td colspan="4"><div class="empty-state"><h3>No scored ideas yet</h3><p>Completed evaluations will generate the leaderboard.</p></div></td></tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
-    </div>
+    </section>
 
-    <!-- REGIONAL REACH (COMPACT) -->
-    <div class="cmd-card">
+    <section class="cmd-card regional-reach-card">
         <div class="cmd-card-header">
-            <h3 class="cmd-card-title">Regional Reach</h3>
-            <span class="badge badge-gray">Community distribution</span>
+            <div>
+                <h2 class="cmd-card-title">Regional reach</h2>
+                <p class="field-help" style="margin:3px 0 0;">Distribution from recorded community locations.</p>
+            </div>
         </div>
-        <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="regional-reach-list">
             {% for r in regions %}
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:rgba(255,255,255,0.02); border:1px solid var(--border-color); border-radius:8px;">
-                <div style="display:flex; align-items:center; gap:10px;">
-                    <div style="width:8px; height:8px; border-radius:50%; background:{{ r.color }};"></div>
-                    <span style="font-weight:600; font-size:13px; color:var(--text-dark);">{{ r.name }}</span>
+            <div class="regional-reach-row" style="--region-width: {{ r.pct }}%;">
+                <div class="regional-reach-meta">
+                    <div class="regional-reach-name"><span class="regional-dot" style="background:{{ r.color }};"></span>{{ r.name }}</div>
+                    <div class="regional-reach-value"><strong>{{ r.count }}</strong><span>{{ r.pct }}%</span></div>
                 </div>
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <span style="font-family:var(--font-mono); font-weight:700; font-size:13px; color:var(--text-dark);">{{ r.count }}</span>
-                    <span style="font-size:11px; color:var(--text-muted); width:40px; text-align:right;">{{ r.pct }}%</span>
-                </div>
+                <div class="regional-track" aria-hidden="true"><span class="regional-fill"></span></div>
             </div>
             {% empty %}
             <div class="empty-state"><h3>No location data</h3><p>Community location distributions will appear here.</p></div>
             {% endfor %}
         </div>
-    </div>
+    </section>
 </div>
 
-<!-- 4. TEAMS & IDEAS TABLE -->
-<div class="cmd-card">
+<section class="cmd-card analytics-records-card">
     <div class="cmd-card-header">
         <div>
-            <h3 class="cmd-card-title">Teams & Ideas Overview</h3>
-            <p class="field-help" style="margin:2px 0 0;">All real hackathon submissions and status tracking</p>
+            <h2 class="cmd-card-title">Submission records</h2>
+            <p class="field-help" style="margin:3px 0 0;">Operational status and scoring across every current hackathon entry.</p>
         </div>
     </div>
-    <div style="overflow-x:auto;">
+    <div class="table-shell">
         <table class="cmd-table">
             <thead>
                 <tr>
@@ -189,40 +187,26 @@
                 <tr>
                     <td>
                         <div style="font-weight:700; color:var(--text-dark);">{{ submission.team_name|default:submission.full_name }}</div>
-                        <div style="font-size:11px; color:var(--text-muted); font-family:var(--font-mono);">{{ submission.submission_id }}</div>
+                        <div class="field-help" style="font-family:var(--font-mono);">{{ submission.submission_id }}</div>
                     </td>
-                    <td>
-                        <a href="{% url 'pages:dashboard_command_judging' %}?submission_id={{ submission.pk }}" style="color:var(--text-dark); text-decoration:none; font-weight:600;">{{ submission.idea_title|truncatechars:45 }}</a>
-                    </td>
+                    <td><a href="{% url 'pages:dashboard_command_judging' %}?submission_id={{ submission.pk }}" class="analytics-idea-link">{{ submission.idea_title|truncatechars:45 }}</a></td>
                     <td><span class="badge badge-purple">{{ submission.category }}</span></td>
-                    <td style="font-family:var(--font-mono); font-weight:700;">
-                        {% if submission.score > 0 %}
-                            <span style="color:var(--primary); font-weight:800;">{{ submission.score }}/100</span>
-                        {% else %}
-                            <span style="color:var(--text-muted);">Not reviewed</span>
-                        {% endif %}
+                    <td style="font-family:var(--font-mono);">
+                        {% if submission.score > 0 %}<strong class="analytics-score">{{ submission.score }}/100</strong>{% else %}<span class="field-help">Not reviewed</span>{% endif %}
                     </td>
                     <td>
-                        {% if submission.status == 'winner' %}
-                            <span class="badge badge-green">Winner</span>
-                        {% elif submission.status == 'finalist' %}
-                            <span class="badge badge-purple">Finalist</span>
-                        {% elif submission.status == 'shortlisted' %}
-                            <span class="badge badge-blue">Shortlisted</span>
-                        {% elif submission.status == 'under_review' %}
-                            <span class="badge badge-amber">Under Review</span>
-                        {% else %}
-                            <span class="badge badge-gray">{{ submission.get_status_display }}</span>
-                        {% endif %}
+                        {% if submission.status == 'winner' %}<span class="badge badge-green">Winner</span>
+                        {% elif submission.status == 'finalist' %}<span class="badge badge-purple">Finalist</span>
+                        {% elif submission.status == 'shortlisted' %}<span class="badge badge-blue">Shortlisted</span>
+                        {% elif submission.status == 'under_review' %}<span class="badge badge-amber">Under Review</span>
+                        {% else %}<span class="badge badge-gray">{{ submission.get_status_display }}</span>{% endif %}
                     </td>
                 </tr>
                 {% empty %}
-                <tr>
-                    <td colspan="5"><div class="empty-state"><h3>No submissions found</h3><p>Hackathon submissions will populate this operational view.</p></div></td>
-                </tr>
+                <tr><td colspan="5"><div class="empty-state"><h3>No submissions found</h3><p>Hackathon submissions will populate this operational view.</p></div></td></tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
-</div>
+</section>
 {% endblock %}
