@@ -121,8 +121,6 @@
 
 {% if featured_projects %}<section class="section section--surface"><div class="shell"><div class="section-head"><div><p class="eyebrow">BuildLab signal</p><h2>What the ecosystem is building.</h2></div><a class="button button--secondary" href="{% url 'pages:projects' %}">View all projects</a></div><div class="grid grid--3">{% for project in featured_projects %}{% include "partials/project_card.html" %}{% endfor %}</div></div></section>{% endif %}
 
-{% if featured_leaders %}<section class="section"><div class="shell"><div class="section-head"><div><p class="eyebrow">Leadership</p><h2>People shaping the pathways.</h2><p>DigiNorth is built by people coordinating community, learning, technology, AI and data, and ecosystem development.</p></div><a class="button button--secondary" href="{% url 'pages:leadership' %}">Meet the full team</a></div><div class="leadership-grid leadership-grid--home">{% for leader in featured_leaders %}{% include "partials/leadership_card.html" %}{% endfor %}</div></div></section>{% endif %}
-
 {% if latest_stories %}<section class="section section--surface"><div class="shell"><div class="section-head"><div><p class="eyebrow">From inside the ecosystem</p><h2>Stories, lessons, and field notes.</h2></div><a class="button button--secondary" href="{% url 'pages:stories' %}">Read all stories</a></div><div class="grid grid--3">{% for story in latest_stories %}{% include "partials/story_card.html" %}{% endfor %}</div></div></section>{% endif %}
 
 <section class="section">
@@ -132,6 +130,8 @@
     <div class="powered-logo powered-logo--digi"><img src="{% static 'images/digi02.svg' %}" alt="Digi02 Tech Systems" width="320" height="96" loading="lazy"></div>
   </div>
 </section>
+
+{% include "partials/people_home_preview.html" %}
 
 <section class="section section--night"><div class="shell"><div class="section-head"><div><p class="eyebrow">Find your way in</p><h2>The ecosystem needs learners, builders, mentors, and partners.</h2><p>Start with the pathway that matches what you can contribute now. You can progress as your capability and availability grow.</p></div></div><div class="grid grid--4"><a class="card pathway" href="{% url 'pages:community_register' %}"><h3>Explore</h3><p>New to technology or looking for a community.</p></a><a class="card pathway" href="{% url 'pages:enquiry' 'academy' %}"><h3>Learn</h3><p>Develop practical skills through the Academy.</p></a><a class="card pathway" href="{% url 'pages:enquiry' 'buildlab' %}"><h3>Build</h3><p>Join BuildLab and contribute to useful work.</p></a><a class="card pathway" href="{% url 'pages:enquiry' 'partner' %}"><h3>Enable</h3><p>Bring mentorship, problems, users, resources, or pilots.</p></a></div></div></section>
 {% endblock %}
