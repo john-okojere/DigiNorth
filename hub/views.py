@@ -40,7 +40,6 @@ def _greeting_for(hour):
 
 
 @login_required
-
 def home(request):
     local_now = _hub_local_now()
     now = timezone.now()
@@ -90,7 +89,7 @@ def home(request):
             "greeting": _greeting_for(local_now.hour),
             "today_label": local_now.strftime("%A, %d %B"),
             "clock_in": clock_in,
-            "clocked_in_local": clocked_in_local,
+            "clock_in_time": clocked_in_local.strftime("%H:%M") if clocked_in_local else "",
             "current_update": current_update,
             "current_project": current_project,
             "next_event": next_event,
