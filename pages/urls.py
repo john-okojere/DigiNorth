@@ -31,6 +31,11 @@ urlpatterns = [
     path("about/leadership/", views.leadership, name="leadership"),
     path("join/", views.join, name="join"),
     path("community/register/", views.community_register, name="community_register"),
+    path(
+        "hackathon2026/",
+        RedirectView.as_view(pattern_name="pages:hackathon_register", permanent=True),
+        name="hackathon_2026",
+    ),
     path("hackathon/register/", views.hackathon_submit, name="hackathon_register"),
     path("hackathon/register/success/<str:submission_id>/", views.hackathon_registration_success, name="hackathon_registration_success"),
     path("hackathon/submit/", views.hackathon_submit, name="hackathon_submit"),
