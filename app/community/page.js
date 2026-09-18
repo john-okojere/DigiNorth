@@ -3,6 +3,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import SkillsInfographic from "@/components/SkillsInfographic";
 import { ArrowRight, Users, Sparkles, Calendar, Code, Database, Shield, Layers, Search } from "lucide-react";
 
 export default function CommunityPage() {
@@ -86,23 +87,19 @@ export default function CommunityPage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="pt-36 pb-20 px-6 max-w-7xl mx-auto">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono uppercase tracking-widest text-[#38bdf8] mb-6">
-            <Users className="w-3.5 h-3.5" />
-            DigiNorth Community · Every Friday & Saturday
-          </div>
-          <h1 className="text-4xl sm:text-6xl font-black uppercase tracking-tight leading-tight mb-6">
+      <section className="pt-36 pb-20 px-6 max-w-7xl mx-auto relative overflow-hidden">
+        <div className="max-w-3xl relative z-10">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight leading-tight mb-6">
             Find your people. <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#93c5fd] to-[#0052FF] drop-shadow-[0_0_35px_rgba(0,82,255,0.45)]">
-              Learn Together. Build Together.
+              Learn Together. <br className="sm:hidden" />Build Together.
             </span>
           </h1>
-          <p className="text-slate-300 text-lg leading-relaxed font-light mb-8">
+          <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-light mb-8 max-w-[60%] sm:max-w-2xl">
             A working technology community for beginners, learners, developers, designers, researchers, founders, mentors, product thinkers, and innovators across Northern Nigeria.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Link href="/join" className="button-enchanced is-primary !py-3.5 !px-8 text-xs font-bold uppercase tracking-wider">
+            <Link href="/community/register" className="button-enchanced is-primary !py-3.5 !px-8 text-xs font-bold uppercase tracking-wider">
               <span>Join the Community</span>
               <ArrowRight className="ml-2 h-4 w-4 inline" />
             </Link>
@@ -111,64 +108,24 @@ export default function CommunityPage() {
             </Link>
           </div>
         </div>
-      </section>
 
-      {/* Weekly Rhythm Band */}
-      <section className="border-y border-white/10 bg-white/[0.02] py-8 px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div>
-            <span className="text-xs font-mono text-[#38bdf8] uppercase block mb-1">Friday</span>
-            <strong className="text-sm font-bold text-white block">Community & Exposure</strong>
-            <span className="text-xs text-slate-400 font-light">Updates, learning, opportunities, and team alignment.</span>
-          </div>
-          <div>
-            <span className="text-xs font-mono text-[#38bdf8] uppercase block mb-1">Saturday</span>
-            <strong className="text-sm font-bold text-white block">Practice & Delivery</strong>
-            <span className="text-xs text-slate-400 font-light">Starter Circle, BuildLab sprints, and demonstrations.</span>
-          </div>
-          <div>
-            <span className="text-xs font-mono text-[#38bdf8] uppercase block mb-1">Entry</span>
-            <strong className="text-sm font-bold text-white block">All Experience Levels</strong>
-            <span className="text-xs text-slate-400 font-light">Start as an Explorer, Learner, Builder, Mentor, or Partner.</span>
-          </div>
-          <div>
-            <span className="text-xs font-mono text-[#38bdf8] uppercase block mb-1">Standard</span>
-            <strong className="text-sm font-bold text-white block">Evidence Over Attendance</strong>
-            <span className="text-xs text-slate-400 font-light">Learning tasks, research, designs, tests, and working code.</span>
-          </div>
+        {/* Right-Aligned Glowing Hero Image (Background layer with natural overlap) */}
+        <div className="pointer-events-none select-none absolute right-0 top-1/2 -translate-y-1/2 w-[340px] sm:w-[480px] md:w-[560px] lg:w-[660px] aspect-square z-0 flex items-center justify-center translate-x-12 sm:translate-x-6 lg:translate-x-0">
+          {/* Subtle atmospheric ambient glow */}
+          <div className="pointer-events-none absolute inset-4 rounded-full bg-gradient-to-tr from-[#0052FF]/20 via-[#38bdf8]/10 to-transparent blur-3xl" />
+          
+          <img
+            src="/images/community-network-hands.png"
+            alt="DigiNorth interconnected builders network constellation"
+            className="w-full h-full object-contain filter drop-shadow-[0_0_60px_rgba(0,82,255,0.55)] opacity-90 lg:opacity-100 animate-in fade-in duration-700"
+          />
         </div>
       </section>
 
-      {/* Participation Lanes */}
-      <section className="py-28 px-6 max-w-7xl mx-auto">
-        <div className="mb-16">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#38bdf8] block mb-2 font-semibold">
-            Participation Lanes
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight uppercase">
-            You do not need to know everything <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#93c5fd] to-[#0052FF]">
-              Before You Belong.
-            </span>
-          </h2>
-          <p className="text-slate-400 text-sm max-w-2xl mt-4 font-light leading-relaxed">
-            Members enter through the lane that reflects what they can do now, then move as their skills and responsibilities grow.
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {lanes.map((l, idx) => (
-            <div key={idx} className="bg-black border border-white/10 p-8 rounded-3xl hover:border-white/30 transition shadow-xl">
-              <span className="text-xs font-mono text-[#38bdf8] block mb-3">{l.code}</span>
-              <h3 className="text-xl font-bold text-white mb-3 uppercase">{l.title}</h3>
-              <p className="text-xs text-slate-300 leading-relaxed font-light">{l.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* Starter Circle Highlight */}
-      <section className="py-24 px-6 border-t border-white/10 bg-white/[0.01]">
+      <section className="py-24 px-6 bg-white/[0.01]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
             <span className="text-xs font-mono uppercase tracking-widest text-[#38bdf8] block mb-2 font-semibold">
@@ -224,37 +181,25 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      {/* Disciplines */}
-      <section className="py-28 px-6 max-w-7xl mx-auto border-t border-white/10">
-        <div className="mb-16">
+      {/* Disciplines Infographic Matrix */}
+      <section className="py-28 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="mb-12">
           <span className="text-xs font-mono uppercase tracking-widest text-[#38bdf8] block mb-2 font-semibold">
             Disciplines
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white uppercase">
+          <h2 className="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight">
             Different Skills, <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#93c5fd] to-[#0052FF]">Shared Work.</span>
           </h2>
+          <p className="text-slate-400 text-sm font-light mt-3 max-w-2xl leading-relaxed">
+            Multidisciplinary teams where software engineers, data scientists, security architects, product designers, and field researchers collaborate on unified technical solutions.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {disciplines.map((d, idx) => {
-            const Icon = d.icon;
-            return (
-              <div key={idx} className="bg-black border border-white/10 p-8 rounded-3xl shadow-xl flex flex-col justify-between">
-                <div>
-                  <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-[#38bdf8] w-fit mb-6">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-3 uppercase">{d.name}</h3>
-                  <p className="text-xs text-slate-300 leading-relaxed font-light">{d.desc}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <SkillsInfographic />
       </section>
 
       {/* Upcoming Events */}
-      <section className="py-24 px-6 border-t border-white/10 bg-white/[0.01]">
+      <section className="py-24 px-6 bg-white/[0.01]">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-16">
             <div>
@@ -296,7 +241,7 @@ export default function CommunityPage() {
       </section>
 
       {/* Stewardship CTA */}
-      <section className="py-24 px-6 border-t border-white/10 bg-white/[0.02]">
+      <section className="py-24 px-6 bg-white/[0.02]">
         <div className="max-w-4xl mx-auto text-center">
           <span className="text-xs font-mono uppercase tracking-widest text-[#38bdf8] block mb-3 font-semibold">
             Participation, Not Hierarchy
