@@ -1,0 +1,33 @@
+{% extends "portal/base.html" %}
+{% block title %}{{ step_title }} | DigiNorth application{% endblock %}
+{% block content %}<div class="application">
+{% if public_start %}<aside><strong>Community application</strong><p>After this step, use your emailed account link to continue your private onboarding checklist.</p><a href="{% url 'portal-policies' %}">Privacy and participation</a></aside>
+{% else %}<aside><a href="{% url 'intake-checklist' %}">My onboarding checklist</a><p>Step {{ number }} of {{ sequence|length }}</p>
+<progress value="{{ number }}" max="{{ sequence|length }}" aria-label="Application progress"></progress>
+<ol class="steps">{% for key,label,done in navigation %}<li {% if key == step %}aria-current="step"{% endif %}>{% if done and key != step %}<a href="{% url 'portal-step' key %}">{{ label }}</a>{% else %}{{ label }}{% endif %}</li>{% endfor %}</ol></aside>
+{% endif %}<section class="form"><h1>{{ step_title }}</h1>
+{% if step == 'interests' %}<p>Select all that apply. Your choices determine which questions come next.</p>{% elif step == 'review' %}<p>Check your answers before sending your application.</p>{% elif step == 'personal' %}<p>Complete every field. Leave WhatsApp blank if it matches your phone number.</p>{% else %}<p>Answer each question. For experience you do not yet have, enter “None yet”.</p>{% endif %}
+{% for section,fields in summary %}<details class="review" open><summary>{{ section|capfirst }}</summary><dl>{% for label,value in fields %}<dt>{{ label }}</dt><dd>{{ value }}</dd>{% endfor %}</dl><a href="{% url 'portal-step' section %}">Edit {{ section }}</a></details>{% endfor %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.non_field_errors }}
+<div class="fields {% if step == 'personal' %}personal{% endif %}">{% for field in form %}<div class="field">
+{% if field.use_fieldset %}<fieldset><legend>{{ field.label }}{% if not field.field.required %} <small>(optional)</small>{% endif %}</legend>{{ field.errors }}{{ field }}</fieldset>
+{% elif field.field.widget.input_type == 'checkbox' %}<label class="consent">{{ field }} <span>{{ field.label }}{% if not field.field.required %} <small>(optional)</small>{% endif %}</span></label>{{ field.errors }}
+{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}{% if field.name == 'whatsapp' %} <small>(optional)</small>{% endif %}</label>{{ field.errors }}{{ field }}{% endif %}
+</div>{% endfor %}</div>
+{% if step == 'personal' %}<datalist id="institution-options">
+  <option value="Air Force Institute of Technology (AFIT), Kaduna"></option>
+  <option value="Kaduna State University (KASU)"></option>
+  <option value="Kaduna Polytechnic"></option>
+  <option value="Beihang University, Kaduna, Nigeria"></option>
+  <option value="FRANCO-BRITISH INTERNATIONAL UNIVERSITY"></option>
+</datalist>{% endif %}
+{% if step == 'commitment' %}<a href="{% url 'portal-policies' %}" target="_blank" rel="noopener">Privacy and participation terms (opens a new tab)</a>{% endif %}
+<div class="buttons">{% if back %}<a href="{% url 'portal-step' back %}">← Back</a>{% endif %}<button>{% if public_start %}Email my account link{% elif step == 'review' %}Submit application{% else %}Save and continue{% endif %} →</button></div></form>
+{% if step == 'personal' %}
+<dialog id="institution-dialog" aria-labelledby="institution-heading">
+  <form method="dialog"><h2 id="institution-heading">Add your institution</h2>
+    <label for="custom-institution">Institution or organisation name</label>
+    <input id="custom-institution" maxlength="150" required autofocus>
+    <div class="buttons"><button type="button" data-dismiss>Cancel</button><button type="submit">Use this institution</button></div>
+  </form>
+</dialog>{% endif %}</section></div>{% endblock %}

@@ -1,0 +1,1 @@
+{% extends "layouts/base_auth.html" %}{% block title %}{{ state }}{% endblock %}{% block content %}<header class="auth-heading"><h1 id="auth-title">{{ state }}</h1><p>{{ message }}</p></header>{% if state == "Account activated" %}<a class="auth-submit" href="{% url 'login' %}">Go to sign in</a>{% endif %}{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "layouts/base_dashboard.html" %}
+{% block content %}
+<div class="content-grid split-grid">
+  <section class="panel list-panel"><h2>My assignments</h2><ul class="entries assignments">
+    {% for title, when, url in assignments %}<li><span class="tile tone-blue"><i data-lucide="clipboard-list" aria-hidden="true"></i></span>
+    <div><a href="{{ url }}"><strong>{{ title }}</strong></a><small>Due {{ when }}</small></div></li>
+    {% empty %}<li>No open assignments.</li>{% endfor %}
+  </ul></section>
+  <section class="panel list-panel"><h2>Outreach progress</h2>
+    {% if outreach %}
+      <div class="chart-ring" data-chart-box hidden>
+        <canvas id="outreach-chart" aria-hidden="true"></canvas>
+        <div class="chart-center"><strong>{{ outreach_percent }}%</strong><small>Verified</small></div>
+      </div>
+      <ul class="chart-legend"><li>Verified <strong>{{ outreach.values.0 }}</strong></li>
+      <li>Pending verification <strong>{{ outreach.values.1 }}</strong></li></ul>
+      {{ outreach|json_script:"outreach-data" }}
+    {% else %}<p>No outreach activities recorded.</p>{% endif %}
+    <p><a href="{% url 'operations:index' 'community' %}">Open campaigns</a></p>
+    <p><a href="{% url 'people:index' %}">{{ support_count }} assigned member{{ support_count|pluralize }}</a></p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,369 @@
+from functools import wraps
+import base64
+import hashlib
+import hmac
+import json
+from zoneinfo import ZoneInfo
+
+from django import forms
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
+from django.db import connection
+from django.db.models import Q
+from django.http import FileResponse, Http404, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils import timezone
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_http_methods, require_POST, require_safe
+from django.views.decorators.csrf import csrf_exempt
+
+from config.accounts.models import Role
+from config.dashboard.layout import workspace_context
+from config.people.models import Invitation
+
+from . import models as m, policies as p
+from .screens import DESCRIPTIONS, calendar_grid, listings, record_row
+from .details import describe
+from .reporting import insights
+
+
+def workspace_page(view):
+    @never_cache
+    @login_required
+    @wraps(view)
+    def checked(request, *args, **kwargs):
+        context = workspace_context(request)
+        if context is None:
+            return render(request, "accounts/no_workspace.html", status=403)
+        context.update(operations_page=True, operations_demo=context["workspace"].identity.development_only)
+        with timezone.override(ZoneInfo("Africa/Lagos")):
+            return view(request, context, *args, **kwargs)
+    return checked
+
+
+@workspace_page
+@require_safe
+def index(request, context, module):
+    if module not in p.MODULES:
+        raise Http404
+    workspace = context["workspace"]
+    context.update(heading=p.MODULES[module], active_nav=p.MODULES[module], module=module,
+                   intro=DESCRIPTIONS[module][workspace.role])
+    if module == "insights":
+        return insights(request, context)
+    tabs, metrics, side, actions = listings(workspace, module)
+    tab = request.GET.get("tab", next(iter(tabs)))
+    if tab not in tabs:
+        raise Http404
+    _, kind, queryset = tabs[tab]
+    search = request.GET.get("q", "").strip()[:160]
+    if search:
+        field = {"version": "program__name__icontains", "catalog": "program__name__icontains", "enrollment": "cohort__title__icontains", "program": "name__icontains", "stage": "name__icontains"}.get(kind, "title__icontains")
+        match = Q(**{field: search})
+        if kind == "enrollment":
+            match |= Q(member__identity__user__first_name__icontains=search) | Q(member__identity__user__last_name__icontains=search)
+        if kind == "task":
+            reference = search.upper().removeprefix("DN-")
+            if reference.isascii() and reference.isdecimal() and len(reference) <= 18:
+                match |= Q(pk=int(reference))
+        queryset = queryset.filter(match)
+    work_filters = None
+    status = request.GET.get("status", "")
+    statuses = []
+    if kind == "task":
+        work_filters = forms.Form(request.GET)
+        for name, label, choices in (
+            ("priority", "Priority", m.Task._meta.get_field("priority").choices),
+            ("submission_status", "Submission status", [("", "Any submission status"),
+             *[(state, state.label) for state in (m.Task.Status.SUBMITTED, m.Task.Status.REVIEW, m.Task.Status.REVISION, m.Task.Status.APPROVED)]]),
+        ):
+            work_filters.fields[name] = forms.ChoiceField(required=False, label=label, choices=choices)
+        work_filters.fields["priority"].choices = [("", "All priorities"), *work_filters.fields["priority"].choices]
+        work_filters.fields["due"] = forms.DateField(required=False, label="Due date", widget=forms.DateInput(attrs={"type": "date"}))
+        if workspace.role == Role.MANAGEMENT:
+            for name, roles in (("assignee", p.work_actors(workspace)), ("reviewer", p.reviewers(workspace))):
+                field = forms.ModelChoiceField(required=False, queryset=roles, empty_label=f"All {name}s")
+                field.label_from_instance = p.actor_name
+                work_filters.fields[name] = field
+        work_filters.is_valid()
+        for key, lookup in (("priority", "priority"), ("due", "due__date"), ("assignee", "assignee"), ("reviewer", "reviewer")):
+            if value := work_filters.cleaned_data.get(key):
+                queryset = queryset.filter(**{lookup: value})
+        if value := work_filters.cleaned_data.get("submission_status"):
+            viewable = Q(assignee=workspace)
+            if p.reviewers(workspace).filter(pk=workspace.pk).exists():
+                viewable |= Q(reviewer=workspace)
+            if workspace.role == Role.AMBASSADOR and p.can_manage(workspace, "work"):
+                viewable |= Q(created_by=workspace)
+            if workspace.role != Role.MANAGEMENT or not p.can_manage(workspace, "work"):
+                queryset = queryset.filter(viewable)
+            queryset = queryset.filter(submissions__status=value).distinct()
+        statuses = list(m.Task.Status.choices) + [("overdue", "Overdue"), ("pending", "Pending"), ("awaiting", "Awaiting review")]
+        if status == "overdue":
+            queryset = queryset.filter(due__lt=timezone.now()).exclude(status__in=m.Task.INACTIVE)
+        elif status == "pending":
+            queryset = queryset.filter(status__in=[m.Task.Status.ASSIGNED, m.Task.Status.REVISION])
+        elif status == "awaiting":
+            queryset = queryset.filter(status__in=[m.Task.Status.SUBMITTED, m.Task.Status.REVIEW])
+        elif status in m.Task.Status.values:
+            queryset = queryset.filter(m.Task.COMPLETED) if status == m.Task.Status.APPROVED else queryset.filter(status=status)
+    elif kind == "idea":
+        statuses = list(m.Idea.Status.choices) + [("awaiting", "Awaiting review")]
+        if status == "awaiting":
+            queryset = queryset.filter(status__in=[m.Idea.Status.SUBMITTED, m.Idea.Status.REVIEW, m.Idea.Status.SHORTLISTED])
+        elif status in m.Idea.Status.values:
+            queryset = queryset.filter(status=status)
+    if module == "meetings":
+        side["calendar"] = calendar_grid(request, p.records(workspace, "meeting"))
+    order = ("starts", "pk") if kind == "meeting" and tab == "upcoming" else ("-pk",)
+    page = Paginator(queryset.order_by(*order), 15).get_page(request.GET.get("page"))
+    query = request.GET.copy()
+    query.pop("page", None)
+    query["tab"] = tab
+    return render(request, "operations/index.html", {
+        **context, "actions": actions, "metrics": metrics, "side": side, "tab": tab,
+        "tabs": [(key, label, rows.count()) for key, (label, _, rows) in tabs.items()],
+        "rows": [record_row(kind, row) for row in page], "page": page, "query": query.urlencode(),
+        "work_filters": work_filters, "statuses": statuses, "status": status, "search": search, "ops_chart": side.get("chart"),
+    })
+
+
+@workspace_page
+@require_safe
+def detail(request, context, kind, pk):
+    if kind not in p.KINDS:
+        raise Http404
+    workspace = context["workspace"]
+    item = get_object_or_404(p.records(workspace, kind), pk=pk)
+    module = p.KINDS[kind]
+    return render(request, "operations/detail.html", {
+        **context, "heading": str(item), "intro": kind.capitalize(), "active_nav": p.MODULES[module],
+        "module": module, **describe(workspace, kind, item),
+    })
+
+
+@workspace_page
+@require_safe
+def download(request, context, pk):
+    workspace = context["workspace"]
+    item = get_object_or_404(m.Evidence.objects.defer("data"), pk=pk)
+    if item.task_id or item.submission_id:
+        task_id = item.task_id or item.submission.task_id
+        task = get_object_or_404(p.records(workspace, "task"), pk=task_id)
+        allowed = p.can_view_work(workspace, task)
+    elif item.idea_id:
+        allowed = p.records(workspace, "idea").filter(pk=item.idea_id).exists()
+    elif item.coordination_id:
+        parent = item.coordination
+        if parent.meeting_id:
+            meeting = p.records(workspace, "meeting").filter(pk=parent.meeting_id).first()
+            allowed = bool(meeting and p.can_coordinate(workspace, meeting))
+        else:
+            allowed = ((workspace.role == Role.AMBASSADOR or p.can_manage(workspace, "programs"))
+                       and p.records(workspace, "cohort").filter(pk=parent.cohort_id).exists())
+    else:
+        activities = m.Outreach.objects.filter(campaign__in=p.records(workspace, "campaign"))
+        if workspace.role != Role.MANAGEMENT:
+            activities = activities.filter(ambassador=workspace)
+        allowed = activities.filter(pk=item.outreach_id).exists()
+    if not allowed:
+        raise Http404
+    if item.file:
+        try:
+            stream = item.file.open("rb")
+        except FileNotFoundError as error:
+            raise Http404 from error
+        response = FileResponse(stream, as_attachment=True, filename=item.filename, content_type="application/octet-stream")
+        response["X-Content-Type-Options"] = "nosniff"
+        return response
+    extension = "pdf" if item.filename.lower().endswith(".pdf") else "txt"
+    return HttpResponse(bytes(item.data), content_type="application/octet-stream", headers={
+        "Content-Disposition": f'attachment; filename="evidence-{pk}.{extension}"', "X-Content-Type-Options": "nosniff",
+    })
+
+
+@workspace_page
+@require_safe
+def resource_download(request, context, pk):
+    workspace = context["workspace"]
+    item = get_object_or_404(m.ProgramResource.objects.select_related("version__program"), pk=pk)
+    if not p.records(workspace, "resource").filter(pk=pk).exists() or not item.file:
+        raise Http404
+    try:
+        stream = item.file.open("rb")
+    except FileNotFoundError as error:
+        raise Http404 from error
+    response = FileResponse(stream, as_attachment=True, filename=item.file.name.rsplit("/", 1)[-1],
+                            content_type="application/octet-stream")
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+@require_safe
+def healthz(request):
+    """A deliberately minimal probe for a load balancer or uptime monitor."""
+    try:
+        connection.ensure_connection()
+    except Exception:
+        return HttpResponse("unavailable", status=503, content_type="text/plain", headers={"Cache-Control": "no-store"})
+    return HttpResponse("ok", content_type="text/plain", headers={"Cache-Control": "no-store"})
+
+
+@csrf_exempt
+@require_http_methods(["POST"])
+def resend_webhook(request):
+    secret = settings.RESEND_WEBHOOK_SECRET
+    if not secret:
+        return HttpResponse("Webhook unavailable", status=503)
+    if len(request.body) > settings.RESEND_WEBHOOK_MAX_BYTES:
+        return HttpResponse("Webhook payload too large", status=413)
+    if request.content_type != "application/json":
+        return HttpResponse("Expected JSON", status=415)
+    webhook_id, timestamp, signature = (request.headers.get(key, "") for key in ("svix-id", "svix-timestamp", "svix-signature"))
+    if not webhook_id or not timestamp or not signature:
+        return HttpResponse("Missing webhook signature", status=400)
+    encoded = secret.split("_", 1)[-1]
+    encoded += "=" * (-len(encoded) % 4)
+    try:
+        key = base64.b64decode(encoded)
+    except (ValueError, TypeError):
+        return HttpResponse("Invalid webhook configuration", status=503)
+    expected = base64.b64encode(hmac.new(key, f"{webhook_id}.{timestamp}.".encode() + request.body, hashlib.sha256).digest()).decode()
+    if not any(hmac.compare_digest(value.split(",", 1)[-1], expected) for value in signature.split()):
+        return HttpResponse("Invalid webhook signature", status=400)
+    try:
+        payload = json.loads(request.body)
+    except json.JSONDecodeError:
+        return HttpResponse("Invalid JSON", status=400)
+    if not isinstance(payload, dict):
+        return HttpResponse("Invalid payload", status=400)
+    event, _ = m.ProviderWebhookEvent.objects.get_or_create(event_id=webhook_id, defaults={
+        "event_type": payload.get("type", "unknown"), "provider_id": payload.get("data", {}).get("email_id", ""), "payload": payload,
+    })
+    status = {"email.delivered": m.NotificationEmail.Status.DELIVERED,
+              "email.bounced": m.NotificationEmail.Status.SUPPRESSED,
+              "email.complained": m.NotificationEmail.Status.SUPPRESSED,
+              "email.failed": m.NotificationEmail.Status.FAILED}.get(event.event_type)
+    if status and event.provider_id:
+        from config.people.portal import record_delivery
+        record_delivery(event.provider_id, event.event_type)
+        m.NotificationEmail.objects.filter(provider_id=event.provider_id).update(status=status)
+        invitation_status = {
+            m.NotificationEmail.Status.DELIVERED: Invitation.EmailStatus.DELIVERED,
+            m.NotificationEmail.Status.SUPPRESSED: Invitation.EmailStatus.SUPPRESSED,
+            m.NotificationEmail.Status.FAILED: Invitation.EmailStatus.FAILED,
+        }[status]
+        Invitation.objects.filter(provider_email_id=event.provider_id).update(email_status=invitation_status)
+        # Appointment emails use the same provider lifecycle, while retaining
+        # their separate delivery records and templates.
+        from config.people.models import Appointment
+        Appointment.objects.filter(provider_email_id=event.provider_id).update(email_status=invitation_status)
+    return HttpResponse("ok")
+
+
+def notice_queryset(workspace):
+    access = Q(pk__in=[])
+    for kind in p.KINDS:
+        access |= Q(kind=kind, target__in=p.records(workspace, kind).order_by().values("pk"))
+    ended_support = Q(kind="member", event_key__startswith="support:", event_key__contains=":ended:")
+    return workspace.operations_notices.filter(access | ended_support)
+
+
+@workspace_page
+@require_safe
+def inbox(request, context):
+    items = notice_queryset(context["workspace"])
+    if request.GET.get("unread") == "1":
+        items = items.filter(read__isnull=True)
+    category = request.GET.get("module", "")
+    if category in p.MODULES:
+        items = items.filter(module=category)
+    items = items.order_by("-created", "-pk")
+    page = Paginator(items, 20).get_page(request.GET.get("page"))
+    return render(request, "operations/notices.html", {**context, "heading": "Notifications", "page": page,
+                                                         "unread": request.GET.get("unread") == "1",
+                                                         "module_filter": category})
+
+
+@workspace_page
+@require_POST
+def mark_notifications_read(request, context):
+    notice_queryset(context["workspace"]).filter(read__isnull=True).update(read=timezone.now())
+    return redirect("operations:inbox")
+
+
+class AccountForm(forms.Form):
+    first_name = forms.CharField(max_length=150, required=False)
+    last_name = forms.CharField(max_length=150, required=False)
+
+
+@workspace_page
+@require_http_methods(["GET", "POST"])
+def account(request, context):
+    user = request.user
+    form = AccountForm(request.POST if request.method == "POST" else None,
+                       initial={"first_name": user.first_name, "last_name": user.last_name})
+    if request.method == "POST" and form.is_valid():
+        user.first_name, user.last_name = form.cleaned_data["first_name"], form.cleaned_data["last_name"]
+        user.save(update_fields=["first_name", "last_name"])
+        messages.success(request, "Account settings saved.")
+        return redirect("operations:account")
+    return render(request, "operations/form.html", {
+        **context, "heading": "Account settings", "intro": context["workspace"].identity.email,
+        "form": form, "back": "/dashboard/", "password_change_url": reverse("password_change"),
+    })
+
+
+@workspace_page
+@require_http_methods(["GET", "POST"])
+def notification_preferences(request, context):
+    workspace = context["workspace"]
+    categories = [value for value, _ in m.NotificationPreference.CATEGORY_CHOICES]
+    channels = [value for value, _ in m.NotificationPreference.CHANNEL_CHOICES]
+    if request.method == "POST":
+        for category in categories:
+            for channel in channels:
+                enabled = request.POST.get(f"{category}:{channel}") == "on"
+                m.NotificationPreference.objects.update_or_create(workspace=workspace, category=category,
+                    channel=channel, defaults={"enabled": enabled})
+        messages.success(request, "Notification preferences saved.")
+        return redirect("operations:notification-preferences")
+    values = {(row.category, row.channel): row.enabled for row in workspace.notification_preferences.all()}
+    rows = [{"category": category, "channels": [{"name": channel, "enabled": values.get((category, channel), True)} for channel in channels]}
+            for category in categories]
+    return render(request, "operations/preferences.html", {**context, "heading": "Notification preferences",
+        "channels": channels, "rows": rows})
+
+
+
+
+@workspace_page
+@require_POST
+def notice(request, context, pk):
+    workspace = context["workspace"]
+    item = get_object_or_404(workspace.operations_notices, pk=pk)
+    if item.kind not in p.KINDS or not p.records(workspace, item.kind).filter(pk=item.target).exists():
+        raise Http404
+    item.read = timezone.now()
+    item.save(update_fields=["read"])
+    if item.kind == "member":
+        if item.event_key.startswith("support:") and ":ended:" in item.event_key:
+            return redirect("people:index")
+        return redirect(item.link or reverse("people:member", args=[item.target]))
+    return redirect("operations:detail", kind=item.kind, pk=item.target)
+
+
+@workspace_page
+@require_safe
+def search(request, context):
+    workspace = context["workspace"]
+    query = request.GET.get("q", "").strip()[:160]
+    results = []
+    if query:
+        for kind in ("task", "meeting", "cohort", "idea", "project", "campaign", "publication", "partnership"):
+            results.extend(record_row(kind, item) for item in p.records(workspace, kind).filter(title__icontains=query).order_by("-pk")[:8])
+    return render(request, "operations/search.html", {**context, "heading": "Search", "query": query, "rows": results})
+

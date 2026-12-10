@@ -25,6 +25,9 @@ load_dotenv(BASE_DIR / '.env')
 
 DEBUG = os.getenv('DEBUG', 'True').lower() in {'1', 'true', 'yes'}
 
+# Keep the public site offline while operational staff retain dashboard access.
+MAINTENANCE_MODE = os.getenv('MAINTENANCE_MODE', 'true').lower() in {'1', 'true', 'yes'}
+
 SECRET_KEY = os.getenv('SECRET_KEY')
 if not SECRET_KEY:
     if DEBUG:
@@ -89,6 +92,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'pages.middleware.MaintenanceModeMiddleware',
     'pages.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

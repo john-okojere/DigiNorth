@@ -1,0 +1,38 @@
+{% extends "operations/base.html" %}
+{% block operation_content %}
+<form method="get" class="ops-report-filter people-filters">
+  <label for="report-period">Reporting period</label>
+  <select id="report-period" name="period">{% for option in period_options %}
+    <option value="{{ option }}"{% if period == option|stringformat:"s" %} selected{% endif %}>Last {{ option }} days</option>
+  {% endfor %}</select>
+  {% for field in report_filters %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+  <button type="submit" class="people-action outlined">Apply</button>
+  {% if can_report %}<a class="people-action outlined" href="?{{ report_query }}&amp;export=csv">Export CSV</a>{% endif %}
+</form>
+<div class="ops-grid">
+  <section class="panel people-card"><h2>{{ chart_title }}</h2><p>{{ period_label }}</p>
+    {% if report_filters.errors %}<p role="alert">Choose filters available in this workspace.</p>{% endif %}
+    {% if trend_rows %}{% include "operations/chart.html" with chart=trend_rows style="line" heading=chart_title %}
+    {% else %}<p class="empty-people">No activity recorded for this period.</p>{% endif %}
+  </section>
+  <aside class="panel people-card"><h2>Program completion</h2><strong>{{ program_completion }}</strong>
+    <p>Approved completions divided by scoped enrollments.</p>
+    {% if completion_rows %}<ul class="ops-chart-legend">{% for program, rate in completion_rows %}<li><span>{{ program }}</span><b>{{ rate }}</b></li>{% endfor %}</ul>{% endif %}<a class="people-action" href="{% url 'operations:index' 'programs' %}?tab=enrollment">View enrollments</a>
+  </aside>
+</div>
+{% if can_report %}<section class="panel people-card ops-audit">
+  <h2>Audit history</h2>
+  {% if audit.object_list %}<ul class="requirement-list">
+    {% for event in audit %}<li><div><strong>{{ event.action }} · Record {{ event.target }}</strong>
+      <p>{{ event.actor.identity.user.get_full_name|default:event.actor.identity.email }} · {{ event.created }}</p>
+      {% if event.previous %}<p>Before {{ event.previous }}</p>{% endif %}{% if event.current %}<p>After {{ event.current }}</p>{% endif %}
+      {% if event.reason %}<p>{{ event.reason }}</p>{% endif %}
+    </div></li>{% endfor %}
+  </ul>
+  <nav class="people-pagination" aria-label="Audit pages">
+    {% if audit.has_previous %}<a href="?{{ report_query }}&amp;page={{ audit.previous_page_number }}">Previous</a>{% endif %}
+    <span>Page {{ audit.number }} of {{ audit.paginator.num_pages }}</span>
+    {% if audit.has_next %}<a href="?{{ report_query }}&amp;page={{ audit.next_page_number }}">Next</a>{% endif %}
+  </nav>{% else %}<p class="empty-people">No audit events recorded for this period.</p>{% endif %}
+</section>{% endif %}
+{% endblock %}

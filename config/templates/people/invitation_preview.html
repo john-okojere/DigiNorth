@@ -1,0 +1,10 @@
+﻿{% extends "people/base.html" %}
+{% block people_content %}
+<section class="panel profile-panel">
+  <h2>Email preview</h2>
+  <p><strong>Subject</strong> {{ subject }}</p>
+  {% include "people/invitation_local_notice.html" %}
+  <pre style="white-space:pre-wrap;font:inherit">{% include "emails/member_invitation.txt" with invitation=data accept_url="The activation link is generated when you send the invitation." expiry_hours=expiry_hours only %}</pre>
+  <a class="people-action" href="{% url 'invitations:new' %}">Back to form</a>
+</section>
+{% endblock %}

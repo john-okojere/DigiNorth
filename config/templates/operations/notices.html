@@ -1,0 +1,18 @@
+{% extends "operations/base.html" %}
+{% block operation_content %}
+<form method="post" action="{% url 'operations:notifications-read-all' %}">{% csrf_token %}<button class="people-action outlined" type="submit">Mark all as read</button></form>
+<section class="panel people-card">
+  <h2>Workspace notifications</h2>
+  {% if page.object_list %}<ul class="requirement-list">
+    {% for item in page %}<li><form method="post" action="{% url 'operations:notice' item.pk %}">
+      {% csrf_token %}<button type="submit" class="people-action">{{ item.title }}{% if not item.read %}<span class="ops-status">Unread</span>{% endif %}</button>
+      {% if item.body %}<p>{{ item.body|linebreaksbr }}</p>{% endif %}<p><time datetime="{{ item.created|date:'c' }}">{{ item.created }}</time></p>
+    </form></li>{% endfor %}
+  </ul>{% else %}<p class="empty-people">No visible notifications in this workspace.</p>{% endif %}
+  {% if page.has_other_pages %}<nav class="people-pagination" aria-label="Notification pages">
+    {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Previous</a>{% endif %}
+    <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next</a>{% endif %}
+  </nav>{% endif %}
+</section>
+{% endblock %}

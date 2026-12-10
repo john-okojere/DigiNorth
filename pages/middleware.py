@@ -1,3 +1,26 @@
+from django.conf import settings
+from django.shortcuts import render
+
+
+class MaintenanceModeMiddleware:
+    """Show a temporary public holding page without restricting administration."""
+
+    allowed_prefixes = ('/dashboard/', '/admin/', '/static/', '/media/')
+    allowed_paths = ('/under-construction/', '/robots.txt')
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        if (
+            settings.MAINTENANCE_MODE
+            and not request.path.startswith(self.allowed_prefixes)
+            and request.path not in self.allowed_paths
+        ):
+            return render(request, 'under_construction.html', status=503)
+        return self.get_response(request)
+
+
 class CorsMiddleware:
     """
     Lightweight CORS middleware allowing the Next.js frontend to query API

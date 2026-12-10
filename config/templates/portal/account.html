@@ -1,0 +1,4 @@
+{% extends "portal/base.html" %}
+{% block content %}<section class="receipt"><h1>{{ heading }}</h1><p>{{ intro }}</p>
+<form method="post" class="fields">{% csrf_token %}{{ form.as_p }}<button>{{ button }}</button></form>
+<a href="{% url 'portal-policies' %}">Privacy and participation</a></section>{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "operations/base.html" %}
+{% block operation_content %}
+<div class="ops-grid">
+  <section class="panel directory-panel" aria-label="{{ heading }} records">
+    <nav class="people-tabs" aria-label="{{ heading }} tabs">
+      {% for key, name, count in tabs %}<a href="?tab={{ key }}"{% if key == tab %} aria-current="page"{% endif %}>{{ name }} ({{ count }})</a>{% endfor %}
+    </nav>
+    <form class="people-filters directory-toolbar" method="get" role="search">
+      <input type="hidden" name="tab" value="{{ tab }}">
+      <label class="filter-search"><span class="visually-hidden">Search {{ heading }}</span><i data-lucide="search" aria-hidden="true"></i>
+        <input type="search" name="q" maxlength="160" value="{{ search }}" placeholder="Search {{ heading|lower }}…"></label>
+      {% if statuses %}<label><span class="visually-hidden">Status</span><select name="status"><option value="">All statuses</option>
+        {% for value, label in statuses %}<option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select></label>{% endif %}
+      {% for field in work_filters %}
+        <label><span class="visually-hidden">{{ field.label }}</span>{{ field }}{{ field.errors }}</label>
+      {% endfor %}
+      <button type="submit" class="people-action outlined">Filter</button>
+    </form>
+    {% if workspace.role == "management" and rows %}{% include "operations/table.html" %}{% else %}{% include "operations/rows.html" %}{% endif %}
+    {% if page.has_other_pages %}<nav class="people-pagination" aria-label="Record pages">
+      {% if page.has_previous %}<a href="?{{ query }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}
+      <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a href="?{{ query }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}
+    </nav>{% endif %}
+  </section>
+  <aside class="ops-side">
+    <section class="panel people-card"><h2>{{ side.title }}</h2>
+      {% if side.calendar %}
+        {% with grid=side.calendar %}
+        <div class="ops-calendar-nav"><a class="people-action" href="?{{ query }}&amp;month={{ grid.previous }}" aria-label="Previous month">‹</a>
+          <strong>{{ grid.title }}</strong><a class="people-action" href="?{{ query }}&amp;month={{ grid.next }}" aria-label="Next month">›</a></div>
+        <table class="ops-calendar"><thead><tr><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th><th scope="col">Sun</th></tr></thead>
+        <tbody>{% for week in grid.weeks %}<tr>{% for day, has_meeting in week %}<td>{% if day %}<span{% if has_meeting %} class="ops-calendar-event"{% endif %}>{{ day }}{% if has_meeting %}<span class="visually-hidden"> Scheduled meeting</span>{% endif %}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+        {% endwith %}
+      {% elif side.chart %}{% include "operations/chart.html" with chart=side.chart style="doughnut" heading=side.title center=side.center %}
+      {% elif side.description %}<p>{{ side.description }}</p>
+      {% else %}<p class="empty-people">No records to summarise yet.</p>{% endif %}
+    </section>
+    {% if side.trend %}<section class="panel people-card"><h2>Work completed by week</h2>
+      {% include "operations/chart.html" with chart=side.trend style="line" heading="Work completed by week" center="" %}
+    </section>{% endif %}
+    {% if side.links %}<section class="panel people-card"><h2>{{ side.link_title }}</h2>{% include "operations/rows.html" with rows=side.links %}</section>{% endif %}
+  </aside>
+</div>
+{% endblock %}

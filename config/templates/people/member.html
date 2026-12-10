@@ -1,0 +1,70 @@
+{% extends "people/base.html" %}
+{% block people_content %}
+<section class="panel profile-panel">
+  <header class="profile-heading">
+    <span class="tile tone-blue"><i data-lucide="user-round" aria-hidden="true"></i></span>
+    <div><h2>My profile and onboarding</h2><p>Complete your profile, track your onboarding progress and take the next steps in your DigiNorth journey.</p></div>
+  </header>
+  <div class="profile-overview">
+    <div class="profile-identity">
+      <div class="portrait-wrap">
+        {% if has_photo %}<img class="portrait" src="{% url 'people:own_photo' %}" alt="Profile photograph of {{ name }}" width="132" height="148">{% else %}
+          <div class="portrait" aria-hidden="true">{{ initials }}</div>
+        {% endif %}
+        <a class="camera-control" href="{% url 'people:action' 'photo' 0 %}" aria-label="Update profile photograph"><i data-lucide="camera" aria-hidden="true"></i></a>
+      </div>
+      <div><h3>{{ name }}</h3><span class="status tone-blue">{{ role_label }}</span>
+        <p><i data-lucide="mail" aria-hidden="true"></i> {{ workspace.identity.email }}</p>
+        {% if profile.phone %}<p><i data-lucide="phone" aria-hidden="true"></i> {{ profile.phone }}</p>{% endif %}
+        {% if member %}<small>{{ member.reference }}</small>{% endif %}
+      </div>
+    </div>
+    {% include "people/progress.html" %}
+  </div>
+  <div class="profile-cards">
+    <section class="panel people-card">
+      <div class="people-card-heading"><h3>Personal details</h3><a class="people-action" href="{% url 'people:action' 'profile' 0 %}"><i data-lucide="pencil" aria-hidden="true"></i> Edit</a></div>
+      {% include "people/profile_progress.html" with show_checks=True %}
+      <dl class="people-details">{% for label, value in personal %}<div><dt>{{ label }}</dt><dd>{{ value|default:"Not provided"|linebreaksbr }}</dd></div>{% endfor %}</dl>
+    </section>
+    <section class="panel people-card">
+      <h3 id="onboarding">Onboarding checklist</h3>
+      <ul class="requirement-list">
+        {% for step in onboarding.steps %}
+          <li{% if step == onboarding.upcoming %} class="current-requirement"{% endif %}>
+            <i data-lucide="{% if step.done %}circle-check{% else %}circle{% endif %}" class="{% if step.done %}is-done{% endif %}" aria-hidden="true"></i>
+            <div><strong>{{ step.title }}</strong>{% if not step.required %} <small>Optional</small>{% endif %}
+              {% if step.description %}<p>{{ step.description }}</p>{% endif %}<small>{{ step.label }}{% if step.date %} · {{ step.date }}{% endif %}</small>
+              {% if not step.done and step.field %}<a href="{% url 'people:action' 'profile' 0 %}?field={{ step.field }}">Update</a>{% endif %}
+              {% include "people/onboarding_step.html" %}
+            </div>
+          </li>
+        {% empty %}<li>No onboarding requirements configured for this area.</li>{% endfor %}
+      </ul>
+    </section>
+    <aside class="people-card next-step">
+      <h3><i data-lucide="rocket" aria-hidden="true"></i> Your next step</h3>
+      {% with step=onboarding.upcoming %}
+        {% if step %}
+          <h4>{{ step.title }}</h4><p>{{ step.description }}</p>
+          {% if step.field %}<a class="btn btn-primary" href="{% url 'people:action' 'profile' 0 %}?field={{ step.field }}">Continue setup</a>{% else %}<p><strong>{{ step.label }}</strong></p>{% endif %}
+        {% elif onboarding.steps %}<h4>Onboarding complete</h4><p>You can keep your profile up to date here.</p>{% else %}<p>Onboarding requirements are unavailable.</p>{% endif %}
+      {% endwith %}
+    </aside>
+  </div>
+  <div class="profile-cards">
+    <section class="panel people-card"><h3>My ambassador</h3><ul class="requirement-list">
+      {% for assignment in member_support %}<li><div><strong>{{ assignment.ambassador.identity.user.get_full_name|default:"Assigned ambassador" }}</strong>{% if assignment.started_at %}<p>Assigned {{ assignment.started_at|date:"j M Y" }}</p>{% endif %}</div></li>
+      {% empty %}<li>No ambassador assigned.</li>{% endfor %}
+    </ul></section>
+    <section class="panel people-card"><h3>My applications</h3><ul class="requirement-list">
+      {% for application in member_applications %}<li><div><strong>{{ application.program }}</strong><p>{{ application.get_status_display }} · {{ application.submitted|date:"j M Y"|default:"Date unavailable" }}</p></div></li>
+      {% empty %}<li>No submitted applications in this area.</li>{% endfor %}
+    </ul></section>
+    <section class="panel people-card"><h3>My role appointments</h3><ul class="requirement-list">
+      {% for appointment in own_appointments %}<li><div><strong>{{ appointment.assignment.get_role_display }}</strong><p>{{ appointment.display_status }} · Effective {{ appointment.effective|date:"j M Y" }}</p></div></li>
+      {% empty %}<li>No role appointments in this area.</li>{% endfor %}
+    </ul></section>
+  </div>
+</section>
+{% endblock %}

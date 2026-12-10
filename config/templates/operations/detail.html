@@ -1,0 +1,19 @@
+{% extends "operations/base.html" %}
+{% block operation_content %}
+<p><a class="people-action" href="{% url 'operations:index' module %}">Back to {{ active_nav }}</a></p>
+<div class="ops-grid">
+  <section class="panel people-card">
+    <h2>Details</h2>
+    <dl class="people-details">{% for label, value in fields %}<div><dt>{{ label }}</dt><dd>{{ value|default:"—"|linebreaksbr }}</dd></div>{% endfor %}</dl>
+  </section>
+  {% if history or links or files %}<aside class="ops-side">
+    {% if links or files %}<section class="panel people-card"><h2>Related records and evidence</h2><ul class="requirement-list">
+      {% for title, url in links %}<li><a href="{{ url }}">{{ title }}</a></li>{% endfor %}
+      {% for file in files %}<li><a href="{% url 'operations:evidence' file.pk %}">{{ file.filename }}</a></li>{% endfor %}
+    </ul></section>{% endif %}
+    {% if history %}<section class="panel people-card"><h2>History</h2><ul class="requirement-list">
+      {% for name, text, occurred in history %}<li><div><strong>{{ name }}</strong><p>{{ text|linebreaksbr }}</p><small>{{ occurred }}</small></div></li>{% endfor %}
+    </ul></section>{% endif %}
+  </aside>{% endif %}
+</div>
+{% endblock %}

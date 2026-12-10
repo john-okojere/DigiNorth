@@ -1,0 +1,4 @@
+{% for label, icon in navigation %}
+  {% if label == "Home" %}{% url 'dashboard' as destination %}{% elif label == "People" %}{% url 'people:index' as destination %}{% else %}{% url 'operations:index' label|lower as destination %}{% endif %}
+  <a class="nav-item{% if active_nav == label or not active_nav and label == 'Home' %} active{% endif %}"{% if active_nav == label or not active_nav and label == 'Home' %} aria-current="page"{% endif %} href="{{ destination }}"><i data-lucide="{{ icon }}" aria-hidden="true"></i>{{ label }}</a>
+{% endfor %}

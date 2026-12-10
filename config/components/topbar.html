@@ -1,0 +1,59 @@
+<header class="topbar">
+  <button class="icon-button mobile-toggle" type="button" data-open-menu aria-label="Open navigation" aria-haspopup="dialog" aria-controls="mobile-menu"><i data-lucide="menu" aria-hidden="true"></i></button>
+  <details class="disclosure workspace">
+    <summary>
+      <span class="workspace-icon"><i data-lucide="building-2" aria-hidden="true"></i></span>
+      <span data-workspace-label><span>{{ workspace.get_scope_display }}</span><small>{{ workspace.get_role_display }}</small></span>
+      <i data-lucide="chevron-down" aria-hidden="true"></i>
+    </summary>
+    <div class="dropdown-panel">
+      <p class="dropdown-heading">Your workspaces</p>
+      <form method="post" action="{% url 'switch_workspace' %}">
+        {% csrf_token %}
+        {% if people_page %}<input type="hidden" name="destination" value="people">{% elif module %}<input type="hidden" name="destination" value="{{ module }}">{% endif %}
+        {% for option in workspaces %}
+          <button class="workspace-option" type="submit" name="workspace" value="{{ option.pk }}"{% if option.pk == workspace.pk %} aria-current="true"{% endif %}>
+            <strong>{{ option.get_scope_display }}</strong><small>{{ option.get_role_display }}</small>
+          </button>
+        {% endfor %}
+      </form>
+    </div>
+  </details>
+  <div class="top-actions">
+    {% if people_page and workspace.role != "member" %}
+    <form class="search-field people-top-search" method="get" action="{% url 'people:index' %}">
+      {% if tab %}<input type="hidden" name="tab" value="{{ tab }}">{% endif %}
+      <i data-lucide="search" aria-hidden="true"></i>
+      <input name="q" type="search" maxlength="160" aria-label="Search People records" placeholder="Search {% if tab %}{{ tab }}{% else %}People records{% endif %}..." value="{{ request.GET.q }}">
+      <button class="visually-hidden" type="submit" tabindex="-1">Search People</button>
+    </form>
+    {% else %}
+    <form class="search-field ops-search" method="get" action="{% url 'operations:search' %}">
+      <i data-lucide="search" aria-hidden="true"></i>
+      <input name="q" type="search" maxlength="160" aria-label="Search workspace records" placeholder="Search workspace...">
+      <button class="visually-hidden" tabindex="-1" type="submit">Search</button>
+    </form>
+    {% endif %}
+    <details class="disclosure notifications">
+      <summary class="icon-button" aria-label="Notifications"><i data-lucide="bell" aria-hidden="true"></i>{% if notifications %}<span class="notification-dot"></span>{% endif %}</summary>
+      <div class="dropdown-panel">
+        <p class="dropdown-heading">Notifications</p>
+        <ul>{% for notification in notifications %}<li><form method="post" action="{% url 'operations:notice' notification.pk %}">
+          {% csrf_token %}<button type="submit">{{ notification.title }}</button>
+        </form></li>{% empty %}<li>No unread notifications.</li>{% endfor %}</ul>
+        <a class="dropdown-text" href="{% url 'operations:inbox' %}">All notifications</a>
+      </div>
+    </details>
+    <details class="disclosure profile">
+      <summary aria-label="Profile for {{ name }}">{% include "components/account_avatar.html" %}<i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+      <div class="dropdown-panel">
+        <p class="dropdown-heading">{{ name }}</p>
+        <p class="dropdown-text">{{ role_label }}</p><a class="dropdown-text" href="{% url 'operations:account' %}">Account settings</a>{% if workspace.role == "member" %}<a class="dropdown-text" href="{% url 'people:action' 'profile' 0 %}">Profile settings</a>{% endif %}
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit">Sign out</button>
+        </form>
+      </div>
+    </details>
+  </div>
+</header>

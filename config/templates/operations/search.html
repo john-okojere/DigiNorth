@@ -1,0 +1,5 @@
+{% extends "operations/base.html" %}
+{% block operation_content %}
+<section class="panel people-card"><h2>{% if query %}Results for “{{ query }}”{% else %}Search workspace records{% endif %}</h2>
+{% include "operations/rows.html" %}</section>
+{% endblock %}

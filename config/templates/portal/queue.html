@@ -1,0 +1,41 @@
+{% extends "portal/report.html" %}
+{% block report_content %}
+<form class="report-form" method="get">
+  <input type="hidden" name="stage" value="submitted"><div class="report-toolbar">
+    <label>Search applications<input type="search" name="q" value="{{ filters.q }}" placeholder="Name, email or phone"></label>
+    <label>Status<select name="status"><option value="">All statuses</option>{% for status in statuses %}<option {% if filters.status == status %}selected{% endif %}>{{ status }}</option>{% endfor %}</select></label>
+    <button class="btn btn-primary">Apply filters</button>
+    {% if can_export %}<button class="btn btn-outline-secondary" name="export" value="csv"><i data-lucide="download" aria-hidden="true"></i> Export CSV</button>{% endif %}
+  </div>
+  <details {% if filters.interest or filters.skill or filters.location or filters.institution %}open{% endif %}>
+    <summary>More filters</summary>
+    <div class="report-toolbar">
+      <label>Interest<input name="interest" value="{{ filters.interest }}"></label>
+      <label>Skill<input name="skill" value="{{ filters.skill }}"></label>
+      <label>City<input name="location" value="{{ filters.location }}"></label>
+      <label>Institution<input name="institution" value="{{ filters.institution }}"></label>
+    </div>
+  </details>
+</form>
+<h2>Submitted applications <small>{{ records.paginator.count }} results</small></h2>
+<ul class="report-list">
+  {% for item in records %}
+  <li class="report-row">
+    <div><strong><a href="{% url 'portal-detail' item.pk %}">{{ item.full_name }}</a></strong><span>{{ item.email }}</span></div>
+    <div><strong>{{ item.institution|default:"Institution not recorded" }}</strong><span>{{ item.interests|join:", " }}</span></div>
+    <div><span class="report-status">{{ item.status }}</span>{% if item.follow_up %}<span>Follow up {{ item.follow_up|date:"j M Y" }}</span>{% endif %}</div>
+    <a class="people-action" href="{% url 'portal-detail' item.pk %}" aria-label="Open application for {{ item.full_name }}">Open <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+  </li>
+  {% empty %}<li class="report-empty">No submitted applications match this view. <a href="{% url 'portal-queue' %}">Clear filters</a></li>{% endfor %}
+</ul>
+{% include "portal/report_pagination.html" with page=records %}
+<details class="report-trends">
+  <summary>Application trends</summary>
+  <div class="report-trend-grid">
+    {% for title, data, peak in charts %}{% if data %}
+    <section><h3>{{ title }}</h3>
+    {% for name,count in data %}<div class="report-meter"><span>{{ name }}</span><meter min="0" max="{{ peak }}" value="{{ count }}" aria-label="{{ name }}"></meter><b>{{ count }}</b></div>{% endfor %}
+    </section>{% endif %}{% endfor %}
+  </div>
+</details>
+{% endblock %}

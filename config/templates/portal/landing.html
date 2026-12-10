@@ -1,0 +1,33 @@
+{% extends "portal/base.html" %}{% load static %}
+{% block title %}DigiNorth | Technology and innovation in Northern Nigeria{% endblock %}
+{% block content %}
+<section class="community-cover">
+  <div class="cover-intro">
+    <div><p class="cover-location">Kaduna, Northern Nigeria</p>
+    <h1>Technology, built<br><em>in community.</em></h1></div>
+    <div class="cover-action"><p>Find people to learn with, bring an idea to the workbench or put your technical skills to work on a shared project.</p>
+    <a class="button" href="{% url 'portal-home' %}">{% if resume %}Continue your application{% else %}Apply to join{% endif %} →</a>
+    <a href="#pathways">Explore pathways ↓</a></div>
+  </div>
+  <img src="{% static 'images/community-hero.webp' %}" width="1440" height="694" alt="DigiNorth community members gathered outdoors" fetchpriority="high">
+</section>
+<section id="pathways" class="pathfinder">
+  <div><h2>Where do you want to begin?</h2><p>Choose a starting point. You can combine interests in one application.</p></div>
+  <div class="path-list">
+    <details open><summary>I'm new to technology</summary><p>Start with skills development. Tell us what you want to learn or build. Complete beginners and students can apply without a portfolio.</p></details>
+    <details><summary>I want practical experience</summary><p>If you already code, design or work with hardware, choose professional experience. Describe the responsibility you want to practise and the support you need.</p></details>
+    <details><summary>I have an idea to develop</summary><p>Choose idea development to share your problem, proposed solution and stage of development privately with the review team.</p></details>
+    <details><summary>I want to investigate or test something</summary><p>Researchers, engineers and drone pilots can choose research or pilot projects. Tell us the question you want to investigate and what a field test could measure.</p></details>
+    <details><summary>I can contribute or mentor</summary><p>Experienced developers and technical professionals can offer specialist skills, review project work or guide newer contributors. Choose collaboration, contribute existing skills or mentor others.</p></details>
+    <a class="button" href="{% url 'portal-home' %}">Choose your interests →</a>
+  </div>
+</section>
+<section class="field-story" aria-labelledby="learning"><figure><img loading="lazy" src="{% static 'images/academy-practical.webp' %}" width="1082" height="738" alt="Learners collaborating during a practical session"></figure>
+  <div><h2 id="learning">Learn with Emerging Tech Academy</h2><p>Emerging Tech Academy leads structured technical teaching. DigiNorth connects learners with peers, mentors and opportunities to use those skills.</p><p>A first project might mean documenting a test, improving an interface or reviewing code alongside someone more experienced.</p></div>
+</section>
+<section class="field-story lab" aria-labelledby="testing"><figure><img loading="lazy" src="{% static 'images/buildlab-workbench.webp' %}" width="1082" height="738" alt="Devices and prototyping materials on a workbench"></figure>
+  <div><h2 id="testing">From a question to a field test</h2><p>Research starts with a question. Incubation gives an idea room to take shape. A pilot tests whether a prototype solves the problem it was designed for.</p><p>Teams can bring together software, electronics, field operations and research. Members build professional experience through assigned tasks, reviewed contributions and evidence of completed work.</p></div>
+</section>
+{% if showcase %}<section><h2>From the community</h2>{% for item in showcase %}<article><h3>{{ item.title }}</h3><p>{{ item.description }}</p></article>{% endfor %}</section>{% endif %}
+<section class="next"><h2>Apply once. Explore several pathways.</h2><p>Start with your contact details. We’ll email you a link to choose your interests and complete your profile. The DigiNorth team reviews each application, follows up and considers members for suitable teams and projects.</p><a class="button" href="{% url 'portal-home' %}">Join DigiNorth →</a></section>
+{% endblock %}

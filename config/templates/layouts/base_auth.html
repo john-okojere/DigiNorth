@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="{% static 'images/diginorth-logo.png' %}" type="image/png">
+  <title>{% block title %}Sign in{% endblock %} | DigiNorth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="{% static 'css/auth.css' %}?v=activation-20261203" rel="stylesheet">
+  <script defer src="{% static 'js/auth.js' %}?v=activation-20261203"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-brand" aria-label="About DigiNorth">
+      <div class="auth-wordmark"><span class="auth-mark"><img src="{% static 'images/diginorth-logo.png' %}" alt=""></span>DigiNorth</div>
+      <div class="auth-brand-content">
+        <div class="auth-intro">
+          <h2>A workspace for your tech community</h2>
+          <p>Connect with your cohort, build digital skills and keep community projects moving.</p>
+        </div>
+        <img class="auth-photo" src="{% static 'images/login-community.jpg' %}" width="1152" height="768" alt="">
+      </div>
+    </section>
+    <section class="auth-content" aria-labelledby="auth-title">
+      <div class="auth-card">{% block content %}{% endblock %}</div>
+    </section>
+  </main>
+</body>
+</html>
+
