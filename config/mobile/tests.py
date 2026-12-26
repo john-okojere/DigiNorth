@@ -216,6 +216,40 @@ class Mobile(TestCase):
         e.Post.objects.create(author=self.member, kind="question", body="Mine")
         self.assertEqual(unanswered_post(self.member), other)
 
+    def test_post_picture_follows_community_visibility(self):
+        import base64
+        from io import BytesIO
+        from PIL import Image
+
+        picture = BytesIO()
+        Image.new("RGB", (970, 610), "navy").save(picture, format="JPEG")
+        raw = picture.getvalue()
+        post = e.Post.objects.create(author=self.mentor, kind="update", body="Picture", image=raw)
+        plain = e.Post.objects.create(author=self.member, kind="update", body="Text")
+        rows = {row["id"]: row for row in self.api(self.a, "posts")["items"]}
+        self.assertTrue(rows[post.pk]["has_image"])
+        self.assertFalse(rows[plain.pk]["has_image"])
+        self.assertNotIn("jpeg", rows[post.pk])
+        path = f"posts/{post.pk}/picture"
+        response = self.a.get(ROOT + path)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("no-store", response.headers["Cache-Control"])
+        self.assertEqual(base64.b64decode(response.json()["jpeg"]), raw)
+        result = self.api(self.a, path + "?size=thumb")
+        thumb = base64.b64decode(result["jpeg"])
+        self.assertLessEqual(len(thumb), 64 * 1024)
+        with Image.open(BytesIO(thumb)) as image:
+            self.assertEqual(image.format, "JPEG")
+            self.assertEqual(image.width, 480)
+            self.assertLess(image.height, image.width)
+
+        self.api(Client(), path, status=401)
+        self.api(self.a, f"posts/{plain.pk}/picture", status=404)
+        post.hidden = timezone.now()
+        post.save(update_fields=["hidden"])
+        self.api(self.a, path, status=404)
+        self.api(self.a, path + "?size=thumb", status=404)
+
     def test_work_to_community(self):
         t = f"work/{self.task.pk}"
         d = self.api(self.a, t)
@@ -268,7 +302,27 @@ class Mobile(TestCase):
         self.api(self.a, "learning/complete", {"step": step.pk, "note": "private"})
         self.api(self.a, path + "/entry", {"kind": "question", "body": "Can we talk?"})
         self.api(self.b, path + "/entry", {"kind": "note", "body": "Yes"})
+        from base64 import b64decode
+        from io import BytesIO
+        from PIL import Image
+        from config.people.models import Profile
+
+        original = BytesIO()
+        Image.effect_noise((384, 384), 80).convert("RGB").save(
+            original, format="JPEG", quality=100,
+        )
+        raw = original.getvalue()
+        self.assertGreater(len(raw), 128 * 1024)
+        Profile.objects.update_or_create(
+            identity=self.mentor.identity, defaults={"photo": raw},
+        )
+        own = self.api(self.b, "me")["photo"]
+        with Image.open(BytesIO(b64decode(own))) as thumbnail:
+            self.assertLessEqual(max(thumbnail.size), 128)
         snapshot = self.api(self.a, path)
+        self.assertEqual(snapshot["photo"], own)
+        listed = next(item for item in self.api(self.a, "mentorships")["items"] if item["id"] == match.pk)
+        self.assertEqual(listed["photo"], own)
         messages = snapshot["entries"]
         self.assertEqual(len(messages), 3)
         poll = path + "?revision=" + snapshot["revision"]
@@ -286,6 +340,14 @@ class Mobile(TestCase):
         self.assertNotEqual(changed["revision"], snapshot["revision"])
         self.assertEqual(changed["entries"][-1]["body"], "Test again")
         self.assertNotIn("private", str(messages))
+        e.DirectoryChoice.objects.update_or_create(workspace=self.mentor, defaults={"hidden": True})
+        hidden = self.api(self.a, path + "?revision=" + changed["revision"])
+        self.assertIsNone(hidden["photo"])
+        self.assertNotEqual(hidden["revision"], changed["revision"])
+        listed = next(item for item in self.api(self.a, "mentorships")["items"] if item["id"] == match.pk)
+        self.assertIsNone(listed["photo"])
+        self.assertEqual(self.api(self.b, "me")["photo"], own)
+        self.api(Client(), path, status=401)
         self.api(self.c, path, status=404)
         self.api(self.b, path + "/end", {"reason": "Finished"})
         self.api(self.a, poll, status=404)
