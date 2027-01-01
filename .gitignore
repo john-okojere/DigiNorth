@@ -66,3 +66,4 @@ node_modules/
 *.pfx
 /staticfiles/
 /private_media/
+/config/static/live/vendor/

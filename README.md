@@ -105,3 +105,7 @@ Tests use local/in-memory services and require no live AWS, MySQL, email, CAPTCH
 7. Restart WSGI/ASGI workers and verify public pages, forms, dashboard permissions, uploads, email, HTTPS, and storage.
 
 Database and media backup ownership, retention, restore testing, credential rotation, incident response, and privacy-contact ownership must be assigned to named operators before launch.
+
+## Live teaching
+
+See [DigiNorth Live](streaming-engine/README.md) for the separate WebRTC service, studio, member access and deployment checks.

@@ -1,3 +1,4 @@
+from django.conf import settings
 from config.accounts.access import WORKSPACE_SESSION_KEY, authorised_workspaces
 from config.people.models import Profile
 from config.operations.policies import visible_notices
@@ -18,6 +19,7 @@ def workspace_context(request):
     profile_name = user.get_full_name()
     name = profile_name or workspace.get_role_display()
     return {
+        "studio_enabled": settings.LIVE_ENABLED and workspace.role == "management" and not workspace.identity.development_only,
         "workspace": workspace, "workspaces": workspaces, "role_label": workspace.get_role_display(),
         "name": name, "initials": "".join(part[0].upper() for part in name.split()[:2]),
         "has_profile_name": bool(profile_name),
