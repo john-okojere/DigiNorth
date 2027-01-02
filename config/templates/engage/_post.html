@@ -1,19 +1,19 @@
-{% load ui %}<article class="post panel{% if post.pinned %} is-pinned{% endif %}{% if post.hidden %} is-hidden{% endif %}" id="post-{{ post.pk }}" aria-labelledby="post-{{ post.pk }}-who">
+{% load ui %}<article class="post panel{% if feed_preview %} feed-card{% if post.pinned %} feed-pinned{% endif %}{% endif %}{% if post.pinned %} is-pinned{% endif %}{% if post.hidden %} is-hidden{% endif %}" id="post-{{ post.pk }}" aria-labelledby="post-{{ post.pk }}-who">
   <header class="post-head">
     {% include "engage/_avatar.html" with person=post.author photo=post.author_photo name=post.author_name %}
     <div class="post-who">
       <strong id="post-{{ post.pk }}-who">{% if post.author_listed %}<a href="{% url 'member-card' post.author.pk %}">{{ post.author_name }}</a>{% else %}{{ post.author_name }}{% endif %}</strong>{% if post.role_name and post.role_name != "Member" %} <span class="tag info">{{ post.role_name }}</span>{% endif %}
-      <small><a href="{% url 'community-post' post.pk %}">{{ post.created|when }}</a>{% if post.kind == "question" %} · Question{% elif post.kind == "showcase" %} · Show and tell{% endif %}{% if post.project %} · Update on {{ post.project.title }}{% endif %}{% if post.challenge %} · Challenge: <a href="{% url 'challenge' post.challenge.pk %}">{{ post.challenge.title }}</a>{% endif %}</small>
+      <small><a href="{% url 'community-post' post.pk %}">{{ post.created|when }}</a>{% if not feed_preview %}{% if post.kind == "question" %} · Question{% elif post.kind == "showcase" %} · Show and tell{% endif %}{% endif %}{% if post.project %} · Update on {{ post.project.title }}{% endif %}{% if post.challenge %} · Challenge: <a href="{% url 'challenge' post.challenge.pk %}">{{ post.challenge.title }}</a>{% endif %}</small>
     </div>
     {% if post.pinned %}<span class="tag good post-flag">{% icon "pin" %}Pinned</span>{% endif %}{% if post.hidden %}<span class="tag bad post-flag">Hidden from members</span>{% endif %}
   </header>
-  <div class="post-body">{{ post.body|urlizetrunc:60|linebreaksbr }}</div>
-  {% if post.has_image %}<a class="post-picture" href="{% url 'community-post-image' post.pk %}" target="_blank" rel="noopener"><img src="{% url 'community-post-image' post.pk %}" alt="Picture shared by {{ post.author_name }}" loading="lazy"></a>{% endif %}
+  {% if feed_preview %}<div class="feed-meta">{% include "engage/_feed_kind.html" %}</div>{% include "engage/_feed_body.html" %}{% else %}<div class="post-body">{{ post.body|urlizetrunc:60|linebreaksbr }}</div>{% endif %}
+  {% if post.has_image %}<a class="post-picture{% if feed_preview %} feed-media{% endif %}" href="{% url 'community-post-image' post.pk %}" target="_blank" rel="noopener"><img src="{% url 'community-post-image' post.pk %}" alt="Picture shared by {{ post.author_name }}" loading="lazy"></a>{% endif %}
   {% if post.link %}<a class="post-link" href="{{ post.link }}" target="_blank" rel="noopener nofollow ugc">{% icon "external-link" %}<span>{{ post.link|truncatechars:70 }}</span></a>{% endif %}
-  <footer class="post-actions">
+  <footer class="post-actions{% if feed_preview %} feed-actions{% endif %}">
     <form method="post" action="{% url 'community-act' %}">{% csrf_token %}<input type="hidden" name="op" value="cheer"><input type="hidden" name="post" value="{{ post.pk }}"><input type="hidden" name="next" value="{{ request.get_full_path }}#post-{{ post.pk }}">
       <button type="submit" class="post-cheer{% if post.cheered %} is-on{% endif %}" aria-pressed="{% if post.cheered %}true{% else %}false{% endif %}">{% icon "heart" %}<span>{% if post.cheered %}Cheered{% else %}Cheer{% endif %}</span>{% if post.cheer_count %}<b aria-label="{{ post.cheer_count }} cheer{{ post.cheer_count|pluralize }}">{{ post.cheer_count }}</b>{% endif %}</button></form>
-    <a class="post-reply-link" href="#reply-{{ post.pk }}-text">{% icon "reply" %}<span>Reply</span>{% with count=post.shown_comments|length %}{% if count %}<b>{{ count }}</b>{% endif %}{% endwith %}</a>
+    <a class="post-reply-link" href="{% if feed_preview %}{% url 'community-post' post.pk %}{% endif %}#reply-{{ post.pk }}-text">{% icon "reply" %}<span>Reply</span>{% with count=post.shown_comments|length %}{% if count %}<b>{{ count }}</b>{% endif %}{% endwith %}</a>
     <details class="post-more"><summary aria-label="More actions">More</summary><div class="post-more-menu">
       <form method="post" action="{% url 'community-act' %}">{% csrf_token %}<input type="hidden" name="post" value="{{ post.pk }}"><input type="hidden" name="next" value="{{ request.get_full_path }}#post-{{ post.pk }}">
         <button type="submit" name="op" value="{% if post.muted %}unmute{% else %}mute{% endif %}">{% icon "bell" %}{% if post.muted %}Tell me about replies again{% else %}Mute this conversation{% endif %}</button></form>
@@ -23,7 +23,7 @@
       {% if post.mine %}<form method="post" action="{% url 'community-act' %}">{% csrf_token %}<input type="hidden" name="post" value="{{ post.pk }}"><button type="submit" name="op" value="delete" data-confirm="Delete your post and its replies?">{% icon "trash-2" %}Delete my post</button></form>{% endif %}
     </div></details>
   </footer>
-  <section class="post-replies" aria-label="Replies">
+  {% if not feed_preview %}<section class="post-replies" aria-label="Replies">
     {% with count=post.shown_comments|length %}{% if not open_replies and count > 3 %}<a class="post-more-replies" href="{% url 'community-post' post.pk %}">See all {{ count }} replies</a>{% endif %}{% endwith %}
     {% for c in post.shown_comments %}{% if open_replies or forloop.revcounter <= 3 %}<div class="reply{% if c.hidden %} is-hidden{% endif %}" id="comment-{{ c.pk }}">
       {% include "engage/_avatar.html" with person=c.author photo=c.author_photo name=c.author_name small=True %}
@@ -41,5 +41,5 @@
       <textarea id="reply-{{ post.pk }}-text" name="body" rows="1" maxlength="1500" required placeholder="Write a reply…" data-grow></textarea>
       <button type="submit" class="button small">Reply</button>
     </form>
-  </section>
+  </section>{% endif %}
 </article>

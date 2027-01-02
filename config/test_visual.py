@@ -56,13 +56,13 @@ class VisualTests(TestCase):
     def test_empty_pages_show_a_drawing_and_titles_an_icon(self):
         self.use(self.quiet)
         work = self.client.get(reverse("operations:index", args=["work"]))
-        self.assertContains(work, 'class="m-pic"')
+        self.assertContains(work, 'class="m-spot-picture"')
         self.assertContains(work, "images/member/art/tasks.svg")
         self.assertContains(work, '<span class="m-badge" aria-hidden="true">')
         self.assertContains(work, "#clipboard-list")
         meetings = self.client.get(reverse("operations:index", args=["meetings"]))
         self.assertContains(meetings, "images/member/art/calendar.svg")
-        self.assertContains(meetings, '<section class="m-card m-empty-state"><img class="m-pic" src="/static/images/member/art/calendar.svg"')
+        self.assertContains(meetings, '<section class="m-card m-empty-state"><img class="m-spot-picture" src="/static/images/member/art/calendar.svg"')
 
     def test_week1_areas_have_icons(self):
         self.use(self.member)
@@ -85,7 +85,7 @@ class VisualTests(TestCase):
         work = self.client.get(reverse("operations:index", args=["work"]))
         self.assertEqual(self.body_class(work), "m-ui")
         self.assertEqual(self.body_class(self.client.get(reverse("dashboard"))), "m-ui m-home")
-        self.assertNotContains(work, "m-pic")
+        self.assertNotContains(work, "m-spot-picture")
         self.assertNotContains(work, "m-badge")
         self.assertContains(work, '<span class="m-circle"><svg class="icon" aria-hidden="true">')
         home = self.client.get(reverse("dashboard"))

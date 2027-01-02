@@ -1,0 +1,9 @@
+{% load engage %}{% with excerpt=post.body|feed_excerpt %}
+  <div class="feed-copy">
+    {% if feed_preview and excerpt != post.body %}
+      <div data-feed-excerpt>{{ excerpt }}</div>
+      <div id="full-post-{{ post.pk }}" data-feed-full hidden>{{ post.body|urlizetrunc:60|linebreaksbr }}</div>
+      <a class="feed-read-more" data-feed-expand href="{% url 'community-post' post.pk %}" aria-controls="full-post-{{ post.pk }}">Read more</a>
+    {% else %}<div>{{ post.body|urlizetrunc:60|linebreaksbr }}</div>{% endif %}
+  </div>
+{% endwith %}

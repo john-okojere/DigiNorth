@@ -1,0 +1,132 @@
+/* Community feeds share one compact visual language across workspace roles. */
+.community-feed {
+  --feed-blue: #075fdb;
+  --feed-ink: #10213e;
+  --feed-muted: #526580;
+  --feed-line: #e1e7f0;
+  --feed-pale: #f4f7fb;
+  grid-template-columns: minmax(0, 2fr) minmax(245px, 1fr);
+  gap: 20px;
+}
+.community-feed > :first-child {min-width: 0; gap: 14px}
+.community-feed .feed-side {gap: 14px; min-width: 0}
+.community-feed .feed-side > .m-card,
+.community-feed .feed-side > .panel {border-radius: 14px}
+.community-feed .feed-side .m-pad {padding: 18px}
+.community-feed .feed-side .m-tag.gold {color: #895100; background: #fff2d9}
+.community-feed .feed-side .m-faces img {width: 34px; height: 34px; object-fit: cover}
+.community-feed .feed-side .m-link {white-space: normal}
+.community-feed .feed-side > section:first-child:has(.m-tag.gold) {
+  background: linear-gradient(135deg, #fffaf0, #fff 75%);
+  border-color: #f1dfbb;
+}
+.feed-compose {padding: 16px 18px; display: grid; gap: 12px}
+.feed-compose-row {display: flex; align-items: center; gap: 12px; min-width: 0}
+.feed-compose-row .m-pic {width: 42px; height: 42px; object-fit: cover}
+.feed-compose-prompt {
+  flex: 1; min-width: 0; display: flex; align-items: center; min-height: 44px;
+  background: var(--feed-pale); border: 1px solid var(--feed-line); border-radius: 24px;
+  padding: 8px 16px; color: var(--feed-muted); text-decoration: none; font-size: .95rem;
+}
+.feed-compose-prompt:hover {background: #eaf2ff; border-color: #bcd3f4; color: var(--feed-blue)}
+.feed-compose-tools {display: flex; flex-wrap: wrap; gap: 6px 12px; padding-top: 8px; border-top: 1px solid var(--feed-line)}
+.feed-compose-tools a {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 6px;
+  color: var(--feed-muted); font-size: .82rem; font-weight: 600; text-decoration: none; border-radius: 8px;
+}
+.feed-compose-tools a:hover {background: var(--feed-pale); color: var(--feed-blue)}
+.feed-compose-tools .icon {color: var(--feed-blue); width: 18px; height: 18px}
+.community-feed .composer textarea:not(:focus):placeholder-shown {min-height: 3rem; height: 3rem; resize: none}
+.community-feed .feed-filters {
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; margin: 0;
+  padding: 4px; background: white; border: 1px solid var(--feed-line); border-radius: 12px;
+  overflow-x: auto; scrollbar-width: thin;
+}
+.community-feed .feed-filters a {
+  flex: 0 0 auto; min-height: 38px; padding: 7px 12px; display: flex; align-items: center;
+  background: transparent; border: 0; border-radius: 8px; font-size: .85rem; font-weight: 600;
+  color: var(--feed-muted); white-space: nowrap; text-decoration: none;
+}
+.community-feed .feed-filters a:hover {background: var(--feed-pale); color: var(--feed-blue)}
+.community-feed .feed-filters a[aria-current] {background: #e8f1ff; color: #084fb8}
+.community-feed .feed-card {
+  min-width: 0; padding: 16px 18px 8px; gap: 10px; overflow: visible;
+  border-radius: 15px; border-color: var(--feed-line); box-shadow: 0 2px 5px #173d6e06;
+  scroll-margin-top: 88px;
+}
+.community-feed .feed-card.feed-pinned {border-color: #bcd5fa; box-shadow: inset 3px 0 #2876e7, 0 2px 5px #173d6e06}
+.feed-card .m-person, .feed-card .post-who {min-width: 0}
+.feed-card .m-person > div {min-width: 0}
+.feed-card .m-person .m-pic, .feed-card .post-head .avatar {width: 42px; height: 42px; object-fit: cover; margin: 0}
+.feed-card .m-person b, .feed-card .post-head strong {font-size: .98rem; color: var(--feed-ink); overflow-wrap: anywhere}
+.feed-card .m-person .m-subtle, .feed-card .post-who small {font-size: .79rem; color: var(--feed-muted)}
+.feed-card .m-menu {flex: none}
+.feed-card .m-link {white-space: normal; width: fit-content; min-height: 28px; overflow-wrap: anywhere}
+.feed-meta {display: flex; align-items: center; gap: 8px; flex-wrap: wrap}
+.feed-kind, .feed-pinned-label {
+  display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 3px 8px;
+  border-radius: 6px; font-size: .76rem; font-weight: 650; line-height: 1.5;
+  color: #415777; background: #edf2f8;
+}
+.feed-kind .icon, .feed-pinned-label .icon {width: 14px; height: 14px}
+.feed-kind.kind-question {color: #875000; background: #fff1d8}
+.feed-kind.kind-showcase {color: #0b7356; background: #e0f4eb}
+.feed-kind.kind-project {color: #0c55bc; background: #e8f1ff}
+.feed-kind.kind-entry {color: #6343a1; background: #f0eaff}
+.feed-pinned-label {color: #0b5bbf; background: #e8f1ff}
+.feed-copy {color: var(--feed-ink); font-size: .98rem; line-height: 1.55; overflow-wrap: anywhere; min-width: 0}
+.feed-copy [data-feed-excerpt] {white-space: pre-line}
+.feed-read-more {
+  display: inline-flex; min-height: 36px; align-items: center; border: 0; padding: 0;
+  background: transparent; color: var(--feed-blue); font-size: .88rem; font-weight: 650; text-decoration: none; cursor: pointer;
+}
+.feed-read-more:hover {text-decoration: underline}
+.feed-card .feed-media {
+  display: grid; place-items: center; border: 1px solid var(--feed-line); border-radius: 10px;
+  background: #eef2f7; overflow: hidden;
+}
+.feed-card .feed-media img {
+  display: block; width: 100%; height: auto; max-height: 390px; object-fit: contain; border-radius: 0;
+  background: transparent;
+}
+.feed-card .feed-media:focus-visible {outline-offset: 3px}
+.feed-card .feed-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  border-top: 1px solid var(--feed-line); padding: 5px 0 0; margin: 0;
+}
+.feed-card .feed-actions button, .feed-card .feed-actions a, .feed-card .feed-actions summary {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 10px;
+  border-radius: 8px; font-size: .88rem; color: var(--feed-muted); text-decoration: none;
+}
+.feed-card .feed-actions :is(button,a,summary):hover {background: var(--feed-pale); color: var(--feed-blue)}
+.feed-card .feed-actions :is(button.on,button.is-on) {color: var(--feed-blue); background: #eef4ff}
+.feed-card .feed-actions :is(button.on,button.is-on) .icon {fill: currentColor}
+.feed-card .post-more-menu button {width: 100%; text-align: left}
+@media (min-width: 1120px) {
+  .community-feed {grid-template-columns: minmax(0, 1fr) minmax(245px, 310px); max-width: 1140px; width: 100%; margin-inline: auto}
+}
+@media (max-width: 960px) {
+  .community-feed {grid-template-columns: minmax(0, 1fr)}
+}
+@media (max-width: 600px) {
+  .community-feed {gap: 14px}
+  .community-feed .feed-card {padding: 13px 13px 5px; gap: 9px}
+  .feed-compose {padding: 12px; gap: 8px}
+  .feed-compose-tools {gap: 2px 6px}
+  .feed-compose-tools a {min-height: 40px}
+  .feed-card .feed-media img {max-height: 340px}
+  .feed-card .post-head {flex-wrap: wrap}
+  .feed-card .post-head .post-who {min-width: 110px}
+  .feed-card .feed-actions {gap: 2px}
+  .feed-card .feed-actions :is(button,a,summary) {padding-inline: 7px}
+}
+@media (max-width: 600px) {
+  .community-feed .feed-filters {scrollbar-width: auto}
+  .feed-card [data-feed-excerpt] {
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .feed-compose-tools a {font-size: .79rem; padding-inline: 3px}
+  .m-ui .m-pagetitle:has(+ .community-feed) .m-tools .m-btn {min-height: 36px}
+  .page:has(> .community-feed) > .community-tabs {margin-bottom: 0}
+  .community-feed .challenge-strip {padding: .6rem .8rem; gap: .1rem}
+}

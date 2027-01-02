@@ -125,3 +125,37 @@
   document.querySelectorAll("a.post-reply-link").forEach((link) => link.addEventListener("click", () => setTimeout(focusReply, 0)));
   focusReply();
 })();
+
+// A feed preview links to the complete post when JavaScript is unavailable.
+// With JavaScript, expand in place using a native, keyboard-accessible button.
+document.querySelectorAll("[data-feed-expand]").forEach((link) => {
+  const full = document.getElementById(link.getAttribute("aria-controls"));
+  const excerpt = link.parentElement.querySelector("[data-feed-excerpt]");
+  if (!full || !excerpt) return;
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = link.className;
+  toggle.textContent = link.textContent;
+  toggle.setAttribute("aria-controls", full.id);
+  toggle.setAttribute("aria-expanded", "false");
+  link.replaceWith(toggle);
+  toggle.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    full.hidden = expanded;
+    excerpt.hidden = !expanded;
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    toggle.textContent = expanded ? "Read more" : "Show less";
+    if (expanded) toggle.scrollIntoView({block: "nearest"});
+  });
+});
+
+// Keep the active filter visible when a narrow screen cannot show every tab.
+document.querySelectorAll(".feed-filters").forEach((bar) => {
+  const active = bar.querySelector('[aria-current="page"]');
+  if (!active) return;
+  const outer = bar.getBoundingClientRect();
+  const inner = active.getBoundingClientRect();
+  if (inner.right > outer.right || inner.left < outer.left) {
+    bar.scrollLeft += inner.left - outer.left - (outer.width - inner.width) / 2;
+  }
+});

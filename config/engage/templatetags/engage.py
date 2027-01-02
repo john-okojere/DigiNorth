@@ -54,3 +54,20 @@ def challenge_now(workspace):
                                   author__identity__development_only=workspace.identity.development_only)
     return {"item": item, "entered": entries.filter(author=workspace).exists(), "count": entries.count(),
             "streak": points.streak(workspace.pk)}
+
+
+@register.filter
+def feed_excerpt(body):
+    """Make a compact, plain-text preview without changing the saved post."""
+    if len(body) <= 240 and body.count("\n") <= 3:
+        return body
+    plain = " ".join(body.split())
+    if len(plain) <= 240:
+        return plain
+    prefix = plain[:239]
+    if not plain[239].isspace() and not prefix[-1].isspace():
+        # Prefer a whole word, but keep a useful preview of long unbroken text.
+        boundary = prefix.rfind(" ")
+        if boundary >= 180:
+            prefix = prefix[:boundary]
+    return prefix.rstrip() + "…"

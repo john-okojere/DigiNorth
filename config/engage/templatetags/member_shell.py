@@ -165,7 +165,7 @@ def spot(name, icon_name):
     from django.utils.html import format_html
     from config.operations.templatetags.ui import icon
     if pictures_on() and name in ART:
-        return format_html('<img class="m-pic" src="{}" alt="" width="170" height="140" loading="lazy">',
+        return format_html('<img class="m-spot-picture" src="{}" alt="" width="170" height="140" loading="lazy">',
                            static(f"images/member/art/{name}.svg"))
     return format_html('<span class="m-circle">{}</span>', icon(icon_name))
 

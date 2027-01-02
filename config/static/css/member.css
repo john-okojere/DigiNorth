@@ -84,7 +84,8 @@
 .m-btn.soft {background:var(--m-pale);color:var(--m-blue)}
 .m-btn.soft:hover {background:#e0edff;color:#044fc6;box-shadow:none}
 .m-btn.wide {width:100%}
-.m-pic {display:block;flex:none;border-radius:50%;background:#d7e5ff;object-fit:cover}
+.m-pic {display:block;flex:none;border-radius:50%;background:#d7e5ff;object-fit:cover;aspect-ratio:1}
+img.m-pic {height:auto}
 .m-initials {display:grid;place-items:center;color:#0757bb;font-size:.85rem;font-weight:680;letter-spacing:0}
 .m-empty {display:flex;align-items:center;gap:10px;padding:6px 22px 22px;font-size:.92rem}
 .m-empty .icon {flex:none;width:22px;height:22px;color:var(--m-blue)}
@@ -497,6 +498,7 @@ button.m-link {padding:0;border:0;background:none;font-family:var(--text);cursor
 .m-read .m-pagetitle {margin-top:-4px}
 .m-plain {color:inherit;text-decoration:none}
 .m-plain:hover {color:var(--m-blue);text-decoration:underline}
+.m-post {overflow:visible}
 .m-post .m-person b {font-size:.95rem}
 .m-menu {position:relative}
 .m-menu>summary {list-style:none;display:inline-grid;place-items:center;min-width:34px;min-height:34px;border-radius:9px;color:var(--m-muted);cursor:pointer}
@@ -642,8 +644,8 @@ button.m-pill:focus-visible {outline:2px solid var(--m-blue);outline-offset:2px}
 .m-badge {display:inline-flex;flex:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;
   background:linear-gradient(145deg,#e6f0ff,#cfe2ff);color:var(--m-blue);box-shadow:inset 0 0 0 1px #bcd6fb}
 .m-badge .icon {width:21px;height:21px}
-.m-pic {display:block;width:170px;max-width:58vw;height:auto;margin:-8px auto -6px}
-.m-empty-inner .m-pic {width:150px}
+.m-spot-picture {display:block;width:170px;max-width:58vw;height:auto;margin:-8px auto -6px}
+.m-empty-inner .m-spot-picture {width:150px}
 .m-art-mini {position:absolute;top:14px;right:14px;z-index:-1;width:124px;height:auto;pointer-events:none}
 .m-hero.m-first:has(.m-art-mini) > h2,.m-hero.m-first:has(.m-art-mini) > p {max-width:calc(100% - 132px)}
 .m-hero.m-first:has(.m-art-mini) > .m-eyebrow {max-width:calc(100% - 120px)}
@@ -664,7 +666,7 @@ button.m-pill:focus-visible {outline:2px solid var(--m-blue);outline-offset:2px}
   .m-hero.m-first:has(.m-art-mini) > h2 {max-width:calc(100% - 92px)}
   .m-hero.m-first:has(.m-art-mini) > p {max-width:none}
   .m-hero.m-first:has(.m-art-mini) > .m-eyebrow {max-width:calc(100% - 92px)}
-  .m-pic {width:140px}
+  .m-spot-picture {width:140px}
 }
 @media (prefers-reduced-motion:no-preference) {
   .m-lively .page > :not(.m-toasts) {animation:m-rise .42s cubic-bezier(.2,.7,.3,1) backwards}
@@ -673,7 +675,7 @@ button.m-pill:focus-visible {outline:2px solid var(--m-blue);outline-offset:2px}
   .m-lively .page > :nth-child(4) {animation-delay:.15s}
   .m-lively .page > :nth-child(n+5) {animation-delay:.2s}
   .m-lively .m-hero .m-art,.m-lively .m-art-mini {animation:m-float 7s ease-in-out infinite}
-  .m-lively .m-pic {animation:m-pop-in .5s .12s cubic-bezier(.2,.8,.3,1.25) both}
+  .m-lively .m-spot-picture {animation:m-pop-in .5s .12s cubic-bezier(.2,.8,.3,1.25) both}
   .m-lively .m-badge {animation:m-pop-in .45s .05s cubic-bezier(.2,.8,.3,1.3) both}
   .m-lively .m-progressbar i {transform-origin:left center;animation:m-fill .9s .2s cubic-bezier(.3,.7,.2,1) both}
   .m-lively .m-btn {transition:transform .12s,box-shadow .18s,background-color .18s}

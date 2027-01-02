@@ -93,6 +93,33 @@ class CommunityTests(TestCase):
         self.client.post(reverse("community-act"), {"op": "comment", "post": item.pk, "body": "Count me in."})
         self.assertTrue(m.Notice.objects.filter(workspace=self.other, title="Chidi Fixture replied to a post you replied to").exists())
 
+    def test_feed_previews_keep_the_original_post_and_full_thread(self):
+        long_body = ("Here is an update on our prototype. " * 12 +
+                     "\n\nRead the final notes at https://example.org/notes <script>alert(1)</script>")
+        item = Post.objects.create(author=self.member, body=long_body, kind=Post.Kind.SHOWCASE, pinned=True)
+        short = Post.objects.create(author=self.other, body="A short question?", kind=Post.Kind.QUESTION)
+        Comment.objects.create(post=item, author=self.other, body="Here is a helpful reply.")
+        for reader in (self.member, self.manager):
+            with self.subTest(role=reader.role):
+                self.use(reader)
+                page = self.client.get(reverse("community-feed"), {"show": "all"})
+                self.assertContains(page, f'id="full-post-{item.pk}" data-feed-full hidden')
+                self.assertContains(page, f'aria-controls="full-post-{item.pk}"')
+                self.assertContains(page, "Read more", count=1)
+                self.assertContains(page, "A short question?")
+                self.assertNotContains(page, f'id="full-post-{short.pk}"')
+                self.assertNotContains(page, "Here is a helpful reply.")
+                self.assertContains(page, reverse("community-post", args=[item.pk]) + f"#reply-{item.pk}-text")
+                self.assertNotContains(page, "<script>alert(1)</script>")
+                self.assertContains(page, 'href="https://example.org/notes"')
+                detail = self.client.get(reverse("community-post", args=[item.pk]))
+                self.assertContains(detail, "Read the final notes")
+                self.assertContains(detail, "Here is a helpful reply.")
+                self.assertNotContains(detail, "data-feed-full")
+                self.assertContains(detail, 'href="https://example.org/notes"')
+        item.refresh_from_db()
+        self.assertEqual(item.body, long_body)
+
     def test_only_the_author_deletes_and_only_management_pins_and_hides(self):
         self.post(self.member, "Buy cheap followers here")
         item = Post.objects.get()

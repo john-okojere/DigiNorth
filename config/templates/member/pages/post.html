@@ -1,4 +1,5 @@
-{% extends "member/page.html" %}{% load ui %}
+{% extends "member/page.html" %}{% load ui static %}
+{% block extra_assets %}<script defer src="{% static 'js/community.js' %}"></script>{% endblock %}
 {% block pagetitle %}{% endblock %}
 {% block content %}
 <div class="m-read">

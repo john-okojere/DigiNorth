@@ -1,0 +1,2 @@
+{% load ui %}<span class="feed-kind kind-{{ post.kind }}">
+{% if post.kind == "question" %}{% icon "circle-help" %}{% elif post.kind == "showcase" %}{% icon "images" %}{% elif post.kind == "project" %}{% icon "folder-kanban" %}{% elif post.kind == "entry" %}{% icon "flag" %}{% else %}{% icon "message-square" %}{% endif %}{{ post.get_kind_display }}</span>
